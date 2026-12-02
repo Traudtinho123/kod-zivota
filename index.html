@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kód života – Martina Traudt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, calm, personal – Martina speaking to one person
+   IDEA: the breath that sets everything in motion – gold dust follows your inhale and exhale
+   PICTURE: a breathing gold orb in the hero, inside a field of drifting gold particles; the K-Ó-D emblem
+   COLOUR and TYPE: dark wood + gold + ivory from the brand; EB Garamond like the logo, Manrope for text
+   LAYOUT: hero with breath, curtain reveal of K-Ó-D, sideways offers on scroll, booking, Martina at the end */
+:root{color-scheme:light dark;
+  --wood:#231912;--gold:#C9A24D;--gold2:#E9D29A;--ivory:#FAF5EC;
+  --bg:light-dark(#FAF5EC,#1B130D);--ink:light-dark(#2A1F16,#F3EBDD);
+  --soft:light-dark(#F1E7D6,#2A1F16);--line:light-dark(#2a1f1622,#f3ebdd22);--mute:light-dark(#6b5a49,#c9b9a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em;font-weight:600}
+h2{font-size:clamp(36px,5vw,56px)}h3{font-size:28px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.band{padding:clamp(56px,7vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--wood);color:var(--ivory)}.dark p{color:#faf5eccc}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:0 26px;border-radius:999px;border:0;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;background:linear-gradient(180deg,#E3C47A,#B88D38);color:#231912;box-shadow:0 8px 24px -10px #C9A24D;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);color:var(--ivory);transition:background .3s}
+nav.solid{background:#231912ee;backdrop-filter:blur(10px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:44px;height:44px;flex:none}.brand b{font:600 22px "EB Garamond",serif;white-space:nowrap}
+nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+nav .btn{min-height:44px;padding:0 18px}
+@media(max-width:900px){nav .links{display:none}}
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding-top:110px;background:radial-gradient(ellipse at 72% 50%,#4a3522 0,#231912 62%);overflow:hidden}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>*:not(canvas){position:relative}
+.hero h1{font-size:clamp(50px,7.4vw,104px)}
+.hero h1 span{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.25em);animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;filter:none;transform:none}}
+.who{display:flex;align-items:center;gap:12px;margin:0 0 22px;color:var(--gold2)}
+.who svg{width:56px;height:56px}
+.lead{font-size:19px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.breath{display:grid;justify-items:center;gap:14px;text-align:center}
+.modes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mode{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #c9a24d66;background:#23191288;color:var(--ivory);font:600 15px Manrope,sans-serif;cursor:pointer}
+.mode[aria-pressed=true]{background:var(--gold);color:var(--wood);border-color:var(--gold)}
+.mode small{font-weight:400;opacity:.8;margin-left:6px}
+.orbbox{position:relative;width:min(80vw,440px);aspect-ratio:1}
+.orbbox svg{width:100%;height:100%;overflow:visible}
+.center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.center div{display:grid;justify-items:center;color:#231912}
+#phase{font:600 clamp(24px,4vw,40px) "EB Garamond",serif}
+#secs{font:500 clamp(52px,9vw,96px)/1 "EB Garamond",serif;font-variant-numeric:tabular-nums}
+#hint{margin:0;min-height:1.6em;font-size:17px;color:var(--gold2)}
+#go{min-width:180px;min-height:54px;font-size:17px}
+.sound{font-size:14px;color:#faf5ec99}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:100px}.hero .breath{order:2}}
+/* curtain */
+.curtain{height:230vh;position:relative;background:var(--wood)}
+.curtain .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;color:var(--ivory);padding:0 5vw}
+.code{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,48px);text-align:center;max-width:1100px}
+.code .l{font:600 clamp(90px,14vw,190px)/.95 "EB Garamond",serif;background:linear-gradient(180deg,#F2DFA8,#B88D38);-webkit-background-clip:text;background-clip:text;color:transparent}
+.code h3{font-size:clamp(24px,2.6vw,34px);margin-top:10px}
+.code p{margin:0 auto;font-size:16px;color:#faf5ecbb}
+.half{position:absolute;top:0;bottom:0;width:50.5%;display:flex;align-items:center;font:600 clamp(48px,9vw,140px)/1 "EB Garamond",serif;color:var(--gold2);background:#2E2117;will-change:transform}
+.half.l{left:0;justify-content:flex-end;padding-right:.18em;border-right:1px solid #c9a24d55}
+.half.r{right:0;justify-content:flex-start;padding-left:.18em}
+@media(max-width:700px){.code{grid-template-columns:1fr;gap:18px}.code .l{font-size:72px}.code p{font-size:15px}}
+/* sideways offers */
+.side{position:relative;background:var(--wood);color:var(--ivory)}
+.side .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.track{display:flex;gap:22px;padding:0 max(5vw,16px);will-change:transform}
+.intro{flex:0 0 min(440px,80vw);padding-right:20px}
+.intro p{color:#faf5eccc}
+.offer{flex:0 0 min(360px,78vw);min-height:440px;padding:32px;border-radius:32px;border:1px solid #c9a24d55;display:flex;flex-direction:column;gap:6px;background:linear-gradient(160deg,#3a2a1c,#231912)}
+.offer.hot{background:var(--ivory);color:var(--wood);border-color:var(--gold)}
+.offer .k{font:600 72px/1 "EB Garamond",serif;color:#c9a24d55;margin-bottom:8px}
+.price{font:600 44px "EB Garamond",serif;white-space:nowrap;color:var(--gold2)}.offer.hot .price{color:#9a7428}
+.price small{font:500 15px Manrope,sans-serif;color:inherit;opacity:.75}
+.offer ul{padding-left:18px;margin:8px 0 18px;flex:1}.offer .btn{align-self:flex-start}
+.note{font-size:13px;opacity:.7;margin-top:14px}
+@media(max-width:900px){.side{height:auto!important}.side .stage{position:static;height:auto;padding:64px 0}.track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.track>*{scroll-snap-align:start}}
+/* podcast */
+.feature{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:30px;padding:clamp(18px,3vw,32px);border-radius:28px;background:var(--wood);color:var(--ivory)}
+.feature .thumb{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#5a4129,#231912);display:grid;place-items:center}
+.feature .thumb svg{width:52%}
+.feature .thumb time{position:absolute;right:12px;bottom:12px;background:#000a;color:#fff;padding:4px 10px;border-radius:999px;font-size:14px}
+.feature h3{font-size:clamp(28px,3vw,38px)}
+.eps{display:grid;gap:12px;margin-top:14px}
+.ep{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 18px;border-radius:20px;background:var(--soft)}
+.ep .play{width:52px;height:52px;border-radius:50%;background:var(--wood);color:var(--gold2);display:grid;place-items:center;text-decoration:none}
+.ep b{display:block}.ep span,.ep time{color:var(--mute);font-size:15px;white-space:nowrap}
+@media(max-width:800px){.feature{grid-template-columns:1fr}}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:32px;align-items:start}
+.card{background:var(--bg);border-radius:28px;padding:clamp(18px,3vw,32px);border:1px solid var(--line)}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.calhead b{font:600 28px "EB Garamond",serif;text-transform:capitalize}
+.icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-size:18px;cursor:pointer}.icon:disabled{opacity:.3;cursor:default}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.days .dn{font-size:13px;color:var(--mute);padding:4px 0}
+.day{aspect-ratio:1;border-radius:14px;border:0;background:var(--soft);color:var(--ink);font:600 16px Manrope,sans-serif;cursor:pointer;min-height:40px}
+.day:disabled{background:transparent;opacity:.3;cursor:default}.day.sel{background:var(--gold);color:var(--wood)}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.slot{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer;white-space:nowrap}
+.slot.sel{background:var(--wood);border-color:var(--wood);color:var(--gold2)}.slot:disabled{text-decoration:line-through;opacity:.4;cursor:default}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px Manrope,sans-serif;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);min-height:48px}
+textarea{min-height:90px;resize:vertical}
+.sum{padding:14px 16px;border-radius:16px;background:var(--soft);font-size:15px}
+.ok{display:none}.ok.show{display:block}.err{color:#b4442b;font-size:14px;min-height:1em}
+@media(max-width:900px){.book{grid-template-columns:1fr}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:5vw;align-items:center}
+.photo{position:relative;max-width:420px}
+.arch{aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 10px #c9a24d22,0 40px 80px -30px #0008}
+.arch img{width:100%;height:108%;object-fit:cover;object-position:50% 0;display:block;will-change:transform}
+.photo .seal{position:absolute;width:38%;right:-10%;bottom:-6%;filter:drop-shadow(0 18px 30px #0006)}
+blockquote{margin:0 0 20px;font:500 clamp(28px,3.4vw,40px)/1.15 "EB Garamond",serif;color:#9a7428}
+:root[data-theme=dark] blockquote{color:var(--gold2)}
+@media(max-width:900px){.about{grid-template-columns:1fr}.photo{width:75%;margin:auto}}
+footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 span{animation:none;opacity:1;filter:none;transform:none}.curtain{height:auto}.curtain .stage{position:static;height:auto;padding:90px 5vw}.half{display:none}.side{height:auto!important}.side .stage{position:static;height:auto;padding:64px 0}.track{transform:none!important;overflow-x:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2DFA8"/><stop offset=".5" stop-color="#C9A24D"/><stop offset="1" stop-color="#9A7428"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="60%"><stop offset="0" stop-color="#FFF4D6"/><stop offset=".55" stop-color="#E9D29A"/><stop offset="1" stop-color="#B88D38"/></radialGradient>
+    <g id="lotus">
+      <path d="M0-46C16-24 16 0 0 10-16 0-16-24 0-46Z"/>
+      <path d="M0-46C16-24 16 0 0 10-16 0-16-24 0-46Z" transform="rotate(-34 0 10) scale(.92)"/>
+      <path d="M0-46C16-24 16 0 0 10-16 0-16-24 0-46Z" transform="rotate(34 0 10) scale(.92)"/>
+      <path d="M0-46C16-24 16 0 0 10-16 0-16-24 0-46Z" transform="rotate(-66 0 10) scale(.8)"/>
+      <path d="M0-46C16-24 16 0 0 10-16 0-16-24 0-46Z" transform="rotate(66 0 10) scale(.8)"/>
+      <path d="M-58 14Q0 30 58 14"/>
+    </g>
+    <symbol id="logo" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="97" fill="url(#gg)"/>
+      <circle cx="100" cy="100" r="88" fill="#FBF6EC"/>
+      <circle cx="100" cy="100" r="84" fill="none" stroke="#C9A24D" stroke-width="1"/>
+      <text x="100" y="66" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-weight="600" font-size="31" fill="#2A1F16">KÓD</text>
+      <text x="100" y="94" text-anchor="middle" font-family="EB Garamond,Georgia,serif" font-weight="600" font-size="27" fill="#2A1F16">ŽIVOTA</text>
+      <text x="100" y="124" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="700" font-size="17" fill="#B88D38">K → Ó → D</text>
+      <g transform="translate(100 158) scale(.42)" fill="none" stroke="#B88D38" stroke-width="4"><use href="#lotus"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav id="nav">
+  <a class="brand" href="#top"><svg><use href="#logo"/></svg><b>Kód života</b></a>
+  <div class="links"><a href="#kod">Kód</a><a href="#ponuka">Ponuka</a><a href="#podcast">Podcast</a><a href="#o-mne">O mne</a></div>
+  <a class="btn" href="#rezervacia">Rezervovať termín</a>
+</nav>
+
+<header class="band hero dark" id="top">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div>
+    <div class="who"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#logo"/></svg>Klub vedomého života</div>
+    <h1 id="title">To, čo hľadáš, v sebe už nosíš.</h1>
+    <p class="lead">Transformačný program pre tvoj sebarozvoj a pokojnú myseľ. Začni hneď teraz – jednou minútou vedomého dychu.</p>
+    <div class="cta"><a class="btn" href="#rezervacia">Rezervovať termín</a><a class="btn ghost" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do klubu</a></div>
+  </div>
+  <div class="breath">
+    <div class="modes" id="modes"></div>
+    <div class="orbbox" id="orbbox">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="192" fill="none" stroke="#faf5ec1f" stroke-width="5"/>
+        <circle id="ring" cx="200" cy="200" r="192" fill="none" stroke="url(#gg)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 200 200)"/>
+        <g id="orb">
+          <circle cx="200" cy="200" r="176" fill="#C9A24D" opacity=".1"/>
+          <circle cx="200" cy="200" r="158" fill="#C9A24D" opacity=".16"/>
+          <circle cx="200" cy="200" r="140" fill="url(#glow)"/>
+          <g id="lot" transform="translate(200 300) scale(.7)" fill="#C9A24D" opacity=".3"><use href="#lotus"/></g>
+        </g>
+      </svg>
+      <div class="center"><div><span id="phase">Dýchaj</span><span id="secs">♡</span></div></div>
+    </div>
+    <p id="hint" aria-live="polite">Stlač Štart a sleduj kruh</p>
+    <button class="btn" id="go" type="button">Štart</button>
+    <span class="sound">So zvukom nádychu a výdychu – zapni si reproduktor</span>
+  </div>
+</header>
+
+<section class="curtain" id="kod">
+  <div class="stage">
+    <div class="code">
+      <div><div class="l">K</div><h3>Konaj vedome</h3><p>Každý malý krok, ktorý urobíš s pozornosťou, mení smer tvojho dňa.</p></div>
+      <div><div class="l">Ó</div><h3>Objav seba</h3><p>Pod vrstvami starých príbehov je tá, ktorou si naozaj.</p></div>
+      <div><div class="l">D</div><h3>Dovoľ si vedome tvoriť svoj život</h3><p>Prepíš svoj príbeh. Manifestuj ho krok za krokom.</p></div>
+    </div>
+    <div class="half l" id="hl">Kód</div>
+    <div class="half r" id="hr">života</div>
+  </div>
+</section>
+
+<section class="side" id="ponuka">
+  <div class="stage">
+    <div class="track" id="track">
+      <div class="intro">
+        <h2>Ako môžeme spolupracovať</h2>
+        <p>Vyber si, čo ti teraz sedí. Úvodný rozhovor je zadarmo – zistíme, či si rozumieme.</p>
+        <p class="note">Ukážkové ceny – upravíme ich podľa skutočnej ponuky.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="podcast">
+  <div class="wrap">
+    <h2>Začni tu</h2>
+    <div class="feature">
+      <div class="thumb"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#logo"/></svg><time>24:56</time></div>
+      <div>
+        <h3>To, čo hľadáš, v sebe už nosíš. Poď to objaviť.</h3>
+        <p>Vitaj, priateľ rastu. Toto nie je program, ktorý máš len pozerať – je to cesta, na ktorú sa vydáš so mnou. Úvodné video ti ukáže, ako Kód života funguje.</p>
+        <a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Pozrieť v klube</a>
+      </div>
+    </div>
+    <div class="eps" id="eps"></div>
+    <p class="note">Ďalšie epizódy sú ukážkové názvy.</p>
+  </div>
+</section>
+
+<section class="band" id="rezervacia" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Rezervuj si termín</h2>
+    <p>Vyber deň a čas, ktorý ti vyhovuje. Sedenia prebiehajú online cez videohovor.</p>
+    <div class="book">
+      <div class="card">
+        <div class="calhead"><button class="icon" id="prev" type="button" aria-label="Predchádzajúci mesiac">‹</button><b id="month"></b><button class="icon" id="next" type="button" aria-label="Nasledujúci mesiac">›</button></div>
+        <div class="days" id="days"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+      <div class="card">
+        <form id="form" novalidate>
+          <label>Typ sedenia<select id="svc"></select></label>
+          <label>Meno<input id="name" autocomplete="name"></label>
+          <label>E-mail<input id="mail" type="email" autocomplete="email"></label>
+          <label>S čím ti môžem pomôcť? <span style="font-weight:400;color:var(--mute)">nepovinné</span><textarea id="msg"></textarea></label>
+          <div class="sum" id="sum">Vybraný termín: zatiaľ žiadny</div>
+          <div class="err" id="err" role="alert"></div>
+          <button class="btn" type="submit">Potvrdiť rezerváciu</button>
+        </form>
+        <div class="ok" id="ok" role="status">
+          <h3>Ďakujem, tvoj termín je rezervovaný.</h3>
+          <p id="okText"></p>
+          <button class="btn ghost" id="again" type="button">Rezervovať ďalší termín</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="o-mne">
+  <div class="wrap about">
+    <div class="photo">
+      <div class="arch"><img id="pic" src="martina.jpg" alt="Martina Traudt, certifikovaná life coach"></div>
+      <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Logo Kód života"><use href="#logo"/></svg>
+    </div>
+    <div>
+      <blockquote>„Vitaj, krásna, jedinečná bytosť.“</blockquote>
+      <h2>Som Martina Traudt</h2>
+      <p>Som certifikovaná life coach a zakladateľka Kódu života. Ja sama som si prešla cestou, keď som musela prepísať vlastný príbeh – a práve preto viem, aké dôležité je mať pri tom niekoho, kto ťa podrží.</p>
+      <p>V klube spájam koučing, vedomý dych a jednoduché cvičenia pre nervový systém. Bez tlaku, bez dokonalosti. S tebou v strede.</p>
+      <div class="cta"><a class="btn" href="#rezervacia">Rezervovať úvodný rozhovor</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="brand" href="#top"><svg><use href="#logo"/></svg><b>Kód života</b></a>
+  <a href="https://herohero.co/klubvedomehozivotaonline">Klub na Herohero</a>
+  <span style="opacity:.7">© 2026 Martina Traudt</span>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* headline: word-by-word reveal once */
+const t=$('#title');t.innerHTML=t.textContent.split(' ').map((w,i)=>`<span style="animation-delay:${.15+i*.12}s">${w}</span>`).join(' ');
+
+/* offers */
+const offers=[
+ {id:'intro',t:'Úvodný rozhovor',d:20,p:0,l:['Spoznáme sa','Pomenujeme tvoj cieľ','Bez záväzkov']},
+ {id:'one',t:'Koučing 1:1',d:60,p:80,l:['Individuálne sedenie','Konkrétny plán krokov','Zhrnutie e-mailom'],hot:1},
+ {id:'pack',t:'Balík 4 sedení',d:60,p:290,l:['4 × 60 minút','Podpora medzi sedeniami','Výhodnejšia cena']},
+ {id:'club',t:'Klub Kód života',d:0,p:null,l:['Podcasty a vedené praxe','Mesačné výzvy','Komunita']}];
+const priceTxt=o=>o.p===null?'Herohero':o.p===0?'Zdarma':o.p+' €';
+$('#track').insertAdjacentHTML('beforeend',offers.map(o=>`<div class="offer${o.hot?' hot':''}"><h3>${o.t}</h3><div class="price">${priceTxt(o)} <small>${o.d?'/ '+o.d+' min':'mesačné členstvo'}</small></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>${o.id==='club'?'<a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do klubu</a>':`<a class="btn" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a>`}</div>`).join(''));
+
+const eps=[['Prečo je tvoje telo stále v pohotovosti','Nervový systém','24 min'],['Ráno, ktoré nastaví celý deň','Rutiny','18 min'],['Pokojný večer bez pretáčania myšlienok','Vedená prax','15 min']];
+$('#eps').innerHTML=eps.map(e=>`<div class="ep"><a class="play" href="https://herohero.co/klubvedomehozivotaonline" aria-label="Počúvať: ${e[0]}">▶</a><div><b>${e[0]}</b><span>${e[1]}</span></div><time>${e[2]}</time></div>`).join('');
+
+/* scroll scenes */
+const nav=$('#nav'),cur=$('#kod'),hl=$('#hl'),hr=$('#hr'),side=$('#ponuka'),track=$('#track'),pic=$('#pic');
+const prog=el=>{const r=el.getBoundingClientRect(),span=el.offsetHeight-innerHeight;return span>0?Math.min(1,Math.max(0,-r.top/span)):0};
+const wide=()=>innerWidth>900&&!reduce;
+const sizeSide=()=>{side.style.height=wide()?(track.scrollWidth-innerWidth+innerHeight)+'px':''};
+const onScroll=()=>{
+  nav.classList.toggle('solid',scrollY>40);
+  if(reduce)return;
+  const p=prog(cur),e=p<.12?0:Math.min(1,(p-.12)/.55);
+  hl.style.transform=`translateX(${-e*102}%)`;hr.style.transform=`translateX(${e*102}%)`;
+  if(wide())track.style.transform=`translateX(${-prog(side)*(track.scrollWidth-innerWidth)}px)`;
+  const r=pic.parentElement.getBoundingClientRect();pic.style.transform=`translateY(${-((innerHeight-r.top)/(innerHeight+r.height))*6}%)`;
+};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{sizeSide();sizeDust();onScroll()});
+
+/* breathing */
+const modes={
+ calm:{n:'Upokojenie',s:'4-4-6',ph:[['Nádych',4,'in','Nosom, pomaly do brucha'],['Zadrž',4,'hold','Uvoľni ramená'],['Výdych',6,'out','Ústami, pomaly ako cez slamku']]},
+ box:{n:'Sústredenie',s:'4-4-4-4',ph:[['Nádych',4,'in','Nosom, plynulo'],['Zadrž',4,'hold','Pokoj, bez tlaku'],['Výdych',4,'out','Pomaly a celý'],['Pauza',4,'rest','Nechaj telo v pokoji']]},
+ sleep:{n:'Spánok',s:'4-7-8',ph:[['Nádych',4,'in','Nosom, potichu'],['Zadrž',7,'hold','Jemne, bez napätia'],['Výdych',8,'out','Ústami, s jemným šumom']]}};
+let mode='calm',run=false,pi=0,t0=0,raf=0,breathK=.64;
+const ring=$('#ring'),C=2*Math.PI*192,orb=$('#orb'),lot=$('#lot');
+ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
+const ease=x=>.5-.5*Math.cos(Math.PI*x);
+const drawModes=()=>{$('#modes').innerHTML=Object.entries(modes).map(([k,m])=>`<button type="button" class="mode" data-m="${k}" aria-pressed="${k===mode}">${m.n}<small>${m.s} s</small></button>`).join('')};
+const setOrb=k=>{breathK=k;orb.setAttribute('transform',`translate(200 200) scale(${k}) translate(-200 -200)`);lot.setAttribute('opacity',(.2+.55*(k-.6)/.4).toFixed(2))};
+
+/* sound: soft breath noise + warm tone, made in the browser */
+let ac=null,noise=null;
+const audio=()=>{if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}noise=b}catch(e){ac=null}};
+const sound=(kind,dur)=>{
+  if(!ac)return;const now=ac.currentTime,out=ac.createGain();out.connect(ac.destination);
+  if(kind==='in'||kind==='out'){
+    const src=ac.createBufferSource();src.buffer=noise;src.loop=true;
+    const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=.8;
+    const up=kind==='in';f.frequency.setValueAtTime(up?400:1100,now);f.frequency.linearRampToValueAtTime(up?1100:350,now+dur);
+    const g=ac.createGain();g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.5,now+dur*.35);g.gain.linearRampToValueAtTime(.35,now+dur*.75);g.gain.linearRampToValueAtTime(0,now+dur);
+    src.connect(f).connect(g).connect(out);src.start(now);src.stop(now+dur+.05);
+    const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(up?196:294,now);o.frequency.linearRampToValueAtTime(up?294:196,now+dur);
+    og.gain.setValueAtTime(0,now);og.gain.linearRampToValueAtTime(.05,now+dur*.4);og.gain.linearRampToValueAtTime(0,now+dur);o.connect(og).connect(out);o.start(now);o.stop(now+dur+.05);
+  }else{
+    const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=kind==='hold'?528:396;
+    og.gain.setValueAtTime(.0001,now);og.gain.exponentialRampToValueAtTime(.09,now+.02);og.gain.exponentialRampToValueAtTime(.0001,now+2.2);o.connect(og).connect(out);o.start(now);o.stop(now+2.3)}
+};
+const startPhase=now=>{t0=now;const p=modes[mode].ph[pi];sound(p[2],p[1])};
+const frame=now=>{
+  if(!run)return;const ph=modes[mode].ph,[name,d,kind,hint]=ph[pi],tt=(now-t0)/1000,x=Math.min(1,tt/d);
+  setOrb(kind==='in'?.6+.4*ease(x):kind==='out'?1-.4*ease(x):kind==='hold'?1:.6);
+  ring.style.strokeDashoffset=C*(1-x);
+  $('#phase').textContent=name;$('#secs').textContent=Math.max(1,Math.ceil(d-tt));$('#hint').textContent=hint;
+  if(x>=1){pi=(pi+1)%ph.length;startPhase(now)}
+  raf=requestAnimationFrame(frame)};
+const idle=now=>{if(run)return;setOrb(.64+.03*Math.sin(now/1100));raf=requestAnimationFrame(idle)};
+const stop=()=>{run=false;cancelAnimationFrame(raf);pi=0;ring.style.strokeDashoffset=C;$('#go').textContent='Štart';
+  $('#phase').textContent='Dýchaj';$('#secs').textContent='♡';$('#hint').textContent='Stlač Štart a sleduj kruh';
+  if(!reduce)raf=requestAnimationFrame(idle);else setOrb(.64)};
+$('#go').addEventListener('click',()=>{if(run){stop();return}
+  audio();if(ac&&ac.state==='suspended')ac.resume();
+  cancelAnimationFrame(raf);run=true;pi=0;$('#go').textContent='Stop';startPhase(performance.now());raf=requestAnimationFrame(frame)});
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;mode=b.dataset.m;drawModes();if(run){pi=0;startPhase(performance.now())}});
+drawModes();stop();
+
+/* gold dust that breathes with the orb */
+const cv=$('#dust'),cx=cv.getContext('2d'),hero=$('#top'),box=$('#orbbox');
+let P=[],W=0,H=0,ox=0,oy=0,dpr=1;
+const sizeDust=()=>{dpr=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const hb=hero.getBoundingClientRect(),bb=box.getBoundingClientRect();ox=bb.left-hb.left+bb.width/2;oy=bb.top-hb.top+bb.height/2;
+  const n=innerWidth<700?70:150,R=Math.max(W,H);P=Array.from({length:n},()=>({a:Math.random()*6.283,r:120+Math.random()*R*.7,s:.4+Math.random()*1.8,v:(Math.random()-.5)*.0012,o:.25+Math.random()*.6,tw:Math.random()*6}))};
+const dust=now=>{cx.clearRect(0,0,W,H);const k=(breathK-.6)/.4;
+  for(const p of P){p.a+=p.v;const r=p.r*(.82+.36*k),x=ox+Math.cos(p.a)*r,y=oy+Math.sin(p.a)*r*.8;
+    const al=p.o*(.55+.45*Math.sin(now/900+p.tw));cx.fillStyle=`rgba(233,210,154,${al.toFixed(3)})`;cx.beginPath();cx.arc(x,y,p.s,0,6.283);cx.fill()}
+  if(!reduce)requestAnimationFrame(dust)};
+sizeDust();requestAnimationFrame(dust);sizeSide();onScroll();
+
+/* booking */
+const svc=$('#svc');
+svc.innerHTML=offers.filter(o=>o.id!=='club').map(o=>`<option value="${o.id}">${o.t} – ${o.d} min – ${priceTxt(o)}</option>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a)svc.value=a.dataset.svc});
+const today=new Date();today.setHours(0,0,0,0);
+let view=new Date(today.getFullYear(),today.getMonth(),1),selDay=null,selTime=null;
+const times=['09:00','10:30','14:00','17:00','19:00'];
+const fmt=d=>d.toLocaleDateString('sk-SK',{weekday:'long',day:'numeric',month:'long'});
+const taken=(d,i)=>((d.getDate()*7+d.getMonth()*3+i*5)%6)===0;
+const drawCal=()=>{
+  $('#month').textContent=view.toLocaleDateString('sk-SK',{month:'long',year:'numeric'});
+  $('#prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+  const first=(view.getDay()+6)%7,len=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+  let h=['Po','Ut','St','Št','Pi','So','Ne'].map(x=>`<div class="dn">${x}</div>`).join('')+'<div></div>'.repeat(first);
+  for(let n=1;n<=len;n++){const d=new Date(view.getFullYear(),view.getMonth(),n),wd=d.getDay(),ok=d>today&&wd!==0&&wd!==6;
+    h+=`<button type="button" class="day${selDay&&+selDay===+d?' sel':''}" data-d="${n}" ${ok?'':'disabled'} aria-label="${fmt(d)}">${n}</button>`}
+  $('#days').innerHTML=h};
+const drawSlots=()=>{$('#slots').innerHTML=selDay?times.map((t,i)=>`<button type="button" class="slot${selTime===t?' sel':''}" data-t="${t}" ${taken(selDay,i)?'disabled aria-label="'+t+' obsadené"':''}>${t}</button>`).join(''):'<span style="color:var(--mute)">Najprv vyber deň v kalendári.</span>'};
+const drawSum=()=>{$('#sum').textContent=selDay&&selTime?`Vybraný termín: ${fmt(selDay)}, ${selTime}`:selDay?`Vybraný deň: ${fmt(selDay)} – vyber čas`:'Vybraný termín: zatiaľ žiadny'};
+$('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||b.disabled)return;selDay=new Date(view.getFullYear(),view.getMonth(),+b.dataset.d);selTime=null;drawCal();drawSlots();drawSum()});
+$('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;selTime=b.dataset.t;drawSlots();drawSum()});
+$('#prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()});
+$('#next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#name').value.trim(),m=$('#mail').value.trim(),err=$('#err');
+  if(!selDay||!selTime){err.textContent='Vyber deň a čas v kalendári.';return}
+  if(!n){err.textContent='Doplň svoje meno.';$('#name').focus();return}
+  if(!/^\S+@\S+\.\S+$/.test(m)){err.textContent='Zadaj platný e-mail, napríklad meno@email.sk.';$('#mail').focus();return}
+  err.textContent='';const o=offers.find(x=>x.id===svc.value);
+  $('#okText').textContent=`${n}, tvoj termín: ${o.t}, ${fmt(selDay)} o ${selTime} (${o.d} min, ${priceTxt(o)}). Potvrdenie a odkaz na videohovor ti príde na ${m}.`;
+  $('#form').style.display='none';$('#ok').classList.add('show')});
+$('#again').addEventListener('click',()=>{$('#form').reset();selDay=selTime=null;drawCal();drawSlots();drawSum();$('#ok').classList.remove('show');$('#form').style.display=''});
+drawCal();drawSlots();
+}
+</script>
+</body>
+</html>
