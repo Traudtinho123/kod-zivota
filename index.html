@@ -191,7 +191,7 @@ footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);disp
     </div>
     <p id="hint" aria-live="polite">Stlač Štart a sleduj kruh</p>
     <button class="btn" id="go" type="button">Štart</button>
-    <span class="sound">So zvukom nádychu a výdychu – zapni si reproduktor</span>
+    <span class="sound">S jemným zvukom – zapni si reproduktor</span>
   </div>
 </header>
 
@@ -335,23 +335,33 @@ const ease=x=>.5-.5*Math.cos(Math.PI*x);
 const drawModes=()=>{$('#modes').innerHTML=Object.entries(modes).map(([k,m])=>`<button type="button" class="mode" data-m="${k}" aria-pressed="${k===mode}">${m.n}<small>${m.s} s</small></button>`).join('')};
 const setOrb=k=>{breathK=k;orb.setAttribute('transform',`translate(200 200) scale(${k}) translate(-200 -200)`);lot.setAttribute('opacity',(.2+.55*(k-.6)/.4).toFixed(2))};
 
-/* sound: soft breath noise + warm tone, made in the browser */
-let ac=null,noise=null;
-const audio=()=>{if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)();const b=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=b.getChannelData(0);let last=0;for(let i=0;i<d.length;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}noise=b}catch(e){ac=null}};
-const sound=(kind,dur)=>{
-  if(!ac)return;const now=ac.currentTime,out=ac.createGain();out.connect(ac.destination);
-  if(kind==='in'||kind==='out'){
-    const src=ac.createBufferSource();src.buffer=noise;src.loop=true;
-    const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=.8;
-    const up=kind==='in';f.frequency.setValueAtTime(up?400:1100,now);f.frequency.linearRampToValueAtTime(up?1100:350,now+dur);
-    const g=ac.createGain();g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(.5,now+dur*.35);g.gain.linearRampToValueAtTime(.35,now+dur*.75);g.gain.linearRampToValueAtTime(0,now+dur);
-    src.connect(f).connect(g).connect(out);src.start(now);src.stop(now+dur+.05);
-    const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(up?196:294,now);o.frequency.linearRampToValueAtTime(up?294:196,now+dur);
-    og.gain.setValueAtTime(0,now);og.gain.linearRampToValueAtTime(.05,now+dur*.4);og.gain.linearRampToValueAtTime(0,now+dur);o.connect(og).connect(out);o.start(now);o.stop(now+dur+.05);
-  }else{
-    const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=kind==='hold'?528:396;
-    og.gain.setValueAtTime(.0001,now);og.gain.exponentialRampToValueAtTime(.09,now+.02);og.gain.exponentialRampToValueAtTime(.0001,now+2.2);o.connect(og).connect(out);o.start(now);o.stop(now+2.3)}
-};
+/* sound: warm, harmonic chord pad with soft reverb, made in the browser */
+let ac=null,master=null,verb=null;
+const audio=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}}
+  if(ac.state==='suspended')ac.resume();
+  master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+  if(!verb){const len=ac.sampleRate*3.5,ir=ac.createBuffer(2,len,ac.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
+    verb=ac.createConvolver();verb.buffer=ir}
+  const wet=ac.createGain();wet.gain.value=.45;verb.connect(wet).connect(master)};
+const silence=()=>{if(!ac||!master)return;const m=master,now=ac.currentTime;
+  m.gain.cancelScheduledValues(now);m.gain.setValueAtTime(m.gain.value,now);m.gain.linearRampToValueAtTime(0,now+.06);
+  setTimeout(()=>{try{m.disconnect()}catch(e){}},120);try{verb.disconnect()}catch(e){};master=null};
+const CHORD=[220,329.63,440,554.37];   /* A-Dur: weich und offen */
+const pad=(d,from,to,g0,g1,f0,f1)=>{
+  const now=ac.currentTime,end=now+d,env=ac.createGain(),lp=ac.createBiquadFilter();
+  lp.type='lowpass';lp.Q.value=.4;lp.frequency.setValueAtTime(f0,now);lp.frequency.exponentialRampToValueAtTime(f1,end);
+  env.gain.setValueAtTime(g0,now);env.gain.linearRampToValueAtTime(g1,end);env.gain.linearRampToValueAtTime(.0001,end+.9);
+  lp.connect(env);env.connect(master);env.connect(verb);
+  CHORD.forEach((f,i)=>[0,4].forEach(cent=>{const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=f*Math.pow(2,cent/1200)*from;
+    o.frequency.linearRampToValueAtTime(f*Math.pow(2,cent/1200)*to,end);og.gain.value=[.5,.35,.25,.15][i]/2;o.connect(og).connect(lp);o.start(now);o.stop(end+1)}))};
+const bell=f=>{const now=ac.currentTime;[[1,.06],[2,.02],[3,.008]].forEach(([h,g])=>{const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.value=f*h;
+  og.gain.setValueAtTime(.0001,now);og.gain.exponentialRampToValueAtTime(g,now+.03);og.gain.exponentialRampToValueAtTime(.0001,now+3.5);o.connect(og);og.connect(master);og.connect(verb);o.start(now);o.stop(now+3.6)})};
+const sound=(kind,dur)=>{if(!ac||!master)return;
+  if(kind==='in')pad(dur,1,1,.0001,.11,450,2200);
+  else if(kind==='out')pad(dur,1,1,.11,.0001,2200,350);
+  else if(kind==='hold'){pad(dur,1,1,.07,.06,1600,1400);bell(880)}
+  else bell(659.25)};
 const startPhase=now=>{t0=now;const p=modes[mode].ph[pi];sound(p[2],p[1])};
 const frame=now=>{
   if(!run)return;const ph=modes[mode].ph,[name,d,kind,hint]=ph[pi],tt=(now-t0)/1000,x=Math.min(1,tt/d);
@@ -361,13 +371,13 @@ const frame=now=>{
   if(x>=1){pi=(pi+1)%ph.length;startPhase(now)}
   raf=requestAnimationFrame(frame)};
 const idle=now=>{if(run)return;setOrb(.64+.03*Math.sin(now/1100));raf=requestAnimationFrame(idle)};
-const stop=()=>{run=false;cancelAnimationFrame(raf);pi=0;ring.style.strokeDashoffset=C;$('#go').textContent='Štart';
+const stop=()=>{run=false;silence();cancelAnimationFrame(raf);pi=0;ring.style.strokeDashoffset=C;$('#go').textContent='Štart';
   $('#phase').textContent='Dýchaj';$('#secs').textContent='♡';$('#hint').textContent='Stlač Štart a sleduj kruh';
   if(!reduce)raf=requestAnimationFrame(idle);else setOrb(.64)};
 $('#go').addEventListener('click',()=>{if(run){stop();return}
-  audio();if(ac&&ac.state==='suspended')ac.resume();
+  audio();
   cancelAnimationFrame(raf);run=true;pi=0;$('#go').textContent='Stop';startPhase(performance.now());raf=requestAnimationFrame(frame)});
-$('#modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;mode=b.dataset.m;drawModes();if(run){pi=0;startPhase(performance.now())}});
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;mode=b.dataset.m;drawModes();if(run){silence();audio();pi=0;startPhase(performance.now())}});
 drawModes();stop();
 
 /* gold dust that breathes with the orb */
