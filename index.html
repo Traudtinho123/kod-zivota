@@ -137,17 +137,12 @@ footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);disp
 .slogan{margin:0;text-align:center;text-wrap:balance;font:500 clamp(28px,3.2vw,42px)/1.1 "EB Garamond",serif;background:linear-gradient(180deg,#F2DFA8,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:none}
 .try{margin:4px 0 0;text-align:center;font-weight:700;font-size:17px;color:var(--gold2)}
 /* closed: only the Dýchaj orb invites; open: choose an exercise, then Start */
-.opener{position:absolute;inset:18%;border-radius:50%;border:0;background:transparent;cursor:pointer;color:transparent;font-size:0;z-index:2}
-.opener:focus-visible{outline:3px solid var(--gold2);outline-offset:6px}
-#free{margin-top:6px;padding:4px 14px;border-radius:999px;background:var(--wood);color:var(--gold2);font:700 13px Manrope,sans-serif;letter-spacing:.04em}
-.breath:not(.open) .orbbox::after{content:"";position:absolute;inset:16%;border-radius:50%;border:2px solid var(--gold2);animation:ping 2.6s cubic-bezier(.2,.7,.2,1) infinite;pointer-events:none}
-.breath:not(.open) .orbbox{transition:transform .4s cubic-bezier(.2,.75,.15,1)}
-.breath:not(.open) .orbbox:hover{transform:scale(1.03)}
-.breath:not(.open) .modes,.breath:not(.open) #go,.breath:not(.open) .sound{display:none}
-.breath.open #free,.breath.open .opener{display:none}
-.breath.open .mode{animation:pick .6s cubic-bezier(.2,.75,.15,1) both}
-.breath.open .mode:nth-child(2){animation-delay:.08s}.breath.open .mode:nth-child(3){animation-delay:.16s}
-.breath.open #go,.breath.open .sound{animation:pick .6s .24s cubic-bezier(.2,.75,.15,1) both}
+/* closed: only the free-trial badge; after picking an exercise the Dýchaj orb with Start/Stop appears */
+.modes{display:none!important}
+.breath:not(.open) .orbbox,.breath:not(.open) #hint,.breath:not(.open) #go,.breath:not(.open) .sound{display:none}
+.breath.open .orbbox{animation:orbin .9s cubic-bezier(.2,.75,.15,1) both}
+.breath.open #hint,.breath.open #go,.breath.open .sound{animation:pick .6s .25s cubic-bezier(.2,.75,.15,1) both}
+@keyframes orbin{from{opacity:0;transform:scale(.85)}}
 @keyframes pick{from{opacity:0;transform:translateY(14px) scale(.96)}}
 #go:disabled{opacity:.45;cursor:default;box-shadow:none}
 .modes{order:3}.breath #hint{order:4}.breath #go{order:5}.breath .sound{order:6}
@@ -227,7 +222,7 @@ h2.sp.in::after{transform:none}
 .big{flex-basis:100%;display:flex;justify-content:center;font:600 clamp(64px,15vw,240px)/.9 "EB Garamond",serif;margin-bottom:24px;white-space:nowrap}
 .big span{display:inline-block;background:linear-gradient(180deg,#F2DFA8,#8a6520);-webkit-background-clip:text;background-clip:text;color:transparent;animation:float 6s ease-in-out infinite;animation-delay:calc(var(--i)*-.45s)}
 @keyframes float{50%{transform:translateY(-.08em)}}
-@media(prefers-reduced-motion:reduce){.tryme,.tryme::before,.hb svg,.navtry svg,.trymenu button{animation:none!important}.breath .orbbox::after,.breath.open .mode,.breath.open #go,.breath.open .sound{animation:none}.grain,.cue,.waves,.eq,#bline{display:none}.sp .w>span{transform:none;transition:none}h2.sp::after{transform:none}.orbit,.big span,.ep .play::after{animation:none}.offer{transform:none}.btn{translate:none}}
+@media(prefers-reduced-motion:reduce){.tryme,.tryme::before,.hb svg,.navtry svg,.trymenu button{animation:none!important}.breath.open .orbbox,.breath.open #hint,.breath.open #go,.breath.open .sound{animation:none}.grain,.cue,.waves,.eq,#bline{display:none}.sp .w>span{transform:none;transition:none}h2.sp::after{transform:none}.orbit,.big span,.ep .play::after{animation:none}.offer{transform:none}.btn{translate:none}}
 </style>
 </head>
 <body>
@@ -293,8 +288,7 @@ h2.sp.in::after{transform:none}
           <g id="lot" transform="translate(200 300) scale(.7)" fill="#C9A24D" opacity=".3"><use href="#lotus"/></g>
         </g>
       </svg>
-      <div class="center"><div><span id="phase">Dýchaj</span><span id="secs">♡</span><span id="free">zadarmo</span></div></div>
-      <button class="opener" id="opener" type="button" aria-expanded="false" aria-controls="modes">Dýchaj – vyskúšaj zadarmo</button>
+      <div class="center"><div><span id="phase">Dýchaj</span><span id="secs">♡</span></div></div>
     </div>
     <p id="hint" aria-live="polite">Klikni na Dýchaj a vyber si cvičenie</p>
     <button class="btn" id="go" type="button">Štart</button>
@@ -500,11 +494,10 @@ const frame=now=>{
   if(x>=1){pi=(pi+1)%ph.length;startPhase(now)}
   raf=requestAnimationFrame(frame)};
 const idle=now=>{if(run)return;setOrb(.64+.03*Math.sin(now/1100));raf=requestAnimationFrame(idle)};
-const restHint=()=>!opened?'Klikni na Dýchaj a vyber si cvičenie':mode?'Stlač Štart a sleduj kruh':'Vyber si jedno z troch cvičení';
+const restHint=()=>mode?`${modes[mode].n} ${modes[mode].s} s – stlač Štart a sleduj kruh`:'Vyber si cvičenie';
 const stop=()=>{run=false;silence();cancelAnimationFrame(raf);pi=0;ring.style.strokeDashoffset=C;$('#go').textContent='Štart';$('#go').disabled=!mode;
   $('#phase').textContent='Dýchaj';$('#secs').textContent='♡';$('#hint').textContent=restHint();
   if(!reduce)raf=requestAnimationFrame(idle);else setOrb(.64)};
-$('#opener').addEventListener('click',()=>{opened=true;$('#breath').classList.add('open');$('#opener').setAttribute('aria-expanded','true');$('#hint').textContent=restHint();setTimeout(()=>$('#modes .mode')?.focus({preventScroll:true}),50)});
 $('#go').addEventListener('click',()=>{if(run){stop();return}if(!mode)return;
   audio();startBed(mode);
   cancelAnimationFrame(raf);run=true;pi=0;$('#go').textContent='Stop';startPhase(performance.now());raf=requestAnimationFrame(frame)});
@@ -520,7 +513,7 @@ tryme.addEventListener('click',()=>openMenu(menu.hidden));
 document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('.tryw'))openMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){openMenu(false);tryme.focus()}});
 menu.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;openMenu(false);
-  if(run)stop();opened=true;$('#breath').classList.add('open');$('#opener').setAttribute('aria-expanded','true');
+  if(run)stop();opened=true;$('#breath').classList.add('open');requestAnimationFrame(sizeDust);
   mode=b.dataset.m;drawModes();$('#go').disabled=false;$('#hint').textContent=restHint();$('#freq').textContent=BEDS[mode].label;
   $('#orbbox').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(()=>$('#go').focus({preventScroll:true}),reduce?0:700)});
 $('#navtry').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(()=>openMenu(true),reduce?0:500)});
