@@ -161,12 +161,6 @@ footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);disp
 .cue::before{content:"";width:3px;height:8px;border-radius:3px;background:var(--gold2);animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:0}30%{opacity:1}80%{transform:translateY(14px);opacity:0}100%{opacity:0}}
 @media(max-width:900px){.cue{display:none}.waves{height:90px}.hero{padding-bottom:120px}}
-/* marquee of the breath words */
-.marq{background:var(--wood);color:var(--ivory);overflow:hidden;border-block:1px solid #c9a24d33;padding:clamp(18px,3vw,34px) 0}
-.marq .row{display:flex;width:max-content;align-items:center;gap:.5em;font:600 clamp(52px,9vw,128px)/1 "EB Garamond",serif;white-space:nowrap;will-change:transform}
-.marq .row span:nth-child(4n+1){background:linear-gradient(180deg,#F2DFA8,#B88D38);-webkit-background-clip:text;background-clip:text;color:transparent}
-.marq .row span:nth-child(4n+3){color:transparent;-webkit-text-stroke:1.2px #e9d29a}
-.marq .row svg{width:.55em;height:.55em;flex:none;fill:none;stroke:#C9A24D;stroke-width:5}
 /* headings rise out of a mask, word by word */
 .sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .sp .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i)*70ms)}
@@ -268,7 +262,6 @@ h2.sp.in::after{transform:none}
   </div>
 </header>
 
-<div class="marq" aria-hidden="true"><div class="row" id="marq"></div></div>
 
 <section class="curtain" id="kod">
   <div class="stage">
@@ -511,11 +504,7 @@ const fine=matchMedia('(pointer:fine)').matches;
 document.body.insertAdjacentHTML('afterbegin','<div class="grain" aria-hidden="true"></div><div id="bline" aria-hidden="true"></div>');
 const bline=$('#bline');
 
-/* marquee words */
-const lotusIco='<svg viewBox="-60 -50 120 90"><use href="#lotus"/></svg>';
-const words=['Nádych','Zadrž','Výdych','Konaj vedome','Objav seba','Tvor svoj život'];
-const mq=$('#marq');mq.innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>${lotusIco}`).join('');
-let mx=0,vel=0,lastY=scrollY;
+let vel=0,lastY=scrollY;
 
 /* split h2 into masked words */
 document.querySelectorAll('section h2').forEach(h=>{h.classList.add('sp');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ')});
@@ -542,7 +531,6 @@ const fx=now=>{
   bline.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
   px+=(tpx-px)*.05;py+=(tpy-py)*.05;
   if(!reduce){
-    mx-=.6+Math.abs(vel)*.35;const half=mq.scrollWidth/2;if(-mx>half)mx+=half;mq.style.transform=`translateX(${mx}px) skewX(${Math.max(-8,Math.min(8,-vel*.25))}deg)`;
     if(heroVis)drawWaves(now);
   }
   requestAnimationFrame(fx)};
