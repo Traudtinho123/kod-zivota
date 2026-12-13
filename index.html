@@ -133,6 +133,9 @@ blockquote{margin:0 0 20px;font:500 clamp(28px,3.4vw,40px)/1.15 "EB Garamond",se
 @media(max-width:900px){.about{grid-template-columns:1fr}.photo{width:75%;margin:auto}}
 footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 span{animation:none;opacity:1;filter:none;transform:none}.curtain{height:auto}.curtain .stage{position:static;height:auto;padding:90px 5vw}.half{display:none}.side{height:auto!important}.side .stage{position:static;height:auto;padding:64px 0}.track{transform:none!important;overflow-x:auto}}
+.invite{display:grid;gap:4px;justify-items:center;margin-bottom:6px}
+.slogan{margin:0;text-align:center;text-wrap:balance;font:500 clamp(28px,3.2vw,42px)/1.1 "EB Garamond",serif;background:linear-gradient(180deg,#F2DFA8,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:none}
+.try{margin:0;text-align:center;font-size:15px;color:#faf5ecb3}
 /* ===== FX layer: the breath travels through the whole page ===== */
 .grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #bline{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#9A7428,#F2DFA8 70%,#fff);box-shadow:0 0 12px #e9d29a}
@@ -228,6 +231,7 @@ h2.sp.in::after{transform:none}
     <div class="cta"><a class="btn" href="#rezervacia">Rezervovať termín</a><a class="btn ghost" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do klubu</a></div>
   </div>
   <div class="breath">
+    <div class="invite"><p class="slogan">Nadýchni sa. Precíť. Buď&nbsp;pri&nbsp;sebe.</p><p class="try">Vyskúšaj si to zadarmo – hneď teraz, tu na stránke</p></div>
     <div class="modes" id="modes"></div>
     <div class="orbbox" id="orbbox">
       <svg viewBox="0 0 400 400" aria-hidden="true">
