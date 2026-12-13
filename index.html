@@ -135,7 +135,22 @@ footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);disp
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 span{animation:none;opacity:1;filter:none;transform:none}.curtain{height:auto}.curtain .stage{position:static;height:auto;padding:90px 5vw}.half{display:none}.side{height:auto!important}.side .stage{position:static;height:auto;padding:64px 0}.track{transform:none!important;overflow-x:auto}}
 .invite{display:grid;gap:4px;justify-items:center;margin-bottom:6px}
 .slogan{margin:0;text-align:center;text-wrap:balance;font:500 clamp(28px,3.2vw,42px)/1.1 "EB Garamond",serif;background:linear-gradient(180deg,#F2DFA8,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:none}
-.try{margin:0;text-align:center;font-size:15px;color:#faf5ecb3}
+.try{margin:4px 0 0;text-align:center;font-weight:700;font-size:17px;color:var(--gold2)}
+/* closed: only the Dýchaj orb invites; open: choose an exercise, then Start */
+.opener{position:absolute;inset:18%;border-radius:50%;border:0;background:transparent;cursor:pointer;color:transparent;font-size:0;z-index:2}
+.opener:focus-visible{outline:3px solid var(--gold2);outline-offset:6px}
+#free{margin-top:6px;padding:4px 14px;border-radius:999px;background:var(--wood);color:var(--gold2);font:700 13px Manrope,sans-serif;letter-spacing:.04em}
+.breath:not(.open) .orbbox::after{content:"";position:absolute;inset:16%;border-radius:50%;border:2px solid var(--gold2);animation:ping 2.6s cubic-bezier(.2,.7,.2,1) infinite;pointer-events:none}
+.breath:not(.open) .orbbox{transition:transform .4s cubic-bezier(.2,.75,.15,1)}
+.breath:not(.open) .orbbox:hover{transform:scale(1.03)}
+.breath:not(.open) .modes,.breath:not(.open) #go,.breath:not(.open) .sound{display:none}
+.breath.open #free,.breath.open .opener{display:none}
+.breath.open .mode{animation:pick .6s cubic-bezier(.2,.75,.15,1) both}
+.breath.open .mode:nth-child(2){animation-delay:.08s}.breath.open .mode:nth-child(3){animation-delay:.16s}
+.breath.open #go,.breath.open .sound{animation:pick .6s .24s cubic-bezier(.2,.75,.15,1) both}
+@keyframes pick{from{opacity:0;transform:translateY(14px) scale(.96)}}
+#go:disabled{opacity:.45;cursor:default;box-shadow:none}
+.modes{order:3}.breath #hint{order:4}.breath #go{order:5}.breath .sound{order:6}
 /* ===== FX layer: the breath travels through the whole page ===== */
 .grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #bline{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#9A7428,#F2DFA8 70%,#fff);box-shadow:0 0 12px #e9d29a}
@@ -146,12 +161,6 @@ footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);disp
 .cue::before{content:"";width:3px;height:8px;border-radius:3px;background:var(--gold2);animation:cue 2.2s ease-in-out infinite}
 @keyframes cue{0%{transform:translateY(0);opacity:0}30%{opacity:1}80%{transform:translateY(14px);opacity:0}100%{opacity:0}}
 @media(max-width:900px){.cue{display:none}.waves{height:90px}.hero{padding-bottom:120px}}
-/* marquee of the breath words */
-.marq{background:var(--wood);color:var(--ivory);overflow:hidden;border-block:1px solid #c9a24d33;padding:clamp(18px,3vw,34px) 0}
-.marq .row{display:flex;width:max-content;align-items:center;gap:.5em;font:600 clamp(52px,9vw,128px)/1 "EB Garamond",serif;white-space:nowrap;will-change:transform}
-.marq .row span:nth-child(4n+1){background:linear-gradient(180deg,#F2DFA8,#B88D38);-webkit-background-clip:text;background-clip:text;color:transparent}
-.marq .row span:nth-child(4n+3){color:transparent;-webkit-text-stroke:1.2px #e9d29a}
-.marq .row svg{width:.55em;height:.55em;flex:none;fill:none;stroke:#C9A24D;stroke-width:5}
 /* headings rise out of a mask, word by word */
 .sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
 .sp .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i)*70ms)}
@@ -188,7 +197,7 @@ h2.sp.in::after{transform:none}
 .big{flex-basis:100%;display:flex;justify-content:center;font:600 clamp(64px,15vw,240px)/.9 "EB Garamond",serif;margin-bottom:24px;white-space:nowrap}
 .big span{display:inline-block;background:linear-gradient(180deg,#F2DFA8,#8a6520);-webkit-background-clip:text;background-clip:text;color:transparent;animation:float 6s ease-in-out infinite;animation-delay:calc(var(--i)*-.45s)}
 @keyframes float{50%{transform:translateY(-.08em)}}
-@media(prefers-reduced-motion:reduce){.grain,.cue,.waves,.eq,#bline{display:none}.sp .w>span{transform:none;transition:none}h2.sp::after{transform:none}.orbit,.big span,.ep .play::after{animation:none}.offer{transform:none}.btn{translate:none}}
+@media(prefers-reduced-motion:reduce){.breath .orbbox::after,.breath.open .mode,.breath.open #go,.breath.open .sound{animation:none}.grain,.cue,.waves,.eq,#bline{display:none}.sp .w>span{transform:none;transition:none}h2.sp::after{transform:none}.orbit,.big span,.ep .play::after{animation:none}.offer{transform:none}.btn{translate:none}}
 </style>
 </head>
 <body>
@@ -230,8 +239,8 @@ h2.sp.in::after{transform:none}
     <p class="lead">Transformačný program pre tvoj sebarozvoj a pokojnú myseľ. Začni hneď teraz – jednou minútou vedomého dychu.</p>
     <div class="cta"><a class="btn" href="#rezervacia">Rezervovať termín</a><a class="btn ghost" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do klubu</a></div>
   </div>
-  <div class="breath">
-    <div class="invite"><p class="slogan">Nadýchni sa. Precíť. Buď&nbsp;pri&nbsp;sebe.</p><p class="try">Vyskúšaj si to zadarmo – hneď teraz, tu na stránke</p></div>
+  <div class="breath" id="breath">
+    <div class="invite"><p class="slogan">Nájdi cestu späť k&nbsp;sebe.<br>Objav silu svojho dychu.</p><p class="try">Vyskúšaj teraz zadarmo.</p></div>
     <div class="modes" id="modes"></div>
     <div class="orbbox" id="orbbox">
       <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -244,15 +253,15 @@ h2.sp.in::after{transform:none}
           <g id="lot" transform="translate(200 300) scale(.7)" fill="#C9A24D" opacity=".3"><use href="#lotus"/></g>
         </g>
       </svg>
-      <div class="center"><div><span id="phase">Dýchaj</span><span id="secs">♡</span></div></div>
+      <div class="center"><div><span id="phase">Dýchaj</span><span id="secs">♡</span><span id="free">zadarmo</span></div></div>
+      <button class="opener" id="opener" type="button" aria-expanded="false" aria-controls="modes">Dýchaj – vyskúšaj zadarmo</button>
     </div>
-    <p id="hint" aria-live="polite">Stlač Štart a sleduj kruh</p>
+    <p id="hint" aria-live="polite">Klikni na Dýchaj a vyber si cvičenie</p>
     <button class="btn" id="go" type="button">Štart</button>
     <span class="sound">S jemným zvukom – zapni si reproduktor</span>
   </div>
 </header>
 
-<div class="marq" aria-hidden="true"><div class="row" id="marq"></div></div>
 
 <section class="curtain" id="kod">
   <div class="stage">
@@ -387,11 +396,11 @@ const modes={
  calm:{n:'Upokojenie',s:'4-4-6',ph:[['Nádych',4,'in','Nosom, pomaly do brucha'],['Zadrž',4,'hold','Uvoľni ramená'],['Výdych',6,'out','Ústami, pomaly ako cez slamku']]},
  box:{n:'Sústredenie',s:'4-4-4-4',ph:[['Nádych',4,'in','Nosom, plynulo'],['Zadrž',4,'hold','Pokoj, bez tlaku'],['Výdych',4,'out','Pomaly a celý'],['Pauza',4,'rest','Nechaj telo v pokoji']]},
  sleep:{n:'Spánok',s:'4-7-8',ph:[['Nádych',4,'in','Nosom, potichu'],['Zadrž',7,'hold','Jemne, bez napätia'],['Výdych',8,'out','Ústami, s jemným šumom']]}};
-let mode='calm',run=false,pi=0,t0=0,raf=0,breathK=.64;
+let mode=null,opened=false,run=false,pi=0,t0=0,raf=0,breathK=.64;
 const ring=$('#ring'),C=2*Math.PI*192,orb=$('#orb'),lot=$('#lot');
 ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
 const ease=x=>.5-.5*Math.cos(Math.PI*x);
-const drawModes=()=>{$('#modes').innerHTML=Object.entries(modes).map(([k,m])=>`<button type="button" class="mode" data-m="${k}" aria-pressed="${k===mode}">${m.n}<small>${m.s} s</small></button>`).join('')};
+const drawModes=()=>{const ex=document.querySelectorAll('#modes .mode');if(ex.length){ex.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));return}$('#modes').innerHTML=Object.entries(modes).map(([k,m])=>`<button type="button" class="mode" data-m="${k}" aria-pressed="${k===mode}">${m.n}<small>${m.s} s</small></button>`).join('')};
 const setOrb=k=>{breathK=k;orb.setAttribute('transform',`translate(200 200) scale(${k}) translate(-200 -200)`);lot.setAttribute('opacity',(.2+.55*(k-.6)/.4).toFixed(2))};
 
 /* sound: warm, harmonic chord pad with soft reverb, made in the browser */
@@ -434,13 +443,15 @@ const frame=now=>{
   if(x>=1){pi=(pi+1)%ph.length;startPhase(now)}
   raf=requestAnimationFrame(frame)};
 const idle=now=>{if(run)return;setOrb(.64+.03*Math.sin(now/1100));raf=requestAnimationFrame(idle)};
-const stop=()=>{run=false;silence();cancelAnimationFrame(raf);pi=0;ring.style.strokeDashoffset=C;$('#go').textContent='Štart';
-  $('#phase').textContent='Dýchaj';$('#secs').textContent='♡';$('#hint').textContent='Stlač Štart a sleduj kruh';
+const restHint=()=>!opened?'Klikni na Dýchaj a vyber si cvičenie':mode?'Stlač Štart a sleduj kruh':'Vyber si jedno z troch cvičení';
+const stop=()=>{run=false;silence();cancelAnimationFrame(raf);pi=0;ring.style.strokeDashoffset=C;$('#go').textContent='Štart';$('#go').disabled=!mode;
+  $('#phase').textContent='Dýchaj';$('#secs').textContent='♡';$('#hint').textContent=restHint();
   if(!reduce)raf=requestAnimationFrame(idle);else setOrb(.64)};
-$('#go').addEventListener('click',()=>{if(run){stop();return}
+$('#opener').addEventListener('click',()=>{opened=true;$('#breath').classList.add('open');$('#opener').setAttribute('aria-expanded','true');$('#hint').textContent=restHint();setTimeout(()=>$('#modes .mode')?.focus({preventScroll:true}),50)});
+$('#go').addEventListener('click',()=>{if(run){stop();return}if(!mode)return;
   audio();
   cancelAnimationFrame(raf);run=true;pi=0;$('#go').textContent='Stop';startPhase(performance.now());raf=requestAnimationFrame(frame)});
-$('#modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;mode=b.dataset.m;drawModes();if(run){silence();audio();pi=0;startPhase(performance.now())}});
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('.mode');if(!b)return;mode=b.dataset.m;drawModes();$('#go').disabled=false;if(!run)$('#hint').textContent=restHint();if(run){silence();audio();pi=0;startPhase(performance.now())}});
 drawModes();stop();
 
 /* gold dust that breathes with the orb */
@@ -493,11 +504,7 @@ const fine=matchMedia('(pointer:fine)').matches;
 document.body.insertAdjacentHTML('afterbegin','<div class="grain" aria-hidden="true"></div><div id="bline" aria-hidden="true"></div>');
 const bline=$('#bline');
 
-/* marquee words */
-const lotusIco='<svg viewBox="-60 -50 120 90"><use href="#lotus"/></svg>';
-const words=['Nádych','Zadrž','Výdych','Konaj vedome','Objav seba','Tvor svoj život'];
-const mq=$('#marq');mq.innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>${lotusIco}`).join('');
-let mx=0,vel=0,lastY=scrollY;
+let vel=0,lastY=scrollY;
 
 /* split h2 into masked words */
 document.querySelectorAll('section h2').forEach(h=>{h.classList.add('sp');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ')});
@@ -524,7 +531,6 @@ const fx=now=>{
   bline.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
   px+=(tpx-px)*.05;py+=(tpy-py)*.05;
   if(!reduce){
-    mx-=.6+Math.abs(vel)*.35;const half=mq.scrollWidth/2;if(-mx>half)mx+=half;mq.style.transform=`translateX(${mx}px) skewX(${Math.max(-8,Math.min(8,-vel*.25))}deg)`;
     if(heroVis)drawWaves(now);
   }
   requestAnimationFrame(fx)};
