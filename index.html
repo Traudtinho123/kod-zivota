@@ -133,6 +133,62 @@ blockquote{margin:0 0 20px;font:500 clamp(28px,3.4vw,40px)/1.15 "EB Garamond",se
 @media(max-width:900px){.about{grid-template-columns:1fr}.photo{width:75%;margin:auto}}
 footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 span{animation:none;opacity:1;filter:none;transform:none}.curtain{height:auto}.curtain .stage{position:static;height:auto;padding:90px 5vw}.half{display:none}.side{height:auto!important}.side .stage{position:static;height:auto;padding:64px 0}.track{transform:none!important;overflow-x:auto}}
+.invite{display:grid;gap:4px;justify-items:center;margin-bottom:6px}
+.slogan{margin:0;text-align:center;text-wrap:balance;font:500 clamp(28px,3.2vw,42px)/1.1 "EB Garamond",serif;background:linear-gradient(180deg,#F2DFA8,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:none}
+.try{margin:0;text-align:center;font-size:15px;color:#faf5ecb3}
+/* ===== FX layer: the breath travels through the whole page ===== */
+.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#bline{position:fixed;top:0;left:0;right:0;height:2px;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#9A7428,#F2DFA8 70%,#fff);box-shadow:0 0 12px #e9d29a}
+.hero .light{position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px circle at var(--mx,72%) var(--my,50%),#e9d29a1f,transparent 65%);transition:background .2s}
+.waves{position:absolute!important;left:0;right:0;bottom:0;width:100%;height:clamp(120px,24vh,240px);pointer-events:none}
+.waves path{fill:none;stroke:url(#gg);stroke-linecap:round}
+.cue{position:absolute!important;left:50%;bottom:22px;translate:-50% 0;width:26px;height:42px;border-radius:14px;border:1.5px solid #e9d29a88;display:grid;justify-items:center;padding-top:7px}
+.cue::before{content:"";width:3px;height:8px;border-radius:3px;background:var(--gold2);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:0}30%{opacity:1}80%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@media(max-width:900px){.cue{display:none}.waves{height:90px}.hero{padding-bottom:120px}}
+/* marquee of the breath words */
+.marq{background:var(--wood);color:var(--ivory);overflow:hidden;border-block:1px solid #c9a24d33;padding:clamp(18px,3vw,34px) 0}
+.marq .row{display:flex;width:max-content;align-items:center;gap:.5em;font:600 clamp(52px,9vw,128px)/1 "EB Garamond",serif;white-space:nowrap;will-change:transform}
+.marq .row span:nth-child(4n+1){background:linear-gradient(180deg,#F2DFA8,#B88D38);-webkit-background-clip:text;background-clip:text;color:transparent}
+.marq .row span:nth-child(4n+3){color:transparent;-webkit-text-stroke:1.2px #e9d29a}
+.marq .row svg{width:.55em;height:.55em;flex:none;fill:none;stroke:#C9A24D;stroke-width:5}
+/* headings rise out of a mask, word by word */
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.sp .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.75,.15,1);transition-delay:calc(var(--i)*70ms)}
+.sp.in .w>span{transform:none}
+h2.sp::after{content:"";display:block;width:64px;height:2px;margin-top:.35em;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:0;transition:transform 1.2s .4s cubic-bezier(.2,.75,.15,1)}
+h2.sp.in::after{transform:none}
+/* offers: tilt + gold spotlight under the pointer */
+.offer{position:relative;overflow:hidden;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.75,.15,1),box-shadow .5s}
+.offer::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(340px circle at var(--x,50%) var(--y,50%),#f2dfa833,transparent 60%)}
+.offer:hover{box-shadow:0 30px 60px -30px #000c,0 0 0 1px #e9d29a88}.offer:hover::after{opacity:1}
+.offer>*{position:relative;z-index:1}
+/* magnetic buttons */
+.btn{translate:var(--tx,0) var(--ty,0);transition:transform .2s,translate .35s cubic-bezier(.2,.75,.15,1),box-shadow .3s}
+.btn:not(.ghost):hover{box-shadow:0 12px 34px -10px #E3C47A}
+/* podcast: live sound bars + pulsing play */
+.eq{position:absolute;left:0;right:0;bottom:0;height:20%;display:flex;align-items:flex-end;gap:3px;padding:0 16px 14px;pointer-events:none;opacity:.6}
+.feature .thumb time{z-index:2}
+.eq i{flex:1;height:100%;border-radius:3px;background:linear-gradient(0deg,#B88D38,#F2DFA8);transform-origin:bottom;transform:scaleY(.15);animation:eq 1.4s ease-in-out infinite alternate}
+@keyframes eq{to{transform:scaleY(var(--h,.8))}}
+.ep{transition:transform .3s,background .3s}.ep:hover{transform:translateX(6px)}
+.ep .play{position:relative}
+.ep .play::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold);animation:ping 2.4s cubic-bezier(.2,.7,.2,1) infinite;animation-delay:var(--d,0s)}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+/* about: orbiting words around the seal */
+.orbit{position:absolute;width:58%;right:-20%;bottom:-16%;animation:spin 36s linear infinite;pointer-events:none}
+.orbit text{font:700 12px Manrope,sans-serif;fill:var(--gold)}
+@keyframes spin{to{transform:rotate(1turn)}}
+/* calendar micro feedback */
+.day:not(:disabled):hover,.slot:not(:disabled):hover{box-shadow:inset 0 0 0 1.5px var(--gold)}
+.day.sel,.slot.sel{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.8)}}
+#burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+/* footer: the name breathes */
+.big{flex-basis:100%;display:flex;justify-content:center;font:600 clamp(64px,15vw,240px)/.9 "EB Garamond",serif;margin-bottom:24px;white-space:nowrap}
+.big span{display:inline-block;background:linear-gradient(180deg,#F2DFA8,#8a6520);-webkit-background-clip:text;background-clip:text;color:transparent;animation:float 6s ease-in-out infinite;animation-delay:calc(var(--i)*-.45s)}
+@keyframes float{50%{transform:translateY(-.08em)}}
+@media(prefers-reduced-motion:reduce){.grain,.cue,.waves,.eq,#bline{display:none}.sp .w>span{transform:none;transition:none}h2.sp::after{transform:none}.orbit,.big span,.ep .play::after{animation:none}.offer{transform:none}.btn{translate:none}}
 </style>
 </head>
 <body>
@@ -175,6 +231,7 @@ footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);disp
     <div class="cta"><a class="btn" href="#rezervacia">Rezervovať termín</a><a class="btn ghost" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do klubu</a></div>
   </div>
   <div class="breath">
+    <div class="invite"><p class="slogan">Nadýchni sa. Precíť. Buď&nbsp;pri&nbsp;sebe.</p><p class="try">Vyskúšaj si to zadarmo – hneď teraz, tu na stránke</p></div>
     <div class="modes" id="modes"></div>
     <div class="orbbox" id="orbbox">
       <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -194,6 +251,8 @@ footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);disp
     <span class="sound">S jemným zvukom – zapni si reproduktor</span>
   </div>
 </header>
+
+<div class="marq" aria-hidden="true"><div class="row" id="marq"></div></div>
 
 <section class="curtain" id="kod">
   <div class="stage">
@@ -390,11 +449,11 @@ let P=[],W=0,H=0,ox=0,oy=0,dpr=1;
 const sizeDust=()=>{dpr=Math.min(2,devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
   const hb=hero.getBoundingClientRect(),bb=box.getBoundingClientRect();ox=bb.left-hb.left+bb.width/2;oy=bb.top-hb.top+bb.height/2;
   const n=innerWidth<700?70:150,R=Math.max(W,H);P=Array.from({length:n},()=>({a:Math.random()*6.283,r:120+Math.random()*R*.7,s:.4+Math.random()*1.8,v:(Math.random()-.5)*.0012,o:.25+Math.random()*.6,tw:Math.random()*6}))};
-const dust=now=>{cx.clearRect(0,0,W,H);const k=(breathK-.6)/.4;
-  for(const p of P){p.a+=p.v;const r=p.r*(.82+.36*k),x=ox+Math.cos(p.a)*r,y=oy+Math.sin(p.a)*r*.8;
+const dust=now=>{if(!heroVis){requestAnimationFrame(dust);return}cx.clearRect(0,0,W,H);const k=(breathK-.6)/.4;
+  for(const p of P){p.a+=p.v;const r=p.r*(.82+.36*k),x=ox+Math.cos(p.a)*r+px*p.s*28,y=oy+Math.sin(p.a)*r*.8+py*p.s*28;
     const al=p.o*(.55+.45*Math.sin(now/900+p.tw));cx.fillStyle=`rgba(233,210,154,${al.toFixed(3)})`;cx.beginPath();cx.arc(x,y,p.s,0,6.283);cx.fill()}
   if(!reduce)requestAnimationFrame(dust)};
-sizeDust();requestAnimationFrame(dust);sizeSide();onScroll();
+sizeDust();sizeSide();onScroll();
 
 /* booking */
 const svc=$('#svc');
@@ -428,6 +487,82 @@ $('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#name').v
   $('#form').style.display='none';$('#ok').classList.add('show')});
 $('#again').addEventListener('click',()=>{$('#form').reset();selDay=selTime=null;drawCal();drawSlots();drawSum();$('#ok').classList.remove('show');$('#form').style.display=''});
 drawCal();drawSlots();
+
+/* ===== FX layer ===== */
+const fine=matchMedia('(pointer:fine)').matches;
+document.body.insertAdjacentHTML('afterbegin','<div class="grain" aria-hidden="true"></div><div id="bline" aria-hidden="true"></div>');
+const bline=$('#bline');
+
+/* marquee words */
+const lotusIco='<svg viewBox="-60 -50 120 90"><use href="#lotus"/></svg>';
+const words=['Nádych','Zadrž','Výdych','Konaj vedome','Objav seba','Tvor svoj život'];
+const mq=$('#marq');mq.innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span>${lotusIco}`).join('');
+let mx=0,vel=0,lastY=scrollY;
+
+/* split h2 into masked words */
+document.querySelectorAll('section h2').forEach(h=>{h.classList.add('sp');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w"><span style="--i:${i}">${w}</span></span>`).join(' ')});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.4});
+document.querySelectorAll('.sp').forEach(h=>reduce?h.classList.add('in'):io.observe(h));
+
+/* hero: light + particles follow the pointer */
+const light=document.createElement('div');light.className='light';hero.insertBefore(light,hero.children[1]);
+let px=0,py=0,tpx=0,tpy=0;
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',e.clientX-r.left+'px');hero.style.setProperty('--my',e.clientY-r.top+'px');tpx=(e.clientX/innerWidth-.5);tpy=(e.clientY/innerHeight-.5)});
+
+/* hero: breathing gold waves */
+hero.insertAdjacentHTML('beforeend','<svg class="waves" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">'+[0,1,2,3,4].map(i=>`<path stroke-width="${1.6-i*.22}" opacity="${(.75-i*.13).toFixed(2)}"/>`).join('')+'</svg><span class="cue" aria-hidden="true"></span>');
+const wp=[...hero.querySelectorAll('.waves path')];
+let heroVis=true;new IntersectionObserver(([e])=>heroVis=e.isIntersecting).observe(hero);
+const drawWaves=now=>{const k=(breathK-.6)/.4,t=now/1000;
+  wp.forEach((p,i)=>{const A=(18+i*9)*(.55+.9*k),f=.0042+i*.0007,ph=t*(.5+i*.12)+i*1.3,base=150+i*14;let d='';
+    for(let x=0;x<=1440;x+=40){const y=base-A*Math.sin(x*f+ph)-A*.4*Math.sin(x*f*2.3-ph*1.4)+px*30*(i+1)*.4;d+=(x?'L':'M')+x+' '+y.toFixed(1)}
+    p.setAttribute('d',d)})};
+
+/* one loop for all ambient motion */
+const fx=now=>{
+  const y=scrollY;vel+=((y-lastY)-vel)*.12;lastY=y;
+  bline.style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+  px+=(tpx-px)*.05;py+=(tpy-py)*.05;
+  if(!reduce){
+    mx-=.6+Math.abs(vel)*.35;const half=mq.scrollWidth/2;if(-mx>half)mx+=half;mq.style.transform=`translateX(${mx}px) skewX(${Math.max(-8,Math.min(8,-vel*.25))}deg)`;
+    if(heroVis)drawWaves(now);
+  }
+  requestAnimationFrame(fx)};
+if(reduce)drawWaves(0);
+requestAnimationFrame(fx);
+
+/* offers: tilt and spotlight */
+if(fine&&!reduce)document.querySelectorAll('.offer').forEach(o=>{
+  o.addEventListener('pointermove',e=>{const r=o.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    o.style.setProperty('--x',x*100+'%');o.style.setProperty('--y',y*100+'%');o.style.setProperty('--ry',(x-.5)*10+'deg');o.style.setProperty('--rx',(.5-y)*8+'deg')});
+  o.addEventListener('pointerleave',()=>{o.style.setProperty('--rx','0deg');o.style.setProperty('--ry','0deg')})});
+
+/* magnetic buttons */
+if(fine&&!reduce)document.addEventListener('pointermove',e=>{const b=e.target.closest('.btn');
+  document.querySelectorAll('.btn[style*="--tx"]').forEach(x=>{if(x!==b){x.style.removeProperty('--tx');x.style.removeProperty('--ty')}});
+  if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--tx',(e.clientX-r.left-r.width/2)*.22+'px');b.style.setProperty('--ty',(e.clientY-r.top-r.height/2)*.3+'px')});
+
+/* podcast: sound bars + staggered pings */
+$('.feature .thumb').insertAdjacentHTML('beforeend','<div class="eq" aria-hidden="true">'+Array.from({length:28},(_,i)=>`<i style="--h:${(.35+.65*Math.abs(Math.sin(i*1.7))).toFixed(2)};animation-delay:${(-i*.13).toFixed(2)}s;animation-duration:${(1+((i*7)%5)*.15).toFixed(2)}s"></i>`).join('')+'</div>');
+document.querySelectorAll('.ep .play').forEach((p,i)=>p.style.setProperty('--d',i*.8+'s'));
+
+/* about: orbiting words */
+$('.photo').insertAdjacentHTML('beforeend','<svg class="orbit" viewBox="0 0 200 200" aria-hidden="true"><path id="circ" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0" fill="none"/><text><textPath href="#circ" textLength="508" lengthAdjust="spacing">vedomý dych ✦ koučing ✦ pokojná myseľ ✦ nový príbeh ✦</textPath></text></svg>');
+
+/* footer: the name breathes */
+$('footer').insertAdjacentHTML('afterbegin','<div class="big" aria-hidden="true">'+[...'Kód života'].map((c,i)=>c===' '?'<span>&nbsp;</span>':`<span style="--i:${i}">${c}</span>`).join('')+'</div>');
+
+/* booking confirmed: a burst of gold petals */
+document.body.insertAdjacentHTML('beforeend','<canvas id="burst" aria-hidden="true"></canvas>');
+const bc=$('#burst'),bx=bc.getContext('2d');
+const burst=(ox,oy)=>{if(reduce)return;const d=Math.min(2,devicePixelRatio||1);bc.width=innerWidth*d;bc.height=innerHeight*d;bx.setTransform(d,0,0,d,0,0);
+  const ps=Array.from({length:90},()=>{const a=Math.random()*6.283,s=4+Math.random()*9;return{x:ox,y:oy,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:Math.random()*6.283,vr:(Math.random()-.5)*.3,w:5+Math.random()*7,l:1}});
+  const step=()=>{bx.clearRect(0,0,innerWidth,innerHeight);let alive=0;
+    for(const p of ps){p.vy+=.22;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.011;if(p.l<=0)continue;alive++;
+      bx.save();bx.translate(p.x,p.y);bx.rotate(p.r);bx.globalAlpha=p.l;bx.fillStyle=p.w>9?'#F2DFA8':'#C9A24D';bx.beginPath();bx.ellipse(0,0,p.w,p.w*.42,0,0,6.283);bx.fill();bx.restore()}
+    if(alive)requestAnimationFrame(step);else bx.clearRect(0,0,innerWidth,innerHeight)};step()};
+$('#form').addEventListener('submit',e=>setTimeout(()=>{if($('#ok').classList.contains('show')){const r=$('#ok').getBoundingClientRect();burst(r.left+r.width/2,r.top+40)}}));
+requestAnimationFrame(dust);
 }
 </script>
 </body>
