@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
+<script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KÓD ŽIVOTA – Komunita vedomého života – Kód života</title>
@@ -51,8 +52,10 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}n
 .outro .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;color:var(--ivory)}
 /* reveal on scroll */
-.rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.75,.15,1)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn,.pcard{transition:none}}
+/* hidden only once JS runs, so content stays visible if JS fails */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.75,.15,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.btn,.pcard{transition:none}}
 /* mobile menu */
 .mlink{display:none}
 @media(max-width:560px){nav>.btn{display:none}nav .links .mlink{display:block;color:var(--gold2)}}
