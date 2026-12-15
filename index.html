@@ -301,7 +301,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 
 <nav id="nav">
   <a class="brand" href="#top"><svg><use href="#logo"/></svg><b>Kód života</b></a>
-  <div class="links" id="navlinks"><a href="#kod">Kód</a><a href="#ponuka">Ponuka</a><a href="#podcast">Podcast</a><a href="o-mne.html">O mne</a><a class="mlink" href="#rezervacia">Rezervácia</a></div>
+  <div class="links" id="navlinks"><a href="#kod">Kód</a><a href="moja-ponuka.html">Moja ponuka</a><a href="#podcast">Podcast</a><a href="o-mne.html">O mne</a><a class="mlink" href="#rezervacia">Rezervácia</a></div>
   <a class="navtry" href="#top" id="navtry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.2 1.4-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Dýchaj zadarmo</a>
   <a class="btn" href="#rezervacia">Rezervovať termín</a>
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><i></i></button>
@@ -310,10 +310,10 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 <header class="band hero dark" id="top">
   <canvas id="dust" aria-hidden="true"></canvas>
   <div>
-    <div class="who"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#logo"/></svg>Klub vedomého života</div>
+    <div class="who"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#logo"/></svg>Komunita vedomého života</div>
     <h1 id="title">To, čo hľadáš, v sebe už nosíš.</h1>
     <p class="lead">Transformačný program pre tvoj sebarozvoj a pokojnú myseľ. Začni hneď teraz – jednou minútou vedomého dychu.</p>
-    <div class="cta"><a class="btn" href="#rezervacia">Rezervovať termín</a><a class="btn ghost" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do klubu</a></div>
+    <div class="cta"><a class="btn" href="#rezervacia">Rezervovať termín</a><a class="btn ghost" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do komunity</a></div>
   </div>
   <div class="breath" id="breath">
     <div class="invite"><p class="slogan">Nájdi cestu späť k&nbsp;sebe.<br>Objav silu svojho dychu.</p></div>
@@ -380,7 +380,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
       <div>
         <h3>To, čo hľadáš, v sebe už nosíš. Poď to objaviť.</h3>
         <p>Vitaj, priateľ rastu. Toto nie je program, ktorý máš len pozerať – je to cesta, na ktorú sa vydáš so mnou. Úvodné video ti ukáže, ako Kód života funguje.</p>
-        <a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Pozrieť v klube</a>
+        <a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Pozrieť v komunite</a>
       </div>
     </div>
     <div class="eps" id="eps"></div>
@@ -446,7 +446,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 
 <footer>
   <a class="brand" href="#top"><svg><use href="#logo"/></svg><b>Kód života</b></a>
-  <a href="https://herohero.co/klubvedomehozivotaonline">Klub na Herohero</a>
+  <a href="https://herohero.co/klubvedomehozivotaonline">Komunita na Herohero</a>
   <span style="opacity:.7">© 2026 Martina Traudt</span>
 </footer>
 
@@ -464,9 +464,9 @@ const offers=[
  {id:'one',t:'Koučing 1:1',d:60,p:80,l:['Individuálne sedenie','Konkrétny plán krokov','Zhrnutie e-mailom'],hot:1},
  {id:'pack',t:'Balík 4 sedení',d:60,p:290,l:['4 × 60 minút','Podpora medzi sedeniami','Výhodnejšia cena']},
  {id:'jump',t:'Kurz Super Jump',d:0,p:null,soon:1,l:['Nový kurz od Martiny','Podrobnosti zverejníme čoskoro','Napíš mi, ak chceš vedieť viac medzi prvými']},
- {id:'club',t:'Klub Kód života',d:0,p:null,l:['Podcasty a vedené praxe','Mesačné výzvy','Komunita']}];
+ {id:'club',t:'Komunita Kód života',d:0,p:null,l:['Podcasty a vedené praxe','Mesačné výzvy','Komunita']}];
 const priceTxt=o=>o.soon?'Čoskoro':o.p===null?'Herohero':o.p===0?'Zdarma':o.p+' €';
-$('#track').insertAdjacentHTML('beforeend',offers.map(o=>`<div class="offer${o.hot?' hot':''}${o.soon?' soon':''}">${o.soon?'<span class="new">Novinka</span>':''}<h3>${o.t}</h3><div class="price">${priceTxt(o)} <small>${o.soon?'nový kurz':o.d?'/ '+o.d+' min':'mesačné členstvo'}</small></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>${o.soon?'<a class="btn ghost" href="#rezervacia" data-svc="intro">Mám záujem</a>':o.id==='club'?'<a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do klubu</a>':`<a class="btn" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a>`}</div>`).join(''));
+$('#track').insertAdjacentHTML('beforeend',offers.map(o=>`<div class="offer${o.hot?' hot':''}${o.soon?' soon':''}">${o.soon?'<span class="new">Novinka</span>':''}<h3>${o.t}</h3><div class="price">${priceTxt(o)} <small>${o.soon?'nový kurz':o.d?'/ '+o.d+' min':'mesačné členstvo'}</small></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>${o.soon?'<a class="btn ghost" href="#rezervacia" data-svc="intro">Mám záujem</a>':o.id==='club'?'<a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do komunity</a>':`<a class="btn" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a>`}</div>`).join(''));
 
 const eps=[['Prečo je tvoje telo stále v pohotovosti','Nervový systém','24 min'],['Ráno, ktoré nastaví celý deň','Rutiny','18 min'],['Pokojný večer bez pretáčania myšlienok','Vedená prax','15 min']];
 $('#eps').innerHTML=eps.map(e=>`<div class="ep"><a class="play" href="https://herohero.co/klubvedomehozivotaonline" aria-label="Počúvať: ${e[0]}">▶</a><div><b>${e[0]}</b><span>${e[1]}</span></div><time>${e[2]}</time></div>`).join('');
