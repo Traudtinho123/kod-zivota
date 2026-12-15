@@ -54,6 +54,18 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}n
 .outro h2{font:600 clamp(32px,4vw,48px)/1.1 "EB Garamond",serif;margin:0 0 .5em}
 .outro .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;color:var(--ivory)}
+/* read more: first sentences visible, rest opens on click */
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.75,.15,1)}
+.more>div{overflow:hidden;visibility:hidden;transition:visibility 0s .7s}
+.blok.open .more>div{visibility:visible;transition:none}
+.blok.open .more{grid-template-rows:1fr}
+.more[hidden]{display:none}
+.rm{display:inline-flex;align-items:center;gap:10px;margin-top:6px;min-height:48px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;background:transparent;color:var(--gold2);font:700 15px Manrope,sans-serif;box-shadow:inset 0 0 0 1.5px #c9a24d99;transition:background .3s}
+.rm:hover{background:#c9a24d1f}
+.rm svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .4s}
+.blok.open .rm svg{transform:rotate(180deg)}
+.fade{position:relative}
+.blok:not(.open) .fade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.4em;background:linear-gradient(transparent,#08080d);pointer-events:none}
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.75,.15,1)}
 .rv.in{opacity:1;transform:none}
@@ -61,7 +73,7 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
   .blok{grid-template-columns:1fr}
   .blok figure{position:static;max-width:420px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.more,.rm svg{transition:none}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
 
   <!-- BLOK 01 · Foto: img/o-mne-blok-01.jpg -->
   <section class="blok rv" id="blok-01">
-    <figure><img src="img/o-mne-blok-01.jpg" alt="Martina Traudt v bielom saku" loading="lazy"></figure>
+    <figure><img src="img/o-mne-blok-01.jpg?v=2" alt="Martina Traudt v bielom saku" loading="lazy"></figure>
     <div>
       <span class="num">BLOK 01</span>
       <h2>Kto som dnes</h2>
@@ -126,7 +138,7 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
 
   <!-- BLOK 02 · Foto: img/o-mne-blok-02.jpg (napr. fotka z detstva) -->
   <section class="blok rv" id="blok-02">
-    <figure><img src="img/o-mne-blok-02.jpg" alt="Martina ako dieťa" loading="lazy"></figure>
+    <figure><img src="img/o-mne-blok-02.jpg?v=2" alt="Martina ako dieťa" loading="lazy"></figure>
     <div>
       <span class="num">BLOK 02</span>
       <h2>Kde sa to všetko začalo…</h2>
@@ -151,7 +163,7 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
 
   <!-- BLOK 03 · Foto: img/o-mne-blok-03.jpg -->
   <section class="blok rv" id="blok-03">
-    <figure><img src="img/o-mne-blok-03.jpg" alt="Martina na ceste sebapoznania" loading="lazy"></figure>
+    <figure><img src="img/o-mne-blok-03.jpg?v=2" alt="Martina na ceste sebapoznania" loading="lazy"></figure>
     <div>
       <span class="num">BLOK 03</span>
       <h2>Keď sa bolesť stala začiatkom premeny</h2>
@@ -175,7 +187,7 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
 
   <!-- BLOK 04 · Foto: img/o-mne-blok-04.jpg -->
   <section class="blok rv" id="blok-04">
-    <figure><img src="img/o-mne-blok-04.jpg" alt="Martina pri vzdelávaní a práci s ľuďmi" loading="lazy"></figure>
+    <figure><img src="img/o-mne-blok-04.jpg?v=2" alt="Martina pri vzdelávaní a práci s ľuďmi" loading="lazy"></figure>
     <div>
       <span class="num">BLOK 04</span>
       <h2>Keď sa z osobnej cesty stalo životné poslanie</h2>
@@ -196,7 +208,7 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
 
   <!-- BLOK 05 · Foto: img/o-mne-blok-05.jpg -->
   <section class="blok rv" id="blok-05">
-    <figure><img src="img/o-mne-blok-05.jpg" alt="Martina so svojou komunitou" loading="lazy"></figure>
+    <figure><img src="img/o-mne-blok-05.jpg?v=2" alt="Martina so svojou komunitou" loading="lazy"></figure>
     <div>
       <span class="num">BLOK 05</span>
       <h2>Moja vízia presahuje príbeh jednotlivca</h2>
@@ -237,6 +249,19 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
+/* each block: show the lead + about 4-5 sentences, the rest opens with a button */
+document.querySelectorAll('.blok').forEach((b,i)=>{
+  const box=b.querySelector('h2').parentElement,ps=[...box.querySelectorAll(':scope>p')];
+  let n=0,k=0;while(k<ps.length&&n<5){n+=(ps[k].textContent.match(/[.!?…](\s|$)/g)||[1]).length;k++}
+  const rest=ps.slice(k);if(!rest.length)return;
+  ps[k-1].classList.add('fade');
+  const more=document.createElement('div');more.className='more';more.id='more-'+(i+1);const inner=document.createElement('div');more.append(inner);rest.forEach(p=>inner.append(p));
+  const btn=document.createElement('button');btn.type='button';btn.className='rm';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',more.id);
+  btn.innerHTML='<span>Klikni a čítaj ďalej</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  box.append(more,btn);
+  btn.addEventListener('click',()=>{const o=b.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.firstChild.textContent=o?'Zbaliť text':'Klikni a čítaj ďalej';
+    if(!o)b.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
 /* ===== Space: stars with depth, twinkle and slow parallax; planets drift slower than the page ===== */
