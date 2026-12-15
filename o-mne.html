@@ -26,54 +26,94 @@ nav.solid{background:#08080dd9;backdrop-filter:blur(10px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand svg{width:44px;height:44px;flex:none}.brand b{font:600 22px "EB Garamond",serif;white-space:nowrap}
 nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}nav .links a:hover,nav .links a[aria-current]{opacity:1;color:var(--gold2)}
-@media(max-width:700px){nav .links{display:none}}
+@media(max-width:900px){nav .links{display:none}}
 /* intro */
-.intro{padding:150px max(5vw,16px) 40px;text-align:center}
+.intro{padding:112px max(5vw,16px) 28px;text-align:center}
 .eyebrow{font:700 13px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-.intro h1{font:600 clamp(48px,8vw,96px)/1 "EB Garamond",serif;margin:.3em 0 .25em;background:linear-gradient(180deg,#F2DFA8,#B88D38);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro h1{font:600 clamp(42px,6vw,72px)/1 "EB Garamond",serif;margin:.3em 0 .25em;background:linear-gradient(180deg,#F2DFA8,#B88D38);-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro p{max-width:46ch;margin:0 auto;color:var(--mute);font-size:19px}
-/* story */
-.story{max-width:1120px;margin:0 auto;padding:0 max(5vw,16px) 40px}
-.blok{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start;padding:clamp(48px,7vw,96px) 0;border-top:1px solid var(--line)}
-.blok figure{margin:0;position:sticky;top:96px}
-.blok figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px;border:1.5px solid #c9a24d66;box-shadow:0 0 0 8px #c9a24d14,0 40px 80px -30px #000c;background:#16141d}
-.num{display:block;margin-bottom:10px;font:700 13px/1 Manrope,sans-serif;letter-spacing:.22em;color:var(--gold)}
-.blok h2{font:600 clamp(32px,4vw,48px)/1.08 "EB Garamond",serif;margin:0 0 .6em;text-wrap:balance;color:var(--ink)}
-.blok h2::after{content:"";display:block;width:64px;height:2px;margin-top:.4em;background:linear-gradient(90deg,var(--gold),transparent)}
-.blok p{margin:0 0 1.05em;max-width:62ch;color:#f3ebddd9}
-.blok p.lead{font:500 clamp(21px,2vw,24px)/1.45 "EB Garamond",serif;color:var(--gold2)}
-.blok h3{font:600 26px/1.2 "EB Garamond",serif;color:var(--gold2);margin:1.6em 0 .6em}
-.blok strong{color:var(--ivory)}
+/* story: five chapters side by side, full text opens in a reader below */
+.story{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;counter-reset:c}
+.card{position:relative;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:linear-gradient(170deg,#1a1722e6,#0d0c12e6);border:1px solid #c9a24d33;transition:transform .45s cubic-bezier(.2,.75,.15,1),border-color .3s,box-shadow .45s;transition-delay:calc(var(--d)*60ms)}
+.card:hover{transform:translateY(-6px);border-color:#c9a24d99;box-shadow:0 30px 60px -30px #000,0 0 40px -18px #c9a24d88}
+.card.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 50px -16px #c9a24daa}
+.card>img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;background:#16141d}
+.ct{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.num{display:block;margin-bottom:6px;font:700 12px/1 Manrope,sans-serif;letter-spacing:.22em;color:var(--gold)}
+.card h2{font:600 22px/1.12 "EB Garamond",serif;margin:0 0 8px;text-wrap:balance;color:var(--ink)}
+.teaser{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:#f3ebddb3;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rm{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;cursor:pointer;background:transparent;color:var(--gold2);font:700 13.5px Manrope,sans-serif;box-shadow:inset 0 0 0 1.5px #c9a24d88;transition:background .3s}
+.rm::after{content:"";position:absolute;inset:0}
+.card:hover .rm,.card.on .rm{background:#c9a24d22}
+.rm svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .4s}
+.card.on .rm svg{transform:rotate(180deg)}
+/* reader */
+.reader{margin-top:22px;padding:clamp(22px,4vw,48px);border-radius:28px;background:linear-gradient(170deg,#16131ef2,#0b0a10f2);border:1px solid #c9a24d55;animation:open .6s cubic-bezier(.2,.75,.15,1)}
+@keyframes open{from{opacity:0;transform:translateY(16px)}}
+.rhead{display:flex;align-items:center;gap:18px;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.rhead img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.5px solid var(--gold);flex:none}
+.rhead h3{font:600 clamp(26px,3vw,36px)/1.1 "EB Garamond",serif;margin:0}
+.rhead>div{flex:1}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff10;color:var(--ink);font-size:18px;cursor:pointer;flex:none}
+.rbody{columns:2 340px;column-gap:48px}
+.rbody p{margin:0 0 1em;color:#f3ebddd9;break-inside:avoid}
+.rbody p.lead{font:500 clamp(20px,2vw,23px)/1.45 "EB Garamond",serif;color:var(--gold2)}
+.rbody strong{color:var(--ivory)}
+.rbody .quote{column-span:all;margin:18px 0 0;padding:34px 0 6px;border-top:1px solid var(--line);text-align:center}
+.rbody .quote blockquote{font-size:clamp(24px,3vw,34px)}
+.rnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.rnav .btn{min-height:44px;font-size:14px}
+.rnav .btn:disabled{opacity:.3;pointer-events:none}
 /* big quotes */
-.quote{margin:0;padding:clamp(56px,8vw,110px) 0;border-top:1px solid var(--line);text-align:center}
-.quote blockquote{margin:0 auto;max-width:26ch;font:500 clamp(28px,4vw,46px)/1.22 "EB Garamond",serif;font-style:italic;color:var(--ivory);text-wrap:balance}
-.quote figcaption{margin-top:28px;font:700 13px/1 Manrope,sans-serif;letter-spacing:.24em;color:var(--mute)}
-.quote figcaption::before{content:"";display:block;width:40px;height:1px;margin:0 auto 18px;background:var(--gold)}
+.quote{margin:0;text-align:center}
+.quote.big{padding:clamp(56px,8vw,100px) 0;margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
+.quote blockquote{margin:0 auto;max-width:28ch;font:500 clamp(28px,4vw,44px)/1.22 "EB Garamond",serif;font-style:italic;color:var(--ivory);text-wrap:balance}
+.quote figcaption{margin-top:22px;font:700 12px/1 Manrope,sans-serif;letter-spacing:.24em;color:var(--mute)}
+.quote figcaption::before{content:"";display:block;width:40px;height:1px;margin:0 auto 16px;background:var(--gold)}
 /* closing */
 .outro{border-top:1px solid var(--line);padding:clamp(56px,7vw,96px) 0 20px;text-align:center}
 .outro h2{font:600 clamp(32px,4vw,48px)/1.1 "EB Garamond",serif;margin:0 0 .5em}
 .outro .cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:24px}
 footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;color:var(--ivory)}
-/* read more: first sentences visible, rest opens on click */
-.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.2,.75,.15,1)}
-.more>div{overflow:hidden;visibility:hidden;transition:visibility 0s .7s}
-.blok.open .more>div{visibility:visible;transition:none}
-.blok.open .more{grid-template-rows:1fr}
-.more[hidden]{display:none}
-.rm{display:inline-flex;align-items:center;gap:10px;margin-top:6px;min-height:48px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;background:transparent;color:var(--gold2);font:700 15px Manrope,sans-serif;box-shadow:inset 0 0 0 1.5px #c9a24d99;transition:background .3s}
-.rm:hover{background:#c9a24d1f}
-.rm svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .4s}
-.blok.open .rm svg{transform:rotate(180deg)}
-.fade{position:relative}
-.blok:not(.open) .fade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.4em;background:linear-gradient(transparent,#08080d);pointer-events:none}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+  .cards{grid-template-columns:1fr;gap:10px}
+  .card{flex-direction:row;align-items:stretch;border-radius:20px}
+  .card>img{width:88px;aspect-ratio:auto;flex:none}
+  .ct{padding:12px 14px}
+  .num{font-size:11px;margin-bottom:4px}
+  .card h2{font-size:19px;margin-bottom:4px}
+  .teaser{display:none}
+  .card h2{font-size:18.5px;margin-bottom:8px}
+  .rm{min-height:34px;padding:0 12px;font-size:12.5px}
+  .card:hover{transform:none}
+  .reader{margin:0 0 6px;padding:20px 18px;border-radius:20px}
+  .rhead{display:none}
+  .intro{padding:92px 16px 18px}.intro p{font-size:16px}
+  .rnav .btn{flex:1;padding:0 12px}
+}
 /* reveal on scroll */
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.75,.15,1)}
 .rv.in{opacity:1;transform:none}
-@media(max-width:800px){
-  .blok{grid-template-columns:1fr}
-  .blok figure{position:static;max-width:420px}
-}
+.card.rv{transition:opacity 1s ease,transform .5s cubic-bezier(.2,.75,.15,1),border-color .3s,box-shadow .45s}
+.card.rv.in:hover{transform:translateY(-6px)}
+@media(max-width:700px){.card.rv.in:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.more,.rm svg{transition:none}.rv{opacity:1;transform:none;transition:none}.btn{transition:none}}
+/* mobile menu */
+.mlink{display:none}
+@media(max-width:560px){nav>.btn{display:none}nav .links .mlink{display:block;color:var(--gold2)}}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff12;cursor:pointer;place-items:center;flex:none}
+.burger i{display:block;width:18px;height:2px;border-radius:2px;background:var(--gold2);position:relative;transition:background .3s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:var(--gold2);transition:transform .3s}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+nav.open .burger i{background:transparent}nav.open .burger i::before{transform:translateY(6px) rotate(45deg)}nav.open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:900px){
+  .burger{display:grid}
+  nav.open{background:#0b0a10}
+  nav.open .links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px max(5vw,16px) 18px;background:#0b0a10;box-shadow:0 30px 60px #000c;border-bottom:1px solid #c9a24d44}
+  nav.open .links a{padding:14px 4px;font:600 22px "EB Garamond",serif;border-bottom:1px solid #f3ebdd14;opacity:1}
+}
 </style>
 </head>
 <body>
@@ -103,8 +143,9 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
 
 <nav id="nav">
   <a class="brand" href="index.html#top"><svg><use href="#logo"/></svg><b>Kód života</b></a>
-  <div class="links"><a href="index.html#kod">Kód</a><a href="index.html#ponuka">Ponuka</a><a href="index.html#podcast">Podcast</a><a href="o-mne.html" aria-current="page">O mne</a></div>
+  <div class="links" id="navlinks"><a href="index.html#kod">Kód</a><a href="index.html#ponuka">Ponuka</a><a href="index.html#podcast">Podcast</a><a href="o-mne.html" aria-current="page">O mne</a><a class="mlink" href="index.html#rezervacia">Rezervácia</a></div>
   <a class="btn ghost" href="index.html#rezervacia">Rezervovať</a>
+<button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><i></i></button>
 </nav>
 
 <header class="intro">
@@ -114,119 +155,136 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
 </header>
 
 <main class="story">
-
-  <!-- BLOK 01 · Foto: img/o-mne-blok-01.jpg -->
-  <section class="blok rv" id="blok-01">
-    <figure><img src="img/o-mne-blok-01.jpg?v=2" alt="Martina Traudt v bielom saku" loading="lazy"></figure>
-    <div>
+<section class="cards" aria-label="Môj príbeh v piatich kapitolách">
+  <article class="card rv" id="blok-01" style="--d:0">
+    <img src="img/o-mne-blok-01.jpg?v=2" alt="Martina Traudt v bielom saku" loading="lazy">
+    <div class="ct">
       <span class="num">BLOK 01</span>
       <h2>Kto som dnes</h2>
-      <p class="lead">Ahoj, som Martina Traudt, transformačná mentorka, životná koučka a intelekt trénerka.</p>
-      <p>Som sprievodkyňou na ceste vedomej transformácie, autorkou a zakladateľkou projektu <strong>KÓD ŽIVOTA</strong>.</p>
-      <p>Dnes som milovníčkou života a jeho celoživotnou študentkou. Fascinuje ma ľudská psychika a nesmierny potenciál, ktorý v sebe každý jeden z nás nosí.</p>
-      <p>No nie vždy to však bolo tak. Veľkú časť svojho života som sa na svet pozerala cez bolesť, sklamanie a utrpenie.</p>
-      <p>Cesta sebapoznania a osobnostného rozvoja mi doslova zachránila život. A nielen to. Priviedla ma k poznaniu, ktoré navždy zmenilo nielen môj pohľad na život, ale aj samotný život, a to v každom smere.</p>
-      <p>Dnes už nielen verím, ale viem, že sme tvorcami vlastného života. Že bez ohľadu na to, čo sme prežili, nemusíme zostať tým, kým nás naučila byť naša minulosť. Môžeme jej porozumieť, meniť svoje vnútorné vzorce a krok za krokom vedome tvoriť život, po ktorom skutočne túžime.</p>
-      <p>Nehovorím to preto, že som si to niekde prečítala. Hovorím to preto, že som si tým sama prešla. Dnes vnímam, ako sa moja najväčšia bolesť premenila na moju najväčšiu silu. A takáto premena je možná pre každého z nás.</p>
+      <p class="teaser">Ahoj, som Martina Traudt, transformačná mentorka, životná koučka a intelekt trénerka.</p>
+      <button class="rm" type="button" aria-expanded="false" aria-controls="reader"><span>Klikni a čítaj ďalej</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
-  </section>
-
-  <figure class="quote rv">
+    <div class="full" hidden>
+        <p class="lead">Ahoj, som Martina Traudt, transformačná mentorka, životná koučka a intelekt trénerka.</p>
+        <p>Som sprievodkyňou na ceste vedomej transformácie, autorkou a zakladateľkou projektu <strong>KÓD ŽIVOTA</strong>.</p>
+        <p>Dnes som milovníčkou života a jeho celoživotnou študentkou. Fascinuje ma ľudská psychika a nesmierny potenciál, ktorý v sebe každý jeden z nás nosí.</p>
+        <p>No nie vždy to však bolo tak. Veľkú časť svojho života som sa na svet pozerala cez bolesť, sklamanie a utrpenie.</p>
+        <p>Cesta sebapoznania a osobnostného rozvoja mi doslova zachránila život. A nielen to. Priviedla ma k poznaniu, ktoré navždy zmenilo nielen môj pohľad na život, ale aj samotný život, a to v každom smere.</p>
+        <p>Dnes už nielen verím, ale viem, že sme tvorcami vlastného života. Že bez ohľadu na to, čo sme prežili, nemusíme zostať tým, kým nás naučila byť naša minulosť. Môžeme jej porozumieť, meniť svoje vnútorné vzorce a krok za krokom vedome tvoriť život, po ktorom skutočne túžime.</p>
+        <p>Nehovorím to preto, že som si to niekde prečítala. Hovorím to preto, že som si tým sama prešla. Dnes vnímam, ako sa moja najväčšia bolesť premenila na moju najväčšiu silu. A takáto premena je možná pre každého z nás.</p>
+      <figure class="quote">
     <blockquote>„Minulosť nám napísala prvé kapitoly nášho príbehu, ale pero, ktorým píšeme tie ďalšie, držíme vo vlastných rukách.“</blockquote>
     <figcaption>MARTINA TRAUDT</figcaption>
   </figure>
-
-  <!-- BLOK 02 · Foto: img/o-mne-blok-02.jpg (napr. fotka z detstva) -->
-  <section class="blok rv" id="blok-02">
-    <figure><img src="img/o-mne-blok-02.jpg?v=2" alt="Martina ako dieťa" loading="lazy"></figure>
-    <div>
+    </div>
+  </article>
+  <article class="card rv" id="blok-02" style="--d:1">
+    <img src="img/o-mne-blok-02.jpg?v=2" alt="Martina ako dieťa" loading="lazy">
+    <div class="ct">
       <span class="num">BLOK 02</span>
       <h2>Kde sa to všetko začalo…</h2>
-      <p class="lead">Vyrastala som v prostredí, v ktorom som sa už ako dieťa stretávala so situáciami, ktorým som v tom čase ešte nedokázala porozumieť.</p>
-      <p>Veľmi skoro som musela prevziať zodpovednosť, ktorá často presahovala môj vek.</p>
-      <p>Duševné ochorenie v mojej rodine ma už v mladom veku priviedlo do sveta psychológie a psychiatrie. Vtedy som ešte netušila, že práve poznávanie ľudskej psychiky sa raz stane takou významnou súčasťou môjho života.</p>
-      <p>Ako dieťa som sa naučila vnímať potreby a emocionálne rozpoloženie druhých oveľa viac než svoje vlastné. Postupne som si vytvárala predstavu o tom, kým musím byť, ako sa musím správať a čo všetko musím zvládnuť, aby som bola prijatá, milovaná a cítila sa v bezpečí.</p>
-      <p>Svoju hodnotu som si začala spájať s tým, čo dokážem, koľko toho zvládnem a do akej miery napĺňam očakávania druhých.</p>
-      <p>A tak som sa postupne vzďaľovala sama od seba bez toho, aby som si to vôbec uvedomovala.</p>
-      <p>Do dospelosti som nevstupovala len so spomienkami na svoje detstvo, ale aj s celým vnútorným svetom, ktorý sa počas neho formoval. S presvedčeniami o sebe, o láske, o vzťahoch a o tom, ako život funguje.</p>
-      <p>Prešla som si nezdravými vzťahmi, agresiou, zradou a sklamaním, a to nielen v osobnom, ale aj v podnikateľskom živote.</p>
-      <p>Hľadala som v druhých pocit bezpečia, ktorý som sama v sebe ešte nedokázala nájsť.</p>
-      <p>A hoci sa ľudia a okolnosti v mojom živote menili, určité situácie sa neustále opakovali.</p>
-      <p>Dlho som nerozumela prečo. Až som sa dostala do obdobia, keď som zostala sama, bez peňazí, bez predstavy o svojej budúcnosti a predovšetkým bez dôvery v samu seba.</p>
+      <p class="teaser">Vyrastala som v prostredí, v ktorom som sa už ako dieťa stretávala so situáciami, ktorým som v tom čase ešte nedokázala porozumieť.</p>
+      <button class="rm" type="button" aria-expanded="false" aria-controls="reader"><span>Klikni a čítaj ďalej</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
-  </section>
-
-  <figure class="quote rv">
+    <div class="full" hidden>
+        <p class="lead">Vyrastala som v prostredí, v ktorom som sa už ako dieťa stretávala so situáciami, ktorým som v tom čase ešte nedokázala porozumieť.</p>
+        <p>Veľmi skoro som musela prevziať zodpovednosť, ktorá často presahovala môj vek.</p>
+        <p>Duševné ochorenie v mojej rodine ma už v mladom veku priviedlo do sveta psychológie a psychiatrie. Vtedy som ešte netušila, že práve poznávanie ľudskej psychiky sa raz stane takou významnou súčasťou môjho života.</p>
+        <p>Ako dieťa som sa naučila vnímať potreby a emocionálne rozpoloženie druhých oveľa viac než svoje vlastné. Postupne som si vytvárala predstavu o tom, kým musím byť, ako sa musím správať a čo všetko musím zvládnuť, aby som bola prijatá, milovaná a cítila sa v bezpečí.</p>
+        <p>Svoju hodnotu som si začala spájať s tým, čo dokážem, koľko toho zvládnem a do akej miery napĺňam očakávania druhých.</p>
+        <p>A tak som sa postupne vzďaľovala sama od seba bez toho, aby som si to vôbec uvedomovala.</p>
+        <p>Do dospelosti som nevstupovala len so spomienkami na svoje detstvo, ale aj s celým vnútorným svetom, ktorý sa počas neho formoval. S presvedčeniami o sebe, o láske, o vzťahoch a o tom, ako život funguje.</p>
+        <p>Prešla som si nezdravými vzťahmi, agresiou, zradou a sklamaním, a to nielen v osobnom, ale aj v podnikateľskom živote.</p>
+        <p>Hľadala som v druhých pocit bezpečia, ktorý som sama v sebe ešte nedokázala nájsť.</p>
+        <p>A hoci sa ľudia a okolnosti v mojom živote menili, určité situácie sa neustále opakovali.</p>
+        <p>Dlho som nerozumela prečo. Až som sa dostala do obdobia, keď som zostala sama, bez peňazí, bez predstavy o svojej budúcnosti a predovšetkým bez dôvery v samu seba.</p>
+      <figure class="quote">
     <blockquote>„Veľkú časť svojho života som sa snažila byť tým, kým som si myslela, že musím byť. Až cesta sebapoznania mi umožnila objavovať, kým skutočne som.“</blockquote>
     <figcaption>MARTINA TRAUDT</figcaption>
   </figure>
-
-  <!-- BLOK 03 · Foto: img/o-mne-blok-03.jpg -->
-  <section class="blok rv" id="blok-03">
-    <figure><img src="img/o-mne-blok-03.jpg?v=2" alt="Martina na ceste sebapoznania" loading="lazy"></figure>
-    <div>
+    </div>
+  </article>
+  <article class="card rv" id="blok-03" style="--d:2">
+    <img src="img/o-mne-blok-03.jpg?v=2" alt="Martina na ceste sebapoznania" loading="lazy">
+    <div class="ct">
       <span class="num">BLOK 03</span>
       <h2>Keď sa bolesť stala začiatkom premeny</h2>
-      <p class="lead">Mala som pocit, že som sa v živote dostala na samotné dno. Dnes však viem, že práve toto dno mi umožnilo odraziť sa a vykročiť úplne iným smerom.</p>
-      <p>Obrátila som sa k Bohu a začala som si klásť otázku, či sme skutočne strojcami vlastného šťastia a do akej miery dokážeme vedome ovplyvňovať svoj život.</p>
-      <p>Vydala som sa cestou poznávania psychológie, neurovedy a duchovna. Fascinovalo ma, ako sa tieto oblasti navzájom dopĺňajú a ako mi každá z nich prináša ďalší diel skladačky k hlbšiemu pochopeniu človeka, jeho vnútorného sveta a prepojenia tela, mysle a duše.</p>
-      <p>Posledných šesť rokov som venovala práve tomuto poznávaniu. Investovala som tisíce eur do vzdelávania, kurzov a výcvikov, ale predovšetkým som získané poznatky začala uplatňovať vo vlastnom živote.</p>
-      <p>Začala som si uvedomovať, že keď mením svoj vnútorný svet, mení sa aj spôsob, akým vnímam samu seba a svet okolo seba. Mení sa môj prístup, moje reakcie, moje rozhodnutia a prostredníctvom nich aj samotný život.</p>
-      <p>Bolo to, akoby som si krok za krokom dovoľovala vystupovať z neviditeľnej klietky, ktorá ma celé roky držala v hraniciach toho, čo som poznala, zatiaľ čo život mi ponúkal oveľa viac.</p>
-      <p>Postupne sa začali meniť moje vzťahy, hodnoty, priority, túžby aj predstavy o budúcnosti. Vytvorila som si zdravší partnerský vzťah a začala túžiť po veciach, o ktorých som predtým ani neuvažovala.</p>
-      <p>Začala som rozlišovať medzi tým, čo od života skutočne chcem ja, a tým, čo som sa naučila od života chcieť.</p>
-      <p>Zrazu som tam, kde som predtým videla obmedzenia, začala vidieť nespočetné množstvo možností.</p>
-      <p>A to, čo sa kedysi začalo ako snaha zmeniť vlastný život, sa postupne stalo mojou najväčšou vášňou a životným poslaním.</p>
+      <p class="teaser">Mala som pocit, že som sa v živote dostala na samotné dno. Dnes však viem, že práve toto dno mi umožnilo odraziť sa a vykročiť úplne iným smerom.</p>
+      <button class="rm" type="button" aria-expanded="false" aria-controls="reader"><span>Klikni a čítaj ďalej</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
-  </section>
-
-  <figure class="quote rv">
+    <div class="full" hidden>
+        <p class="lead">Mala som pocit, že som sa v živote dostala na samotné dno. Dnes však viem, že práve toto dno mi umožnilo odraziť sa a vykročiť úplne iným smerom.</p>
+        <p>Obrátila som sa k Bohu a začala som si klásť otázku, či sme skutočne strojcami vlastného šťastia a do akej miery dokážeme vedome ovplyvňovať svoj život.</p>
+        <p>Vydala som sa cestou poznávania psychológie, neurovedy a duchovna. Fascinovalo ma, ako sa tieto oblasti navzájom dopĺňajú a ako mi každá z nich prináša ďalší diel skladačky k hlbšiemu pochopeniu človeka, jeho vnútorného sveta a prepojenia tela, mysle a duše.</p>
+        <p>Posledných šesť rokov som venovala práve tomuto poznávaniu. Investovala som tisíce eur do vzdelávania, kurzov a výcvikov, ale predovšetkým som získané poznatky začala uplatňovať vo vlastnom živote.</p>
+        <p>Začala som si uvedomovať, že keď mením svoj vnútorný svet, mení sa aj spôsob, akým vnímam samu seba a svet okolo seba. Mení sa môj prístup, moje reakcie, moje rozhodnutia a prostredníctvom nich aj samotný život.</p>
+        <p>Bolo to, akoby som si krok za krokom dovoľovala vystupovať z neviditeľnej klietky, ktorá ma celé roky držala v hraniciach toho, čo som poznala, zatiaľ čo život mi ponúkal oveľa viac.</p>
+        <p>Postupne sa začali meniť moje vzťahy, hodnoty, priority, túžby aj predstavy o budúcnosti. Vytvorila som si zdravší partnerský vzťah a začala túžiť po veciach, o ktorých som predtým ani neuvažovala.</p>
+        <p>Začala som rozlišovať medzi tým, čo od života skutočne chcem ja, a tým, čo som sa naučila od života chcieť.</p>
+        <p>Zrazu som tam, kde som predtým videla obmedzenia, začala vidieť nespočetné množstvo možností.</p>
+        <p>A to, čo sa kedysi začalo ako snaha zmeniť vlastný život, sa postupne stalo mojou najväčšou vášňou a životným poslaním.</p>
+      <figure class="quote">
     <blockquote>„Keď som prestala považovať hranice svojho poznania za hranice svojich možností, otvoril sa predo mnou úplne iný život.“</blockquote>
     <figcaption>MARTINA TRAUDT</figcaption>
   </figure>
-
-  <!-- BLOK 04 · Foto: img/o-mne-blok-04.jpg -->
-  <section class="blok rv" id="blok-04">
-    <figure><img src="img/o-mne-blok-04.jpg?v=2" alt="Martina pri vzdelávaní a práci s ľuďmi" loading="lazy"></figure>
-    <div>
+    </div>
+  </article>
+  <article class="card rv" id="blok-04" style="--d:3">
+    <img src="img/o-mne-blok-04.jpg?v=2" alt="Martina pri vzdelávaní a práci s ľuďmi" loading="lazy">
+    <div class="ct">
       <span class="num">BLOK 04</span>
       <h2>Keď sa z osobnej cesty stalo životné poslanie</h2>
-      <p class="lead">Keď som si uvedomila, akú zásadnú zmenu priniesla celá táto cesta a poznanie do môjho života, cítila som, že si to nemôžem nechať len pre seba.</p>
-      <p>Na svete je stále príliš veľa bolesti, nešťastia a utrpenia. A pritom si mnohí ľudia ani neuvedomujú, aký potenciál v sebe nosia, aké možnosti majú a čo všetko ešte môžu vo svojom živote zmeniť.</p>
-      <p>Život ma dokonca priviedol do situácie, v ktorej som sa rozhodla postaviť za človeka, v ktorého možnosť zlepšenia psychického stavu už mnohí prestávali veriť. Tam, kde aj odborníci a inštitúcie prestávali vidieť možnosti ďalšieho zlepšenia, som ja stále videla nádej a hľadala ďalšie riešenia. A hoci tento príbeh ešte nie je na konci, dnes tento človek žije samostatne, dokáže sa o seba postarať a predovšetkým žije kvalitnejší a naplnenejší život než kedykoľvek predtým.</p>
-      <p>Moja vlastná transformácia ma naučila nikdy nepovažovať súčasný stav človeka za hranicu jeho budúcich možností.</p>
-      <p>Jednou z myšlienok Carla Gustava Junga bolo, že pokiaľ si neuvedomíme to, čo v nás pôsobí nevedome, bude to riadiť náš život a my to budeme nazývať osudom.</p>
-      <p>Koľkokrát v živote opakujeme tie isté situácie, vstupujeme do podobných vzťahov, prežívame rovnaké sklamania a nerozumieme tomu, prečo sa nám to deje? A koľko šťastia si v živote nedovolíme prežiť len preto, že si ešte neuvedomujeme, čo nám v tom bráni?</p>
-      <p>Práve preto vnímam sebapoznanie a rozvoj vedomia ako jednu z najdôležitejších ciest, na ktoré sa človek môže vo svojom živote vydať.</p>
-      <p>Postupne ma začalo nesmierne napĺňať deliť sa o svoje poznanie s druhými. Už počas prvých skúseností s vedením tréningov SuperJump som si pri pozorovaní zmien v prežívaní a energii ľudí uvedomila, že práve tomuto sa chcem v živote venovať.</p>
-      <p>Túžila som robiť niečo, čo má hlbší zmysel.</p>
-      <p>Aj preto som sa rozhodla ďalej vzdelávať v oblasti osobného trénerstva, intelekt trénerstva a životného koučingu.</p>
-      <p>Verím v celostný prístup k človeku, v ktorom telo, myseľ a duša nie sú oddelenými oblasťami, ale vzájomne prepojenými súčasťami jedného celku, ktoré sa neustále ovplyvňujú a spoločne formujú kvalitu nášho života.</p>
-      <p>A práve na tomto prepojení je postavené aj to, čo dnes odovzdávam druhým.</p>
+      <p class="teaser">Keď som si uvedomila, akú zásadnú zmenu priniesla celá táto cesta a poznanie do môjho života, cítila som, že si to nemôžem nechať len pre seba.</p>
+      <button class="rm" type="button" aria-expanded="false" aria-controls="reader"><span>Klikni a čítaj ďalej</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
-  </section>
-
-  <!-- BLOK 05 · Foto: img/o-mne-blok-05.jpg -->
-  <section class="blok rv" id="blok-05">
-    <figure><img src="img/o-mne-blok-05.jpg?v=2" alt="Martina so svojou komunitou" loading="lazy"></figure>
-    <div>
+    <div class="full" hidden>
+        <p class="lead">Keď som si uvedomila, akú zásadnú zmenu priniesla celá táto cesta a poznanie do môjho života, cítila som, že si to nemôžem nechať len pre seba.</p>
+        <p>Na svete je stále príliš veľa bolesti, nešťastia a utrpenia. A pritom si mnohí ľudia ani neuvedomujú, aký potenciál v sebe nosia, aké možnosti majú a čo všetko ešte môžu vo svojom živote zmeniť.</p>
+        <p>Život ma dokonca priviedol do situácie, v ktorej som sa rozhodla postaviť za človeka, v ktorého možnosť zlepšenia psychického stavu už mnohí prestávali veriť. Tam, kde aj odborníci a inštitúcie prestávali vidieť možnosti ďalšieho zlepšenia, som ja stále videla nádej a hľadala ďalšie riešenia. A hoci tento príbeh ešte nie je na konci, dnes tento človek žije samostatne, dokáže sa o seba postarať a predovšetkým žije kvalitnejší a naplnenejší život než kedykoľvek predtým.</p>
+        <p>Moja vlastná transformácia ma naučila nikdy nepovažovať súčasný stav človeka za hranicu jeho budúcich možností.</p>
+        <p>Jednou z myšlienok Carla Gustava Junga bolo, že pokiaľ si neuvedomíme to, čo v nás pôsobí nevedome, bude to riadiť náš život a my to budeme nazývať osudom.</p>
+        <p>Koľkokrát v živote opakujeme tie isté situácie, vstupujeme do podobných vzťahov, prežívame rovnaké sklamania a nerozumieme tomu, prečo sa nám to deje? A koľko šťastia si v živote nedovolíme prežiť len preto, že si ešte neuvedomujeme, čo nám v tom bráni?</p>
+        <p>Práve preto vnímam sebapoznanie a rozvoj vedomia ako jednu z najdôležitejších ciest, na ktoré sa človek môže vo svojom živote vydať.</p>
+        <p>Postupne ma začalo nesmierne napĺňať deliť sa o svoje poznanie s druhými. Už počas prvých skúseností s vedením tréningov SuperJump som si pri pozorovaní zmien v prežívaní a energii ľudí uvedomila, že práve tomuto sa chcem v živote venovať.</p>
+        <p>Túžila som robiť niečo, čo má hlbší zmysel.</p>
+        <p>Aj preto som sa rozhodla ďalej vzdelávať v oblasti osobného trénerstva, intelekt trénerstva a životného koučingu.</p>
+        <p>Verím v celostný prístup k človeku, v ktorom telo, myseľ a duša nie sú oddelenými oblasťami, ale vzájomne prepojenými súčasťami jedného celku, ktoré sa neustále ovplyvňujú a spoločne formujú kvalitu nášho života.</p>
+        <p>A práve na tomto prepojení je postavené aj to, čo dnes odovzdávam druhým.</p>
+      
+    </div>
+  </article>
+  <article class="card rv" id="blok-05" style="--d:4">
+    <img src="img/o-mne-blok-05.jpg?v=2" alt="Martina so svojou komunitou" loading="lazy">
+    <div class="ct">
       <span class="num">BLOK 05</span>
       <h2>Moja vízia presahuje príbeh jednotlivca</h2>
-      <p class="lead">Verím, že my sami sme zmenou, ktorú chceme vidieť vo svete.</p>
-      <p>Či si to uvedomujeme, alebo nie, každý deň sa s druhými delíme o svoju energiu, emócie, myšlienky a postoje. Čím viac šťastia, pokoja a lásky nachádzame v sebe, tým prirodzenejšie ich prinášame aj do života druhých. A práve tak môžeme spoločne prispieť k tomu, aby sa svet stal šťastnejším miestom.</p>
-      <p>Mojou víziou je, aby bol osobnostný rozvoj dostupný každému. Sama viem, aká časovo aj finančne náročná môže byť táto cesta, ktorá sa navyše nikdy nekončí.</p>
-      <p>Preto sa chcem deliť nielen o poznanie a skúsenosti, ktoré som doposiaľ získala, ale aj o všetko, čo na tejto ceste ešte len objavím.</p>
-      <p>Práve z tejto vízie vznikol <strong>KÓD ŽIVOTA – Prepíš svoj príbeh</strong>.</p>
-      <p>Ako ľudia máme prirodzenú potrebu niekam patriť. Prečo si teda nevybrať spoločenstvo, ktoré nás pozitívne ovplyvňuje, podporuje v raste a pomáha nám nachádzať samých seba?</p>
-      <p>Chcem vytvoriť bezpečný priestor, v ktorom môžeš byť sám sebou, bez strachu z odsúdenia, porovnávania či potreby niečo dokazovať.</p>
-      <p>Priestor, v ktorom ti pomáham objavovať a aktivovať silu, ktorú už v sebe nosíš, a premieňať ju na malé každodenné kroky vedúce k skutočnej zmene.</p>
-      <p>Nechcem byť tvojím guru ani niekým, kto ti bude hovoriť, ako máš žiť. Chcem byť tvojou priateľkou a sprievodkyňou na ceste, po ktorej aj ja sama stále kráčam.</p>
-      <p>Pretože verím, že prostredníctvom vlastnej transformácie môžeme spoločne prispieť aj k transformácii sveta.</p>
-      <p>A práve na túto cestu ťa s otvoreným srdcom pozývam.</p>
+      <p class="teaser">Verím, že my sami sme zmenou, ktorú chceme vidieť vo svete.</p>
+      <button class="rm" type="button" aria-expanded="false" aria-controls="reader"><span>Klikni a čítaj ďalej</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </div>
-  </section>
+    <div class="full" hidden>
+        <p class="lead">Verím, že my sami sme zmenou, ktorú chceme vidieť vo svete.</p>
+        <p>Či si to uvedomujeme, alebo nie, každý deň sa s druhými delíme o svoju energiu, emócie, myšlienky a postoje. Čím viac šťastia, pokoja a lásky nachádzame v sebe, tým prirodzenejšie ich prinášame aj do života druhých. A práve tak môžeme spoločne prispieť k tomu, aby sa svet stal šťastnejším miestom.</p>
+        <p>Mojou víziou je, aby bol osobnostný rozvoj dostupný každému. Sama viem, aká časovo aj finančne náročná môže byť táto cesta, ktorá sa navyše nikdy nekončí.</p>
+        <p>Preto sa chcem deliť nielen o poznanie a skúsenosti, ktoré som doposiaľ získala, ale aj o všetko, čo na tejto ceste ešte len objavím.</p>
+        <p>Práve z tejto vízie vznikol <strong>KÓD ŽIVOTA – Prepíš svoj príbeh</strong>.</p>
+        <p>Ako ľudia máme prirodzenú potrebu niekam patriť. Prečo si teda nevybrať spoločenstvo, ktoré nás pozitívne ovplyvňuje, podporuje v raste a pomáha nám nachádzať samých seba?</p>
+        <p>Chcem vytvoriť bezpečný priestor, v ktorom môžeš byť sám sebou, bez strachu z odsúdenia, porovnávania či potreby niečo dokazovať.</p>
+        <p>Priestor, v ktorom ti pomáham objavovať a aktivovať silu, ktorú už v sebe nosíš, a premieňať ju na malé každodenné kroky vedúce k skutočnej zmene.</p>
+        <p>Nechcem byť tvojím guru ani niekým, kto ti bude hovoriť, ako máš žiť. Chcem byť tvojou priateľkou a sprievodkyňou na ceste, po ktorej aj ja sama stále kráčam.</p>
+        <p>Pretože verím, že prostredníctvom vlastnej transformácie môžeme spoločne prispieť aj k transformácii sveta.</p>
+        <p>A práve na túto cestu ťa s otvoreným srdcom pozývam.</p>
+      
+    </div>
+  </article>
+</section>
 
-  <figure class="quote rv">
+<section class="reader" id="reader" hidden aria-live="polite">
+  <div class="rhead"><img alt=""><div><span class="num"></span><h3></h3></div><button class="x" type="button" aria-label="Zavrieť">✕</button></div>
+  <div class="rbody"></div>
+  <div class="rnav"><button class="btn ghost prev" type="button">← Predchádzajúci</button><button class="btn ghost next" type="button">Ďalší blok →</button></div>
+</section>
+
+  <figure class="quote big rv">
     <blockquote>„Mojou víziou nie je zmeniť svet sama. Mojou víziou je, aby čo najviac ľudí objavilo silu, ktorú v sebe nosia, a aby sme prostredníctvom vlastnej transformácie menili svet spoločne.“</blockquote>
     <figcaption>MARTINA TRAUDT</figcaption>
   </figure>
@@ -249,19 +307,27 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nav=document.getElementById('nav');
 const onScroll=()=>nav.classList.toggle('solid',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
-/* each block: show the lead + about 4-5 sentences, the rest opens with a button */
-document.querySelectorAll('.blok').forEach((b,i)=>{
-  const box=b.querySelector('h2').parentElement,ps=[...box.querySelectorAll(':scope>p')];
-  let n=0,k=0;while(k<ps.length&&n<5){n+=(ps[k].textContent.match(/[.!?…](\s|$)/g)||[1]).length;k++}
-  const rest=ps.slice(k);if(!rest.length)return;
-  ps[k-1].classList.add('fade');
-  const more=document.createElement('div');more.className='more';more.id='more-'+(i+1);const inner=document.createElement('div');more.append(inner);rest.forEach(p=>inner.append(p));
-  const btn=document.createElement('button');btn.type='button';btn.className='rm';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',more.id);
-  btn.innerHTML='<span>Klikni a čítaj ďalej</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-  box.append(more,btn);
-  btn.addEventListener('click',()=>{const o=b.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.firstChild.textContent=o?'Zbaliť text':'Klikni a čítaj ďalej';
-    if(!o)b.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
-});
+/* chapters: a card's button opens its full text in the reader (below the row on desktop, right under the card on phones) */
+const cards=[...document.querySelectorAll('.card')],R=document.getElementById('reader'),grid=document.querySelector('.cards'),phone=matchMedia('(max-width:700px)');
+let cur=-1;
+const show=(i,scroll)=>{
+  cards.forEach((c,k)=>{c.classList.toggle('on',k===i);c.querySelector('.rm').setAttribute('aria-expanded',k===i);c.querySelector('.rm span').textContent=k===i?'Zbaliť text':'Klikni a čítaj ďalej'});
+  if(i<0){R.hidden=true;cur=-1;return}
+  const c=cards[i];cur=i;
+  R.querySelector('.rhead img').src=c.querySelector('img').src;
+  R.querySelector('.num').textContent=c.querySelector('.num').textContent;
+  R.querySelector('h3').textContent=c.querySelector('h2').textContent;
+  R.querySelector('.rbody').innerHTML=c.querySelector('.full').innerHTML;
+  R.querySelector('.prev').disabled=i===0;R.querySelector('.next').disabled=i===cards.length-1;
+  if(phone.matches)c.after(R);else grid.after(R);
+  R.hidden=false;R.style.animation='none';R.offsetHeight;R.style.animation='';
+  if(scroll)(phone.matches?c:R).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+};
+cards.forEach((c,i)=>c.querySelector('.rm').addEventListener('click',()=>show(cur===i?-1:i,cur!==i)));
+R.querySelector('.x').addEventListener('click',()=>{const c=cards[cur];show(-1);c&&c.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+R.querySelector('.prev').addEventListener('click',()=>show(cur-1,true));
+R.querySelector('.next').addEventListener('click',()=>show(cur+1,true));
+phone.addEventListener('change',()=>cur>=0&&show(cur,false));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>reduce?el.classList.add('in'):io.observe(el));
 /* ===== Space: stars with depth, twinkle and slow parallax; planets drift slower than the page ===== */
@@ -288,6 +354,11 @@ let sf=0;const spaceLoop=now=>{if(!document.hidden&&(sf++&1)===0)drawSpace(now);
 sizeSpace();addEventListener('resize',()=>{sizeSpace();drawSpace(performance.now())});
 if(reduce){drawSpace(0);addEventListener('scroll',()=>drawSpace(0),{passive:true})}else requestAnimationFrame(spaceLoop);
 }
+/* mobile menu */
+{const n=document.getElementById('nav'),b=document.getElementById('burger');
+b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})}
 </script>
 </body>
 </html>
