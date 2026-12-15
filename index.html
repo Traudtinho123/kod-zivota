@@ -256,6 +256,22 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
   nav.open .links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px max(5vw,16px) 18px;background:#0b0a10;box-shadow:0 30px 60px #000c;border-bottom:1px solid #c9a24d44}
   nav.open .links a{padding:14px 4px;font:600 22px "EB Garamond",serif;border-bottom:1px solid #f3ebdd14;opacity:1}
 }
+/* about: portrait with certificate stamp + name plate */
+.photo .stamp{position:absolute;width:44%;right:-14%;bottom:6%;z-index:2;filter:drop-shadow(0 18px 28px #000a);animation:stampIn 1.2s cubic-bezier(.3,1.4,.5,1) both;animation-timeline:view();animation-range:entry 10% cover 35%}
+@keyframes stampIn{from{transform:scale(1.6) rotate(-25deg);opacity:0}to{transform:rotate(-8deg);opacity:1}}
+.stamp .edge{fill:url(#gg)}.stamp .rib{fill:#9A7428}
+.stamp .in1{fill:#0d0b10}.stamp .in2{fill:none;stroke:#c9a24d;stroke-width:1.2;stroke-dasharray:2 4}
+.stamp .ring{font:700 13.5px Manrope,sans-serif;fill:#E9D29A;letter-spacing:.06em}
+.stamp .lot{fill:#E9D29A}
+.stamp .t1{font:700 15px "EB Garamond",serif;fill:#F2DFA8;text-anchor:middle;letter-spacing:.12em}
+.stamp .t2{font:9px Manrope,sans-serif;fill:#C9A24D;text-anchor:middle;letter-spacing:.3em}
+.plate{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);z-index:1;white-space:nowrap;padding:10px 22px;border-radius:999px;background:#0b0a10e6;border:1px solid #c9a24d88;backdrop-filter:blur(8px);text-align:center;box-shadow:0 18px 40px -18px #000}
+.plate b{display:block;font:600 20px/1.1 "EB Garamond",serif;color:var(--gold2)}
+.plate span{font:600 11px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.arch img{object-position:50% 6%;filter:saturate(1.05) contrast(1.03)}
+.arch{position:relative}.arch::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,transparent 55%,#08080d99);pointer-events:none}
+@media(max-width:900px){.photo{margin-bottom:40px}.photo .stamp{right:-8%;width:42%}.plate{padding:8px 16px}.plate b{font-size:17px}.plate span{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){.photo .stamp{animation:none;transform:rotate(-8deg)}}
 </style>
 </head>
 <body>
@@ -405,15 +421,25 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 <section class="band" id="o-mne">
   <div class="wrap about">
     <div class="photo">
-      <div class="arch"><img id="pic" src="martina.jpg" alt="Martina Traudt, certifikovaná life coach"></div>
-      <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Logo Kód života"><use href="#logo"/></svg>
+      <div class="arch"><img id="pic" src="img/martina-portret.jpg?v=1" alt="Martina Traudt, certifikovaná life coach" loading="lazy"></div>
+      <svg class="stamp" viewBox="0 0 220 220" role="img" aria-label="Certifikovaná life coach">
+        <defs><path id="stc" d="M110 110m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+        <path class="rib" d="M78 176l-14 40 20-10 12 18 10-42zM142 176l14 40-20-10-12 18-10-42z"/>
+        <path class="edge" d="M214.0 110.0L206.6 118.5L212.4 128.1L203.7 135.1L207.7 145.6L197.9 151.0L200.1 162.0L189.5 165.6L189.7 176.8L178.6 178.6L176.8 189.7L165.6 189.5L162.0 200.1L151.0 197.9L145.6 207.7L135.1 203.7L128.1 212.4L118.5 206.6L110.0 214.0L101.5 206.6L91.9 212.4L84.9 203.7L74.4 207.7L69.0 197.9L58.0 200.1L54.4 189.5L43.2 189.7L41.4 178.6L30.3 176.8L30.5 165.6L19.9 162.0L22.1 151.0L12.3 145.6L16.3 135.1L7.6 128.1L13.4 118.5L6.0 110.0L13.4 101.5L7.6 91.9L16.3 84.9L12.3 74.4L22.1 69.0L19.9 58.0L30.5 54.4L30.3 43.2L41.4 41.4L43.2 30.3L54.4 30.5L58.0 19.9L69.0 22.1L74.4 12.3L84.9 16.3L91.9 7.6L101.5 13.4L110.0 6.0L118.5 13.4L128.1 7.6L135.1 16.3L145.6 12.3L151.0 22.1L162.0 19.9L165.6 30.5L176.8 30.3L178.6 41.4L189.7 43.2L189.5 54.4L200.1 58.0L197.9 69.0L207.7 74.4L203.7 84.9L212.4 91.9L206.6 101.5Z"/>
+        <circle cx="110" cy="110" r="88" class="in1"/><circle cx="110" cy="110" r="60" class="in2"/>
+        <text class="ring"><textPath href="#stc" startOffset="0" textLength="458" lengthAdjust="spacing">CERTIFIKOVANÁ ✦ LIFE COACH ✦ KÓD ŽIVOTA ✦</textPath></text>
+        <g transform="translate(110 104) scale(.32)" class="lot"><use href="#lotus"/></g>
+        <text x="110" y="132" class="t1">LIFE COACH</text>
+        <text x="110" y="146" class="t2">★ ★ ★</text>
+      </svg>
+      <div class="plate"><b>Martina Traudt</b><span>Transformačná mentorka · Životná koučka</span></div>
     </div>
     <div>
       <blockquote>„Vitaj, krásna, jedinečná bytosť.“</blockquote>
-      <h2>Som Martina Traudt</h2>
-      <p>Som certifikovaná life coach a zakladateľka Kódu života. Ja sama som si prešla cestou, keď som musela prepísať vlastný príbeh – a práve preto viem, aké dôležité je mať pri tom niekoho, kto ťa podrží.</p>
-      <p>V klube spájam koučing, vedomý dych a jednoduché cvičenia pre nervový systém. Bez tlaku, bez dokonalosti. S tebou v strede.</p>
-      <div class="cta"><a class="btn" href="o-mne.html">Celý môj príbeh</a> <a class="btn ghost" href="#rezervacia">Rezervovať úvodný rozhovor</a></div>
+      <h2>Ahoj, som Martina</h2>
+      <p>Som transformačná mentorka, životná koučka a intelekt trénerka – a zakladateľka Kódu života. Sama som si prešla cestou, keď som musela prepísať vlastný príbeh. Práve preto viem, aké dôležité je mať pri tom niekoho, kto ťa podrží.</p>
+      <p>Dnes viem, že sme tvorcami vlastného života. A že moja najväčšia bolesť sa mohla premeniť na moju najväčšiu silu – rovnako ako tá tvoja.</p>
+      <div class="cta"><a class="btn" href="o-mne.html">Klikni sem a spoznaj ma bližšie <span aria-hidden="true">→</span></a></div>
     </div>
   </div>
 </section>
@@ -651,8 +677,6 @@ if(fine&&!reduce)document.addEventListener('pointermove',e=>{const b=e.target.cl
 $('.feature .thumb').insertAdjacentHTML('beforeend','<div class="eq" aria-hidden="true">'+Array.from({length:28},(_,i)=>`<i style="--h:${(.35+.65*Math.abs(Math.sin(i*1.7))).toFixed(2)};animation-delay:${(-i*.13).toFixed(2)}s;animation-duration:${(1+((i*7)%5)*.15).toFixed(2)}s"></i>`).join('')+'</div>');
 document.querySelectorAll('.ep .play').forEach((p,i)=>p.style.setProperty('--d',i*.8+'s'));
 
-/* about: orbiting words */
-$('.photo').insertAdjacentHTML('beforeend','<svg class="orbit" viewBox="0 0 200 200" aria-hidden="true"><path id="circ" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0" fill="none"/><text><textPath href="#circ" textLength="508" lengthAdjust="spacing">vedomý dych ✦ koučing ✦ pokojná myseľ ✦ nový príbeh ✦</textPath></text></svg>');
 
 /* footer: the name breathes */
 $('footer').insertAdjacentHTML('afterbegin','<div class="big" aria-hidden="true">'+[...'Kód života'].map((c,i)=>c===' '?'<span>&nbsp;</span>':`<span style="--i:${i}">${c}</span>`).join('')+'</div>');
