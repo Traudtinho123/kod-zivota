@@ -27,7 +27,8 @@ nav.solid{background:#08080dd9;backdrop-filter:blur(10px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand svg{width:44px;height:44px;flex:none}.brand .blogo{width:44px;height:44px;flex:none;border-radius:50%}.brand b{font:600 22px "EB Garamond",serif;white-space:nowrap}
 nav .links{display:flex;gap:22px}nav .links a{white-space:nowrap}nav .links a{text-decoration:none;opacity:.85}nav .links a:hover,nav .links a[aria-current]{opacity:1;color:var(--gold2)}
-@media(max-width:900px){nav .links{display:none}}
+@media(max-width:1100px){nav .links{display:none}}
+nav>.btn{display:none}
 /* intro */
 .intro{padding:112px max(5vw,16px) 28px;text-align:center}
 .eyebrow{font:700 13px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
@@ -160,7 +161,7 @@ footer{padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-c
 .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:var(--gold2);transition:transform .3s}
 .burger i::before{top:-6px}.burger i::after{top:6px}
 nav.open .burger i{background:transparent}nav.open .burger i::before{transform:translateY(6px) rotate(45deg)}nav.open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
-@media(max-width:900px){
+@media(max-width:1100px){
   .burger{display:grid}
   nav.open{background:#0b0a10}
   nav.open .links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px max(5vw,16px) 18px;background:#0b0a10;box-shadow:0 30px 60px #000c;border-bottom:1px solid #c9a24d44}
@@ -195,7 +196,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 
 <nav id="nav">
   <a class="brand" href="index.html#top"><img class="blogo" src="img/kod-zivota-logo.webp?v=2" alt="" width="44" height="44"><b>Kód života</b></a>
-  <div class="links" id="navlinks"><a href="index.html">Domov</a><a href="index.html#kod">Kód</a><a href="moja-ponuka.html" aria-current="page">Moja ponuka</a><a href="index.html#podcast">Podcast</a><a href="o-mne.html">O mne</a><a href="index.html#kontakt">Kontakt</a><a class="mlink" href="index.html#rezervacia">Rezervácia</a></div>
+  <div class="links" id="navlinks"><a href="index.html">Domov</a><a href="moja-ponuka.html" aria-current="page">Moja ponuka</a><a href="o-mne.html">O mne</a><a href="index.html#kod">Kód života</a><a href="index.html#rezervacia">Rezervácia</a><a href="index.html#podcast">Témy komunity</a><a href="index.html#kontakt">Kontakt</a></div>
   <a class="btn ghost" href="index.html#rezervacia">Rezervovať</a>
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><i></i></button>
 </nav>

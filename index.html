@@ -40,7 +40,8 @@ nav.solid{background:#231912ee;backdrop-filter:blur(10px)}
 .brand svg{width:44px;height:44px;flex:none}.brand .blogo{width:44px;height:44px;flex:none;border-radius:50%}.brand b{font:600 22px "EB Garamond",serif;white-space:nowrap}
 nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}nav .links a:hover,nav .links a[aria-current]{opacity:1;color:var(--gold2)}
 nav .btn{min-height:44px;padding:0 18px}
-@media(max-width:900px){nav .links{display:none}}
+@media(max-width:1100px){nav .links{display:none}}
+nav>.btn{display:none}
 /* hero */
 .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:4vw;padding-top:110px;background:radial-gradient(ellipse at 72% 50%,#4a3522 0,#231912 62%);overflow:hidden}
 #dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -181,7 +182,7 @@ footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);disp
 .navtry{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:var(--gold2);box-shadow:inset 0 0 0 1.5px #c9a24d99}
 .navtry svg{width:18px;height:18px;fill:var(--gold2);animation:beat 1.6s ease-in-out infinite}
 @media(max-width:900px){.navtry{display:none}}
-nav .links a{white-space:nowrap}@media(max-width:1200px){.navtry{display:none}nav .links{gap:16px}}
+nav .links a{white-space:nowrap}@media(max-width:1360px){.navtry{display:none}}@media(max-width:1300px){nav .links{gap:16px}}
 .kontakt h2.sp::after{margin-left:auto;margin-right:auto;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:50%}
 @media(max-width:600px){.tryme .in{gap:10px;padding-right:14px}.hb{width:42px;height:42px}.tt small{font-size:13px}}
 /* sound controls */
@@ -265,7 +266,7 @@ blockquote{color:var(--gold2)}
 .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;border-radius:2px;background:var(--gold2);transition:transform .3s}
 .burger i::before{top:-6px}.burger i::after{top:6px}
 nav.open .burger i{background:transparent}nav.open .burger i::before{transform:translateY(6px) rotate(45deg)}nav.open .burger i::after{transform:translateY(-6px) rotate(-45deg)}
-@media(max-width:900px){
+@media(max-width:1100px){
   .burger{display:grid}
   nav.open{background:#0b0a10}
   nav.open .links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px max(5vw,16px) 18px;background:#0b0a10;box-shadow:0 30px 60px #000c;border-bottom:1px solid #c9a24d44}
@@ -316,7 +317,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 
 <nav id="nav">
   <a class="brand" href="#top"><img class="blogo" src="img/kod-zivota-logo.webp?v=2" alt="" width="44" height="44"><b>Kód života</b></a>
-  <div class="links" id="navlinks"><a href="#top" aria-current="page">Domov</a><a href="#kod">Kód</a><a href="moja-ponuka.html">Moja ponuka</a><a href="#podcast">Podcast</a><a href="o-mne.html">O mne</a><a href="#kontakt">Kontakt</a><a class="mlink" href="#rezervacia">Rezervácia</a></div>
+  <div class="links" id="navlinks"><a href="#top" aria-current="page">Domov</a><a href="moja-ponuka.html">Moja ponuka</a><a href="o-mne.html">O mne</a><a href="#kod">Kód života</a><a href="#rezervacia">Rezervácia</a><a href="#podcast">Témy komunity</a><a href="#kontakt">Kontakt</a></div>
   <a class="navtry" href="#top" id="navtry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.2 1.4-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Dýchaj zadarmo</a>
   <a class="btn" href="#rezervacia">Rezervovať termín</a>
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><i></i></button>
