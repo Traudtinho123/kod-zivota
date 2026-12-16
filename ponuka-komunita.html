@@ -4,7 +4,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KÓD ŽIVOTA – Komunita vedomého života – Kód života</title>
+<title>KÓD ŽIVOTA – Prepíš svoj príbeh | Komunita vedomého života</title>
 <meta name="description" content="KÓD ŽIVOTA – Komunita vedomého života. Moja ponuka – Kód života.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,13 +33,43 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}n
 .eyebrow{font:700 13px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .intro h1{font:600 clamp(42px,6vw,72px)/1 "EB Garamond",serif;margin:.3em 0 .25em;background:linear-gradient(180deg,#F2DFA8,#B88D38);-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro p{max-width:46ch;margin:0 auto;color:var(--mute);font-size:19px}
-/* offer subpage (placeholder) */
-.sub{max-width:900px;margin:0 auto;padding:0 max(4vw,16px) 40px}
-.hero-img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:28px;border:1px solid #c9a24d33;background:#16141d}
-.soon{margin:32px auto 0;max-width:60ch;padding:28px;border-radius:24px;border:1px dashed #c9a24d55;text-align:center;color:var(--mute)}
-.soon b{display:block;margin-bottom:6px;font:600 26px "EB Garamond",serif;color:var(--gold2)}
-.back{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
-@media(max-width:700px){.intro{padding:92px 16px 18px}.intro p{font-size:16px}.hero-img{aspect-ratio:16/10;border-radius:20px}}
+/* community subpage */
+.kz{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.backtop{display:flex;justify-content:center;margin:-6px 0 26px}
+.backtop a{font:700 14px Manrope,sans-serif;color:var(--gold2);text-decoration:none;opacity:.85}.backtop a:hover{opacity:1}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,4vw,56px);align-items:center;margin:clamp(28px,5vw,64px) 0}
+.split.rev>.photo{order:-1}
+.photo{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid #c9a24d44;background:#16141d}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:14px;bottom:12px;font:700 11px Manrope,sans-serif;letter-spacing:.18em;color:#f3ebdd88}
+.txt .num{display:block;margin-bottom:10px;font:700 12px/1 Manrope,sans-serif;letter-spacing:.22em;color:var(--gold)}
+.txt p{margin:0;font:500 clamp(22px,2.3vw,28px)/1.4 "EB Garamond",serif;color:var(--ivory);text-wrap:pretty}
+.txt p+p{margin-top:16px;font:400 17px/1.7 Manrope,sans-serif;color:#f3ebddc0}
+.pill{margin:clamp(28px,5vw,64px) auto;max-width:760px;padding:clamp(26px,4vw,44px);border-radius:28px;text-align:center;background:linear-gradient(170deg,#1a1722e6,#0d0c12e6);border:1px solid #c9a24d44}
+.pill p{margin:0;font:500 clamp(22px,2.4vw,30px)/1.35 "EB Garamond",serif;color:var(--gold2);text-wrap:balance}
+.bh{text-align:center;margin:clamp(48px,7vw,88px) 0 26px}
+.bh h2{font:600 clamp(32px,4vw,48px)/1.1 "EB Garamond",serif;margin:.35em 0 0;color:var(--ivory)}
+.benefits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.benefits li{display:flex;flex-direction:column;gap:14px;padding:22px 20px;border-radius:22px;background:linear-gradient(170deg,#1a1722e6,#0d0c12e6);border:1px solid #c9a24d33;font-size:15.5px;line-height:1.55;color:#f3ebddd9;transition:border-color .3s,transform .45s cubic-bezier(.2,.75,.15,1)}
+.benefits li:hover{border-color:#c9a24d88;transform:translateY(-4px)}
+.benefits svg{width:44px;height:44px;padding:10px;border-radius:50%;background:#c9a24d1a;box-shadow:inset 0 0 0 1px #c9a24d55;fill:none;stroke:var(--gold2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.why{max-width:720px;margin:clamp(48px,7vw,88px) auto 0;text-align:center}
+.why .lead2{font:600 clamp(26px,3vw,36px)/1.2 "EB Garamond",serif;color:var(--gold2);margin:0 0 14px}
+.why p{margin:0 0 14px;color:#f3ebddc8}
+.why .together{margin-top:26px;font:500 clamp(21px,2.2vw,26px)/1.4 "EB Garamond",serif;color:var(--ivory)}
+.why .together b{display:block;font:600 clamp(28px,3vw,38px) "EB Garamond",serif;color:var(--gold2)}
+.kz .quote.big{margin-top:clamp(40px,6vw,72px)}
+.kz .quote.big blockquote{max-width:30ch;background:linear-gradient(180deg,#F2DFA8,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kz .quote.big::before{content:"“";display:block;font:600 120px/.6 "EB Garamond",serif;color:#c9a24d55;margin-bottom:10px}
+.join{position:relative;max-width:760px;margin:0 auto;padding:clamp(34px,5vw,56px) clamp(20px,4vw,48px);border-radius:32px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3a2c1acc,#0d0c12f2 70%);border:1px solid var(--gold);box-shadow:0 0 0 1px #c9a24d55,0 0 80px -20px #c9a24d88}
+.join h2{font:600 clamp(30px,3.6vw,44px)/1.1 "EB Garamond",serif;margin:0 0 18px;color:var(--ivory)}
+.price{display:inline-flex;align-items:baseline;gap:10px;margin:0 0 26px;font:700 13px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.price b{font:600 clamp(54px,7vw,76px)/1 "EB Garamond",serif;letter-spacing:0;text-transform:none;background:linear-gradient(180deg,#FFF4D6,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.join .btn{min-height:58px;padding:0 34px;font-size:15px;letter-spacing:.12em}
+.join small{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+.back{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+@media(max-width:1000px){.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.intro{padding:92px 16px 18px}.split{grid-template-columns:1fr}.split.rev>.photo{order:0}.photo{aspect-ratio:4/3;border-radius:22px}.benefits{grid-template-columns:1fr;gap:12px}.benefits li{flex-direction:row;align-items:center;padding:16px}.benefits svg{flex:none}.benefits li:hover{transform:none}}
 /* big quotes */
 .quote{margin:0;text-align:center}
 .quote.big{padding:clamp(56px,8vw,100px) 0;margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
@@ -105,15 +135,72 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 </nav>
 
 <header class="intro">
-  <span class="eyebrow">01 · ONLINE KOMUNITA</span>
-  <h1>KÓD ŽIVOTA – Komunita vedomého života</h1>
-  <p>Podnadpis ponuky – doplníme.</p>
+  <span class="eyebrow">Nájdi cestu k sebe</span>
+  <h1>KÓD ŽIVOTA – Prepíš svoj príbeh</h1>
 </header>
 
-<main class="sub">
-  <img class="hero-img rv" src="img/ponuka-01.jpg?v=1" alt="">
-  <div class="soon rv"><b>Obsah pripravujeme</b>Podrobný popis, cena a ďalšie informácie doplníme čoskoro.</div>
-  <div class="back rv"><a class="btn ghost" href="moja-ponuka.html">← Späť na Moju ponuku</a><a class="btn" href="index.html#rezervacia">Rezervovať úvodný rozhovor</a></div>
+<main class="kz">
+  <div class="backtop"><a href="moja-ponuka.html">← Späť na Moju ponuku</a></div>
+
+  <section class="split rv">
+    <div class="txt"><span class="num">01</span>
+      <p>Miesto, kde začínaš nachádzať samého seba, objavovať svoju vnútornú silu a vedome si vytvárať život, po akom skutočne túžiš.</p>
+    </div>
+    <figure class="photo" style="margin:0"><img src="img/komunita-01.jpg?v=1" alt="" loading="lazy"><figcaption>FOTO 1</figcaption></figure>
+  </section>
+
+  <section class="split rev rv">
+    <div class="txt"><span class="num">02</span>
+      <p>Miesto, kde sa učíš meniť svoj život krok za krokom. Pomaly, ale isto.</p>
+      <p>Pretože skutočná a trvalá zmena nevzniká zo dňa na deň, ale prostredníctvom malých každodenných krokov.</p>
+    </div>
+    <figure class="photo" style="margin:0"><img src="img/komunita-02.jpg?v=1" alt="" loading="lazy"><figcaption>FOTO 2</figcaption></figure>
+  </section>
+
+  <section class="split rv">
+    <div class="txt"><span class="num">03</span>
+      <p>Priestor, kde sa venujeme tým najdôležitejším životným témam.</p>
+      <p>Kde sa nemusíš báť ukázať, kým si, hovoriť o tom, čo ťa bolí, ani zdieľať svoje sny a túžby.</p>
+    </div>
+    <figure class="photo" style="margin:0"><img src="img/komunita-03.jpg?v=1" alt="" loading="lazy"><figcaption>FOTO 3</figcaption></figure>
+  </section>
+
+  <div class="pill rv"><p>Komunita, ktorá ťa nesúdi, ale podporuje, inšpiruje a zároveň vyzýva prekračovať vlastné hranice.</p></div>
+
+  <section aria-labelledby="ben">
+    <div class="bh rv"><span class="eyebrow">Členstvo</span><h2 id="ben">Čo všetko na teba čaká?</h2></div>
+    <ul class="benefits">
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7h8M8 11h6"/></svg><span>Pravidelné lekcie o témach, ktoré ovplyvňujú kvalitu tvojho života.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-4-2.5-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7.5-7 10z"/><path d="M9 11c1 1.5 2 2 3 2s2-.5 3-2"/><circle cx="12" cy="7.5" r="1"/></svg><span>Praktické techniky na prácu s telom, mysľou a emóciami.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18.5 18.5l2-2"/></svg><span>Nástroje na zmenu presvedčení, návykov a nevedomých vzorcov.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg><span>Vedené meditácie, vizualizácie a techniky vedomej tvorby života a manifestácie.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M9.5 8h5M9.5 12h5"/><path d="M20 7l1.5 1.5L17 13l-2 .5.5-2z"/></svg><span>Pracovné zošity a sebareflexné cvičenia.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l6-11 4 6 3-4 5 9z"/><path d="M14 4v5M14 4h4l-1 1.5L18 7h-4"/></svg><span>Výzvy, ktoré ťa posúvajú od poznania k skutočnej zmene.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span>Inšpiratívne rozhovory s odborníkmi a ľuďmi so silnými životnými príbehmi.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3z"/><path d="M3 10l2-5h14l2 5M10 14h4"/><path d="M12 3v2"/></svg><span>Neustále sa rozrastajúca pokladnica poznatkov a praktických nástrojov, ku ktorým sa môžeš kedykoľvek vrátiť.</span></li>
+    </ul>
+  </section>
+
+  <section class="why rv">
+    <p class="lead2">A to všetko za cenu niekoľkých káv mesačne.</p>
+    <p>Pretože verím, že možnosť pracovať na sebe a vytvárať si kvalitnejší, šťastnejší a naplnenejší život by mala byť dostupná každému.</p>
+    <p>Nemusíš mať všetky odpovede. Nemusíš vedieť, ako na to. Stačí sa rozhodnúť, že chceš začať.</p>
+    <p class="together">Na tejto ceste už nemusíš kráčať sám.<b>Rastieme spoločne.</b></p>
+  </section>
+
+  <figure class="quote big rv">
+    <blockquote>„O rok môžeš byť na úplne inom mieste vo svojom živote. Nie preto, že sa zmenia okolnosti, ale preto, že sa začneš meniť ty.“</blockquote>
+    <figcaption>MARTINA TRAUDT</figcaption>
+  </figure>
+
+  <section class="join rv" id="clenstvo">
+    <h2>Staň sa súčasťou KÓDU ŽIVOTA</h2>
+    <div class="price">Len <b>7 €</b> mesačne</div><br>
+    <a class="btn" href="https://herohero.co/klubvedomehozivotaonline" target="_blank" rel="noopener">CHCEM SA STAŤ SÚČASŤOU</a>
+    <small>Členstvo cez platformu HeroHero</small>
+  </section>
+
+  <div class="back rv"><a class="btn ghost" href="moja-ponuka.html">← Späť na Moju ponuku</a></div>
 </main>
 <footer>
   <a class="brand" href="index.html#top"><svg><use href="#logo"/></svg><b>Kód života</b></a>
