@@ -47,6 +47,8 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}n
 .tag b{color:var(--gold2)}
 .pcard h2{font:600 clamp(26px,2.6vw,32px)/1.12 "EB Garamond",serif;margin:.45em 0 .4em;color:var(--ivory);text-wrap:balance}
 .pcard p{margin:0 0 22px;color:var(--mute);font-size:16px}
+.pcard .ph .seal{position:absolute;left:20px;top:20px;z-index:1;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 10px 24px #000a)}
+.pcard:hover .ph .seal{transform:none}
 .pcard .motto{margin:-2px 0 14px;padding-left:14px;border-left:2px solid var(--gold);font:italic 500 clamp(19px,1.7vw,22px)/1.35 "EB Garamond",serif;color:var(--gold2);text-wrap:balance}
 .pcard .btn{margin-top:auto;align-self:flex-start}
 .pcard .btn::after{content:"";position:absolute;inset:0}
@@ -144,10 +146,11 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
     </div>
   </article>
   <article class="pcard rv" id="ponuka-03">
-    <div class="ph"><img src="img/ponuka-03.jpg?v=1" alt="" loading="lazy"><span class="big" aria-hidden="true">03</span></div>
+    <div class="ph"><img src="img/ponuka-03.jpg?v=1" alt="" loading="lazy"><img class="seal" src="img/superjump-logo.png?v=1" alt="Logo SuperJump" width="88" height="88"><span class="big" aria-hidden="true">03</span></div>
     <div class="pbody">
       <span class="tag"><b>03</b> · MENTÁLNY TRÉNING</span>
-      <h2>SuperJump</h2>
+      <h2>SuperJump – Tréning tela a mysle</h2>
+      <p class="motto">Urob kvantový skok vo svojom osobnostnom rozvoji.</p>
       <p>Aktívny tréning mysle, vnútorného nastavenia a energie.</p>
       <a class="btn" href="ponuka-superjump.html">Objav SuperJump →</a>
     </div>

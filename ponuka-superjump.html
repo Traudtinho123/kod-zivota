@@ -4,8 +4,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SuperJump – Kód života</title>
-<meta name="description" content="SuperJump. Moja ponuka – Kód života.">
+<title>SuperJump – Urob kvantový skok | Kód života</title>
+<meta name="description" content="SuperJump – 9 dní, 8 cvičení, nástroje na celý život. Online tréning tela a mysle s certifikovanou MASTER intelekt-trénerkou. Nezáväzná prihláška.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -33,13 +33,108 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}n
 .eyebrow{font:700 13px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .intro h1{font:600 clamp(42px,6vw,72px)/1 "EB Garamond",serif;margin:.3em 0 .25em;background:linear-gradient(180deg,#F2DFA8,#B88D38);-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro p{max-width:46ch;margin:0 auto;color:var(--mute);font-size:19px}
-/* offer subpage (placeholder) */
-.sub{max-width:900px;margin:0 auto;padding:0 max(4vw,16px) 40px}
-.hero-img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:28px;border:1px solid #c9a24d33;background:#16141d}
-.soon{margin:32px auto 0;max-width:60ch;padding:28px;border-radius:24px;border:1px dashed #c9a24d55;text-align:center;color:var(--mute)}
-.soon b{display:block;margin-bottom:6px;font:600 26px "EB Garamond",serif;color:var(--gold2)}
-.back{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
-@media(max-width:700px){.intro{padding:92px 16px 18px}.intro p{font-size:16px}.hero-img{aspect-ratio:16/10;border-radius:20px}}
+/* community subpage */
+.kz{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.backtop{display:flex;justify-content:center;margin:-6px 0 26px}
+.backtop a{font:700 14px Manrope,sans-serif;color:var(--gold2);text-decoration:none;opacity:.85}.backtop a:hover{opacity:1}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,4vw,56px);align-items:center;margin:clamp(28px,5vw,64px) 0}
+.split.rev>.photo{order:-1}
+.photo{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid #c9a24d44;background:#16141d}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:14px;bottom:12px;font:700 11px Manrope,sans-serif;letter-spacing:.18em;color:#f3ebdd88}
+.txt .num{display:block;margin-bottom:10px;font:700 12px/1 Manrope,sans-serif;letter-spacing:.22em;color:var(--gold)}
+.txt p{margin:0;font:500 clamp(22px,2.3vw,28px)/1.4 "EB Garamond",serif;color:var(--ivory);text-wrap:pretty}
+.txt p+p{margin-top:16px;font:400 17px/1.7 Manrope,sans-serif;color:#f3ebddc0}
+.pill{margin:clamp(28px,5vw,64px) auto;max-width:760px;padding:clamp(26px,4vw,44px);border-radius:28px;text-align:center;background:linear-gradient(170deg,#1a1722e6,#0d0c12e6);border:1px solid #c9a24d44}
+.pill p{margin:0;font:500 clamp(22px,2.4vw,30px)/1.35 "EB Garamond",serif;color:var(--gold2);text-wrap:balance}
+.bh{text-align:center;margin:clamp(48px,7vw,88px) 0 26px}
+.bh h2{font:600 clamp(32px,4vw,48px)/1.1 "EB Garamond",serif;margin:.35em 0 0;color:var(--ivory)}
+.benefits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.benefits li{display:flex;flex-direction:column;gap:14px;padding:22px 20px;border-radius:22px;background:linear-gradient(170deg,#1a1722e6,#0d0c12e6);border:1px solid #c9a24d33;font-size:15.5px;line-height:1.55;color:#f3ebddd9;transition:border-color .3s,transform .45s cubic-bezier(.2,.75,.15,1)}
+.benefits li:hover{border-color:#c9a24d88;transform:translateY(-4px)}
+.benefits svg{width:44px;height:44px;padding:10px;border-radius:50%;background:#c9a24d1a;box-shadow:inset 0 0 0 1px #c9a24d55;fill:none;stroke:var(--gold2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.why{max-width:720px;margin:clamp(48px,7vw,88px) auto 0;text-align:center}
+.why .lead2{font:600 clamp(26px,3vw,36px)/1.2 "EB Garamond",serif;color:var(--gold2);margin:0 0 14px}
+.why p{margin:0 0 14px;color:#f3ebddc8}
+.why .together{margin-top:26px;font:500 clamp(21px,2.2vw,26px)/1.4 "EB Garamond",serif;color:var(--ivory)}
+.why .together b{display:block;font:600 clamp(28px,3vw,38px) "EB Garamond",serif;color:var(--gold2)}
+.kz .quote.big{margin-top:clamp(40px,6vw,72px)}
+.kz .quote.big blockquote{max-width:30ch;background:linear-gradient(180deg,#F2DFA8,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kz .quote.big::before{content:"“";display:block;font:600 120px/.6 "EB Garamond",serif;color:#c9a24d55;margin-bottom:10px}
+.join{position:relative;max-width:760px;margin:0 auto;padding:clamp(34px,5vw,56px) clamp(20px,4vw,48px);border-radius:32px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3a2c1acc,#0d0c12f2 70%);border:1px solid var(--gold);box-shadow:0 0 0 1px #c9a24d55,0 0 80px -20px #c9a24d88}
+.join h2{font:600 clamp(30px,3.6vw,44px)/1.1 "EB Garamond",serif;margin:0 0 18px;color:var(--ivory)}
+.price{display:inline-flex;align-items:baseline;gap:10px;margin:0 0 26px;font:700 13px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.price b{font:600 clamp(54px,7vw,76px)/1 "EB Garamond",serif;letter-spacing:0;text-transform:none;background:linear-gradient(180deg,#FFF4D6,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.join .btn{min-height:58px;padding:0 34px;font-size:15px;letter-spacing:.12em}
+.join small{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+.back{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+@media(max-width:1000px){.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.intro{padding:92px 16px 18px}.split{grid-template-columns:1fr}.split.rev>.photo{order:0}.photo{aspect-ratio:4/3;border-radius:22px}.benefits{grid-template-columns:1fr;gap:12px}.benefits li{flex-direction:row;align-items:center;padding:16px}.benefits svg{flex:none}.benefits li:hover{transform:none}}
+/* SuperJump page */
+.sjlogo{display:block;width:clamp(110px,14vw,150px);height:auto;margin:0 auto 14px;filter:drop-shadow(0 18px 40px #000c)}
+.intro .slog{font:italic 500 clamp(22px,2.4vw,30px)/1.3 "EB Garamond",serif;color:var(--gold2);max-width:none}
+.trio{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:20px;font:700 13px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.trio span+span::before{content:"✦";margin-right:26px;color:#c9a24d77}
+.what{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,48px);align-items:start;margin:clamp(40px,6vw,80px) 0}
+.what h2,.sec h2{font:600 clamp(30px,3.6vw,44px)/1.1 "EB Garamond",serif;margin:.35em 0 .5em;color:var(--ivory)}
+.what p,.sec p{margin:0 0 14px;color:#f3ebddc8}
+.cert{padding:26px;border-radius:26px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#3a2c1acc,#0d0c12f2 70%);border:1px solid #c9a24d66}
+.cert img{width:96px;height:96px;margin-bottom:10px}
+.cert b{display:block;font:600 24px/1.2 "EB Garamond",serif;color:var(--gold2);margin-bottom:8px}
+.cert p{font-size:15px;margin:0 0 6px;color:#f3ebddc0}
+.cert .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.cert .tags span{padding:6px 12px;border-radius:999px;font:700 11.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);box-shadow:inset 0 0 0 1px #c9a24d66}
+.cert a{color:var(--gold2);font-weight:700;font-size:14px}
+.sec{max-width:780px;margin:clamp(48px,7vw,88px) auto 0;text-align:center}
+.end{margin-top:22px;font:500 clamp(22px,2.4vw,28px)/1.4 "EB Garamond",serif;color:var(--gold2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0 18px}
+.stat{padding:26px 16px;border-radius:24px;text-align:center;background:linear-gradient(170deg,#1a1722e6,#0d0c12e6);border:1px solid #c9a24d55}
+.stat b{display:block;font:600 clamp(60px,7vw,88px)/1 "EB Garamond",serif;background:linear-gradient(180deg,#FFF4D6,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:8px;font:700 12.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.facts{list-style:none;margin:0 auto;padding:0;max-width:640px;display:grid;gap:10px;text-align:left}
+.facts li{display:flex;gap:12px;align-items:baseline;padding:12px 16px;border-radius:14px;background:#ffffff08;color:#f3ebddd9}
+.facts li::before{content:"✦";color:var(--gold);flex:none}
+.facts b{color:var(--ivory)}
+.join .lead3{margin:0 0 14px;font:500 clamp(20px,2vw,24px) "EB Garamond",serif;color:var(--ivory)}
+.join button.btn{border:0;cursor:pointer}
+/* sign-up dialog */
+dialog.sjf{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #c9a24d88;border-radius:28px;background:linear-gradient(170deg,#17131f,#0b0a10);color:var(--ink);box-shadow:0 40px 120px #000,0 0 80px -30px #c9a24d88}
+dialog.sjf::backdrop{background:#05050acc;backdrop-filter:blur(6px)}
+dialog.sjf[open]{animation:dlg .45s cubic-bezier(.2,.75,.15,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.sjf .in{padding:clamp(22px,4vw,38px)}
+.sjf .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff12;color:var(--ink);font-size:18px;cursor:pointer}
+.sjf h2{font:600 clamp(30px,3.4vw,40px)/1.1 "EB Garamond",serif;margin:0 0 6px;color:var(--gold2);padding-right:40px}
+.sjf .sub2{margin:0 0 6px;color:var(--mute)}
+.sjf .badge{display:inline-block;margin-bottom:18px;padding:5px 12px;border-radius:999px;font:700 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);box-shadow:inset 0 0 0 1px #c9a24d77}
+.sjf form{display:grid;gap:14px}
+.sjf label,.sjf legend{display:grid;gap:6px;font:700 14px Manrope,sans-serif;color:var(--ivory)}
+.sjf label small,.sjf .hintp{font-weight:400;font-size:12.5px;color:var(--mute)}
+.sjf input[type=text],.sjf input[type=email],.sjf input[type=tel],.sjf textarea,.sjf select{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:1.5px solid #f3ebdd26;background:#ffffff08;color:var(--ink);font:16px Manrope,sans-serif}
+.sjf textarea{min-height:84px;resize:vertical}
+.sjf select option{background:#16141d}
+.sjf input:focus,.sjf textarea:focus,.sjf select:focus{outline:none;border-color:var(--gold)}
+.sjf [aria-invalid=true]{border-color:#e07a5f!important}
+.sjf fieldset{border:0;margin:0;padding:0}
+.sjf .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sjf .opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #c9a24d55;font-weight:500;cursor:pointer}
+.sjf .opts input{accent-color:var(--gold);width:18px;height:18px}
+.sjf .opts label:has(input:checked){background:#c9a24d22;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.sjf .gdpr{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px}
+.sjf .gdpr input{width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex:none}
+.sjf .gdpr a{color:var(--gold2)}
+.sjf details{font-size:13px;color:var(--mute);margin-top:-6px}
+.sjf details summary{cursor:pointer;color:var(--gold2)}
+.sjf .note{margin:0;padding:12px 14px;border-radius:14px;background:#c9a24d14;font-size:14px;color:#f3ebddd0}
+.sjf .err{min-height:1.2em;margin:0;color:#f0a58f;font-size:14px}
+.sjf button[type=submit]{min-height:56px;border:0;cursor:pointer;letter-spacing:.1em;font-size:14.5px}
+.sjf button[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.sjf .done{text-align:center;padding:10px 0}
+.sjf .done svg{width:64px;height:64px;fill:none;stroke:var(--gold2);stroke-width:1.6;margin-bottom:10px}
+.sjf .done p{font:500 clamp(19px,2vw,22px)/1.5 "EB Garamond",serif;color:var(--ivory);margin:0 0 12px}
+.sjf .done .sig{font-style:italic;color:var(--gold2)}
+@media(max-width:760px){.what{grid-template-columns:1fr}.stats{grid-template-columns:1fr;gap:12px}.stat{padding:18px}.trio{flex-direction:column;align-items:center}.trio span+span::before{display:none}}
 /* big quotes */
 .quote{margin:0;text-align:center}
 .quote.big{padding:clamp(56px,8vw,100px) 0;margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
@@ -106,15 +201,146 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 
 <header class="intro">
   <span class="eyebrow">03 · MENTÁLNY TRÉNING</span>
-  <h1>SuperJump</h1>
-  <p>Podnadpis ponuky – doplníme.</p>
+  <img class="sjlogo" src="img/superjump-logo.png?v=1" alt="Logo SuperJump – Svetová asociácia intelekt-trénerov" width="150" height="150">
+  <h1>SUPERJUMP</h1>
+  <p class="slog">Urob kvantový skok vo svojom osobnostnom rozvoji.</p>
+  <div class="trio"><span>9 dní</span><span>8 cvičení</span><span>Nástroje na celý život</span></div>
 </header>
 
-<main class="sub">
-  <img class="hero-img rv" src="img/ponuka-03.jpg?v=1" alt="">
-  <div class="soon rv"><b>Obsah pripravujeme</b>Podrobný popis, cena a ďalšie informácie doplníme čoskoro.</div>
-  <div class="back rv"><a class="btn ghost" href="moja-ponuka.html">← Späť na Moju ponuku</a><a class="btn" href="index.html#rezervacia">Rezervovať úvodný rozhovor</a></div>
+<main class="kz">
+  <div class="backtop"><a href="moja-ponuka.html">← Späť na Moju ponuku</a></div>
+
+  <section class="split rv">
+    <div class="txt">
+      <p>Čo keby si v priebehu niekoľkých dní dokázal lepšie pochopiť, čo formuje tvoj život, ovplyvňuje tvoje rozhodnutia, emócie, vzťahy a spôsob, akým vnímaš samého seba aj svet okolo teba?</p>
+      <p>Čo keby si zároveň získal praktické nástroje, pomocou ktorých môžeš tieto oblasti začať vedome rozvíjať?</p>
+    </div>
+    <figure class="photo" style="margin:0"><img src="img/superjump-01.jpg?v=1" alt="" loading="lazy"><figcaption>FOTO 1</figcaption></figure>
+  </section>
+
+  <section class="what" aria-labelledby="co-je">
+    <div class="rv">
+      <span class="eyebrow">Medzinárodná metodika</span>
+      <h2 id="co-je">Čo je SuperJump?</h2>
+      <p>SuperJump je medzinárodne rozšírená metodika osobnostného rozvoja, ktorá prostredníctvom ôsmich praktických cvičení prepája poznanie s aktívnym tréningom tela a mysle.</p>
+      <p>Je určená pre všetkých, ktorí chcú v krátkom čase pochopiť základné princípy vedomejšieho života a získať nástroje, s ktorými môžu ďalej samostatne pracovať.</p>
+    </div>
+    <aside class="cert rv" aria-label="Certifikácia">
+      <img src="img/superjump-logo.png?v=1" alt="" width="96" height="96">
+      <b>Certifikovaná MASTER intelekt-trénerka</b>
+      <p>Martina je od roku 2023 držiteľkou statusu „MASTER Intellect-trainer“ Svetovej asociácie intelekt-trénerov Super Jump (World Association of Intellect-Trainers Super Jump).</p>
+      <div class="tags"><span>Medzinárodná komunita</span><span>Praktický tréning</span></div>
+      <a href="https://superjump.com/" target="_blank" rel="noopener">Oficiálna stránka superjump.com ↗</a>
+    </aside>
+  </section>
+
+  <div class="pill rv"><p>Nie je to ďalší motivačný seminár, z ktorého odídeš plný inšpirácie, no o pár dní sa vrátiš do starých koľají.</p><p style="margin-top:12px;font:400 17px/1.6 Manrope,sans-serif;color:#f3ebddc8">Je to aktívny tréning, ktorého cieľom je preniesť získané poznanie priamo do každodenného života.</p></div>
+
+  <section aria-labelledby="prinos">
+    <div class="bh rv"><span class="eyebrow">Prínos</span><h2 id="prinos">Čo ti SuperJump môže priniesť?</h2></div>
+    <ul class="benefits">
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12a4 4 0 0 1 8 0M12 8v8"/></svg><span>Lepšie pochopenie vlastných myšlienok, emócií a reakcií.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c3-3 5-3 9 0s6 3 9 0"/><path d="M3 12c3-3 5-3 9 0s6 3 9 0"/></svg><span>Schopnosť zvládať náročné životné situácie s väčším pokojom a ľahkosťou.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg><span>Posilnenie sebadôvery a vnútornej istoty.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span>Viac radosti, energie a chuti do života.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span>Rozpoznávanie a postupnú zmenu obmedzujúcich vzorcov.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Rozvoj kreativity a schopnosti nachádzať nové možnosti.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/></svg><span>Kvalitnejšiu komunikáciu a vedomejšie vzťahy.</span></li>
+      <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Jasnejšiu predstavu o tom, kam chceš vo svojom živote smerovať.</span></li>
+    </ul>
+  </section>
+
+  <section class="split rev rv">
+    <div class="txt"><span class="num">AKO TRÉNING PREBIEHA?</span>
+      <p>Počas deviatich dní ťa ako certifikovaná intelekt trénerka prevediem ôsmimi praktickými cvičeniami.</p>
+      <p>Každé cvičenie ti otvorí nový pohľad na určitú oblasť života a zároveň ti poskytne konkrétny nástroj, ktorý môžeš začať okamžite používať.</p>
+      <p>Dôležitou súčasťou metodiky je skupinová dynamika. Vzájomná interakcia, zdieľanie skúseností a spoločné precvičovanie vytvárajú priestor na inšpiráciu, nové uvedomenia a spoločný rast.</p>
+      <p>Cieľom nie je, aby si ma potreboval neustále. Cieľom je, aby si získal nástroje, pomocou ktorých sa dokážeš ďalej rozvíjať aj samostatne.</p>
+    </div>
+    <figure class="photo" style="margin:0"><img src="img/superjump-02.jpg?v=1" alt="" loading="lazy"><figcaption>FOTO 2</figcaption></figure>
+  </section>
+
+  <section class="sec rv" aria-labelledby="preco">
+    <span class="eyebrow">Prečo práve SuperJump?</span>
+    <h2 id="preco">Pochopiť to podstatné a začať to skutočne žiť</h2>
+    <p>Pretože niekedy nepotrebujeme ďalšie roky zbierania informácií. Potrebujeme pochopiť to podstatné a začať to skutočne žiť.</p>
+    <p>Tak ako pravidelným tréningom rozvíjame svoje telo, vedomým tréningom môžeme rozvíjať aj svoju myseľ a vnútorný potenciál.</p>
+    <p class="end">Tréning sa po deviatich dňoch končí. Tvoj skutočný rast však môže práve vtedy začať.</p>
+  </section>
+
+  <section class="sec rv" aria-labelledby="info">
+    <span class="eyebrow">Praktické informácie</span>
+    <h2 id="info">Ako to vyzerá v praxi</h2>
+    <div class="stats">
+      <div class="stat"><b>9</b><span>dní</span></div>
+      <div class="stat"><b>8</b><span>cvičení</span></div>
+      <div class="stat"><b>3</b><span>min. účastníci</span></div>
+    </div>
+    <ul class="facts">
+      <li><span><b>Trvanie:</b> 9 dní</span></li>
+      <li><span><b>Časová náročnosť:</b> približne 1 hodina denne</span></li>
+      <li><span><b>Obsah:</b> 8 praktických cvičení</span></li>
+      <li><span><b>Forma:</b> online, prostredníctvom platformy Zoom</span></li>
+      <li><span><b>Minimálny počet účastníkov:</b> 3</span></li>
+      <li><span>Sprevádzanie certifikovanou intelekt trénerkou</span></li>
+      <li><span><b>Termín:</b> podľa dohody a vytvorenia skupiny</span></li>
+    </ul>
+  </section>
+
+  <section class="join rv" id="prihlaska" style="margin-top:clamp(56px,7vw,96px)">
+    <p class="lead3">Urob svoj prvý veľký krok k zmene.</p>
+    <h2>Jednorazová investícia do seba</h2>
+    <div class="price"><b>99 €</b></div><br>
+    <button class="btn" type="button" id="openForm" aria-haspopup="dialog">CHCEM ABSOLVOVAŤ SUPERJUMP</button>
+    <small>Nezáväzná prihláška. Bez okamžitej platby. Termín si dohodneme spoločne.</small>
+  </section>
+
+  <div class="back rv"><a class="btn ghost" href="moja-ponuka.html">← Späť na Moju ponuku</a></div>
 </main>
+
+<dialog class="sjf" id="sjf" aria-labelledby="sjf-h">
+  <button class="x" type="button" id="closeForm" aria-label="Zavrieť">✕</button>
+  <div class="in">
+    <div id="sjfBody">
+      <span class="badge">Nezáväzná prihláška</span>
+      <h2 id="sjf-h">Urob svoj SuperJump</h2>
+      <p class="sub2">Tvoj prvý krok k zmene začína práve tu.</p>
+      <form id="sjForm" action="https://formspree.io/f/FORMSPREE_ID" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nová nezáväzná prihláška – SuperJump">
+        <div class="hp" aria-hidden="true"><label>Nechaj prázdne<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <label>Meno a priezvisko *<input type="text" name="meno" autocomplete="name" required maxlength="120"></label>
+        <label>E-mail *<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+        <label>Telefónne číslo <small>(nepovinné)</small><input type="tel" name="telefon" autocomplete="tel" maxlength="40"></label>
+        <p class="hintp">Pri nasledujúcich otázkach nie je potrebné uvádzať citlivé zdravotné ani iné súkromné informácie.</p>
+        <label>Čo ťa na SuperJumpe zaujalo?<textarea name="co_zaujalo" maxlength="1500"></textarea></label>
+        <label>Čo by si chcel vo svojom živote zmeniť alebo rozvíjať?<textarea name="co_zmenit" maxlength="1500"></textarea></label>
+        <label>V ktorom mesiaci by si chcel absolvovať tréning? *<select name="mesiac" id="mesiac" required><option value="">Vyber mesiac</option></select></label>
+        <fieldset><legend>Aký čas ti najviac vyhovuje?</legend>
+          <div class="opts">
+            <label><input type="radio" name="cas" value="Dopoludnia">Dopoludnia</label>
+            <label><input type="radio" name="cas" value="Popoludní">Popoludní</label>
+            <label><input type="radio" name="cas" value="Večer">Večer</label>
+            <label><input type="radio" name="cas" value="Prispôsobím sa skupine">Prispôsobím sa skupine</label>
+          </div>
+        </fieldset>
+        <label class="gdpr"><input type="checkbox" name="suhlas" value="áno" required><span>Oboznámil/a som sa s <a href="#gdpr" id="gdprLink">podmienkami spracovania osobných údajov</a>. *</span></label>
+        <details id="gdpr"><summary>Ako spracúvam tvoje údaje</summary>
+          <p>Údaje z prihlášky použijem výlučne na to, aby som ťa kontaktovala ohľadom tréningu SuperJump a dohodla s tebou termín. Prihláška sa odosiela cez službu Formspree a doručí sa mi e-mailom. Údaje nezdieľam s nikým ďalším a na požiadanie ich vymažem.</p>
+        </details>
+        <p class="note">Prihláška je nezáväzná a bezplatná. Hneď ako sa vytvorí skupina minimálne troch účastníkov, osobne ťa kontaktujem a spoločne si dohodneme termín tréningu.</p>
+        <p class="err" id="sjErr" role="alert"></p>
+        <button class="btn" type="submit" id="sjSend">ODOSLAŤ NEZÁVÄZNÚ PRIHLÁŠKU</button>
+      </form>
+    </div>
+    <div class="done" id="sjDone" hidden tabindex="-1">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg>
+      <p>Ďakujem za tvoj záujem o SuperJump! Teším sa, že si sa rozhodol urobiť prvý krok k zmene. Hneď ako budeme mať vytvorenú skupinu, osobne sa ti ozvem s ďalšími informáciami.</p>
+      <p>Teším sa na našu spoločnú cestu.</p>
+      <p class="sig">Martina</p>
+      <button class="btn ghost" type="button" id="doneClose">Zavrieť</button>
+    </div>
+  </div>
+</dialog>
 <footer>
   <a class="brand" href="index.html#top"><svg><use href="#logo"/></svg><b>Kód života</b></a>
   <a href="https://herohero.co/klubvedomehozivotaonline">Komunita na Herohero</a>
@@ -156,6 +382,40 @@ if(reduce){drawSpace(0);addEventListener('scroll',()=>drawSpace(0),{passive:true
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})}
+
+/* SuperJump sign-up: native dialog, sent to Formspree via fetch; success only after a 2xx answer */
+{
+const dlg=document.getElementById('sjf'),form=document.getElementById('sjForm'),err=document.getElementById('sjErr'),send=document.getElementById('sjSend'),done=document.getElementById('sjDone'),body=document.getElementById('sjfBody');
+const M=['Január','Február','Marec','Apríl','Máj','Jún','Júl','August','September','Október','November','December'];
+const sel=document.getElementById('mesiac'),d=new Date();
+for(let i=1;i<=4;i++){const x=new Date(d.getFullYear(),d.getMonth()+i,1),t=M[x.getMonth()]+' '+x.getFullYear();sel.add(new Option(t,t))}
+sel.add(new Option('Som flexibilný/á','Som flexibilný/á'));
+const open=()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>form.querySelector('[name=meno]').focus(),50)};
+const close=()=>{dlg.close?dlg.close():dlg.removeAttribute('open')};
+document.getElementById('openForm').addEventListener('click',open);
+document.getElementById('closeForm').addEventListener('click',close);
+document.getElementById('doneClose').addEventListener('click',close);
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+document.getElementById('gdprLink').addEventListener('click',e=>{e.preventDefault();const g=document.getElementById('gdpr');g.open=true;g.scrollIntoView({block:'nearest'})});
+const msg={meno:'Vyplň prosím meno a priezvisko.',email:'Zadaj prosím platný e-mail.',mesiac:'Vyber prosím mesiac.',suhlas:'Potvrď prosím oboznámenie sa so spracovaním osobných údajov.'};
+form.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true'&&e.target.checkValidity())e.target.removeAttribute('aria-invalid')});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();err.textContent='';
+  const req=[...form.querySelectorAll('[required]')];let bad=null;
+  req.forEach(el=>{if(el.type!=='checkbox')el.value=el.value.trim();const ok=el.checkValidity();el.toggleAttribute('aria-invalid',!ok);if(!ok)el.setAttribute('aria-invalid','true');if(!ok&&!bad)bad=el});
+  if(bad){err.textContent=msg[bad.name]||'Skontroluj prosím povinné polia.';bad.focus();return}
+  if(form.querySelector('[name=_gotcha]').value){return}
+  if(form.action.includes('FORMSPREE_ID')){err.textContent='Formulár ešte nie je aktivovaný. Skús to prosím neskôr.';return}
+  send.disabled=true;send.textContent='Odosielam…';
+  try{
+    const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(!r.ok)throw new Error(r.status);
+    form.reset();body.hidden=true;done.hidden=false;done.focus();
+  }catch(x){err.textContent='Prihlášku sa nepodarilo odoslať. Skontroluj pripojenie a skús to znova.'}
+  finally{send.disabled=false;send.textContent='ODOSLAŤ NEZÁVÄZNÚ PRIHLÁŠKU'}
+});
+dlg.addEventListener('close',()=>{if(!done.hidden){done.hidden=true;body.hidden=false}});
+}
 </script>
 </body>
 </html>
