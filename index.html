@@ -54,6 +54,8 @@ nav .btn{min-height:44px;padding:0 18px}
 .who{font:italic 500 clamp(20px,1.8vw,24px)/1.25 "EB Garamond",serif;letter-spacing:.01em}
 .hero .sub{margin:.35em 0 .7em;font:500 clamp(24px,2.4vw,32px)/1.25 "EB Garamond",serif;color:var(--gold2)}
 .hero .lead{max-width:52ch}
+.hero .about{grid-column:1/-1;order:1;margin:clamp(40px,6vw,80px) 0 clamp(120px,24vh,240px)}.hero .about .cta{margin-top:24px}
+@media(max-width:900px){.hero .about{margin:56px 0 48px}}
 @media(max-width:560px){.hero .cta{flex-direction:column}.hero .cta .btn{width:100%}.hero .breath{margin-top:28px}}
 .lead{font-size:19px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
@@ -320,8 +322,31 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
     <h1 id="title">To, čo hľadáš, v sebe už nosíš.</h1>
     <p class="sub">Objav svoj skutočný potenciál.</p>
     <p class="lead">Spoznaj seba do väčšej hĺbky. Pochop, čo formuje tvoje myšlienky, emócie a rozhodnutia. Osloboď sa od vzorcov, ktoré ťa obmedzujú, a začni vedome tvoriť život, v ktorom sa cítiš skutočne sám sebou.</p>
-    <div class="cta"><a class="btn" href="moja-ponuka.html">Objav svoju cestu</a><a class="btn ghost" href="o-mne.html">Spoznaj môj príbeh</a></div>
+    <div class="cta"><a class="btn" href="moja-ponuka.html">Objav svoju cestu</a></div>
   </div>
+  <div class="about" id="o-mne">
+      <div class="photo">
+        <div class="arch"><img id="pic" src="img/martina-portret.jpg?v=1" alt="Martina Traudt, certifikovaná life coach" loading="lazy"></div>
+        <svg class="stamp" viewBox="0 0 220 220" role="img" aria-label="Certifikovaná life coach">
+          <defs><path id="stc" d="M110 110m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+          <path class="rib" d="M78 176l-14 40 20-10 12 18 10-42zM142 176l14 40-20-10-12 18-10-42z"/>
+          <path class="edge" d="M214.0 110.0L206.6 118.5L212.4 128.1L203.7 135.1L207.7 145.6L197.9 151.0L200.1 162.0L189.5 165.6L189.7 176.8L178.6 178.6L176.8 189.7L165.6 189.5L162.0 200.1L151.0 197.9L145.6 207.7L135.1 203.7L128.1 212.4L118.5 206.6L110.0 214.0L101.5 206.6L91.9 212.4L84.9 203.7L74.4 207.7L69.0 197.9L58.0 200.1L54.4 189.5L43.2 189.7L41.4 178.6L30.3 176.8L30.5 165.6L19.9 162.0L22.1 151.0L12.3 145.6L16.3 135.1L7.6 128.1L13.4 118.5L6.0 110.0L13.4 101.5L7.6 91.9L16.3 84.9L12.3 74.4L22.1 69.0L19.9 58.0L30.5 54.4L30.3 43.2L41.4 41.4L43.2 30.3L54.4 30.5L58.0 19.9L69.0 22.1L74.4 12.3L84.9 16.3L91.9 7.6L101.5 13.4L110.0 6.0L118.5 13.4L128.1 7.6L135.1 16.3L145.6 12.3L151.0 22.1L162.0 19.9L165.6 30.5L176.8 30.3L178.6 41.4L189.7 43.2L189.5 54.4L200.1 58.0L197.9 69.0L207.7 74.4L203.7 84.9L212.4 91.9L206.6 101.5Z"/>
+          <circle cx="110" cy="110" r="88" class="in1"/><circle cx="110" cy="110" r="60" class="in2"/>
+          <text class="ring"><textPath href="#stc" startOffset="0" textLength="458" lengthAdjust="spacing">CERTIFIKOVANÁ ✦ LIFE COACH ✦ KÓD ŽIVOTA ✦</textPath></text>
+          <g transform="translate(110 104) scale(.32)" class="lot"><use href="#lotus"/></g>
+          <text x="110" y="132" class="t1">LIFE COACH</text>
+          <text x="110" y="146" class="t2">★ ★ ★</text>
+        </svg>
+        <div class="plate"><b>Martina Traudt</b><span>Transformačná mentorka · Životná koučka</span></div>
+      </div>
+      <div>
+        <blockquote>„Vitaj, krásna, jedinečná bytosť.“</blockquote>
+        <h2>Ahoj, som Martina</h2>
+        <p>Som transformačná mentorka, životná koučka a intelekt trénerka – a zakladateľka Kódu života. Sama som si prešla cestou, keď som musela prepísať vlastný príbeh. Práve preto viem, aké dôležité je mať pri tom niekoho, kto ťa podrží.</p>
+        <p>Dnes viem, že sme tvorcami vlastného života. A že moja najväčšia bolesť sa mohla premeniť na moju najväčšiu silu – rovnako ako tá tvoja.</p>
+        <div class="cta"><a class="btn ghost" href="o-mne.html">Spoznaj môj príbeh <span aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
   <div class="breath" id="breath">
     <div class="invite"><p class="slogan">Nájdi cestu späť k&nbsp;sebe.<br>Objav silu svojho dychu.</p></div>
     <div class="tryw">
@@ -425,31 +450,6 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
   </div>
 </section>
 
-<section class="band" id="o-mne">
-  <div class="wrap about">
-    <div class="photo">
-      <div class="arch"><img id="pic" src="img/martina-portret.jpg?v=1" alt="Martina Traudt, certifikovaná life coach" loading="lazy"></div>
-      <svg class="stamp" viewBox="0 0 220 220" role="img" aria-label="Certifikovaná life coach">
-        <defs><path id="stc" d="M110 110m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
-        <path class="rib" d="M78 176l-14 40 20-10 12 18 10-42zM142 176l14 40-20-10-12 18-10-42z"/>
-        <path class="edge" d="M214.0 110.0L206.6 118.5L212.4 128.1L203.7 135.1L207.7 145.6L197.9 151.0L200.1 162.0L189.5 165.6L189.7 176.8L178.6 178.6L176.8 189.7L165.6 189.5L162.0 200.1L151.0 197.9L145.6 207.7L135.1 203.7L128.1 212.4L118.5 206.6L110.0 214.0L101.5 206.6L91.9 212.4L84.9 203.7L74.4 207.7L69.0 197.9L58.0 200.1L54.4 189.5L43.2 189.7L41.4 178.6L30.3 176.8L30.5 165.6L19.9 162.0L22.1 151.0L12.3 145.6L16.3 135.1L7.6 128.1L13.4 118.5L6.0 110.0L13.4 101.5L7.6 91.9L16.3 84.9L12.3 74.4L22.1 69.0L19.9 58.0L30.5 54.4L30.3 43.2L41.4 41.4L43.2 30.3L54.4 30.5L58.0 19.9L69.0 22.1L74.4 12.3L84.9 16.3L91.9 7.6L101.5 13.4L110.0 6.0L118.5 13.4L128.1 7.6L135.1 16.3L145.6 12.3L151.0 22.1L162.0 19.9L165.6 30.5L176.8 30.3L178.6 41.4L189.7 43.2L189.5 54.4L200.1 58.0L197.9 69.0L207.7 74.4L203.7 84.9L212.4 91.9L206.6 101.5Z"/>
-        <circle cx="110" cy="110" r="88" class="in1"/><circle cx="110" cy="110" r="60" class="in2"/>
-        <text class="ring"><textPath href="#stc" startOffset="0" textLength="458" lengthAdjust="spacing">CERTIFIKOVANÁ ✦ LIFE COACH ✦ KÓD ŽIVOTA ✦</textPath></text>
-        <g transform="translate(110 104) scale(.32)" class="lot"><use href="#lotus"/></g>
-        <text x="110" y="132" class="t1">LIFE COACH</text>
-        <text x="110" y="146" class="t2">★ ★ ★</text>
-      </svg>
-      <div class="plate"><b>Martina Traudt</b><span>Transformačná mentorka · Životná koučka</span></div>
-    </div>
-    <div>
-      <blockquote>„Vitaj, krásna, jedinečná bytosť.“</blockquote>
-      <h2>Ahoj, som Martina</h2>
-      <p>Som transformačná mentorka, životná koučka a intelekt trénerka – a zakladateľka Kódu života. Sama som si prešla cestou, keď som musela prepísať vlastný príbeh. Práve preto viem, aké dôležité je mať pri tom niekoho, kto ťa podrží.</p>
-      <p>Dnes viem, že sme tvorcami vlastného života. A že moja najväčšia bolesť sa mohla premeniť na moju najväčšiu silu – rovnako ako tá tvoja.</p>
-      <div class="cta"><a class="btn" href="o-mne.html">Klikni sem a spoznaj ma bližšie <span aria-hidden="true">→</span></a></div>
-    </div>
-  </div>
-</section>
 
 <footer>
   <a class="brand" href="#top"><img class="blogo" src="img/kod-zivota-logo.webp?v=1" alt="" width="44" height="44"><b>Kód života</b></a>
