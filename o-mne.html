@@ -66,6 +66,28 @@ nav>.btn{display:none}
 .rnav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
 .rnav .btn{min-height:44px;font-size:14px}
 .rnav .btn:disabled{opacity:.3;pointer-events:none}
+/* blok 04: education path telo · myseľ · duša */
+.rbody .path{column-span:all;margin:26px 0 0;padding:34px 0 4px;border-top:1px solid var(--line);text-align:center}
+.path-eyebrow{margin:0 0 10px!important;font:700 12px/1 Manrope,sans-serif!important;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)!important}
+.path h4{margin:0 0 30px;font:500 clamp(30px,4vw,44px)/1.1 "EB Garamond",serif;color:var(--ivory)}
+.path h4 i{color:var(--gold);font-style:normal;padding:0 .2em}
+.path ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,3vw,36px);position:relative}
+.path ol::before{content:"";position:absolute;top:27px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold),transparent)}
+.path li{display:flex;flex-direction:column;align-items:center;position:relative}
+.step{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a2231,#0d0b12);border:1.5px solid var(--gold);box-shadow:0 0 28px -6px #c9a24d99;margin-bottom:14px}
+.step svg{width:26px;height:26px;fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.path .pill{font:700 11px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding:7px 12px;border-radius:999px;background:#c9a24d14;box-shadow:inset 0 0 0 1px #c9a24d55}
+.path h5{margin:12px 0 4px;font:600 clamp(19px,1.8vw,22px)/1.2 "EB Garamond",serif;color:var(--ivory)}
+.path li>p{margin:0 0 16px!important;font-size:13.5px;line-height:1.45;color:var(--mute)!important;max-width:30ch}
+.paper{display:flex;align-items:center;justify-content:center;margin-top:auto;width:100%;aspect-ratio:3/4;padding:10px;border-radius:14px;transition:transform .4s cubic-bezier(.2,.75,.15,1)}
+.paper img{display:block;max-width:100%;max-height:100%;border-radius:3px;box-shadow:0 18px 40px -14px #000,0 0 0 1px #ffffff14}
+.paper:hover{transform:translateY(-4px) rotate(-.6deg)}
+@media(max-width:700px){
+  .path ol{grid-template-columns:1fr;gap:34px}
+  .path ol::before{top:0;bottom:0;left:50%;right:auto;width:1px;height:auto;background:linear-gradient(180deg,transparent,#c9a24d66,transparent)}
+  .path li{background:#0b0a10;padding:6px 0}
+  .paper{aspect-ratio:auto;max-width:300px}
+}
 /* big quotes */
 .quote{margin:0;text-align:center}
 .quote.big{padding:clamp(56px,8vw,100px) 0;margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
@@ -231,7 +253,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
     </div>
   </article>
   <article class="card rv" id="blok-04" style="--d:3">
-    <img src="img/o-mne-blok-04.jpg?v=2" alt="Martina pri vzdelávaní a práci s ľuďmi" loading="lazy">
+    <img src="img/o-mne-blok-04.jpg?v=3" style="object-position:30% 30%" alt="Martina pri vedení dychového cvičenia so skupinou" loading="lazy">
     <div class="ct">
       <span class="num">BLOK 04</span>
       <h2>Keď sa z osobnej cesty stalo životné poslanie</h2>
@@ -251,6 +273,33 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
         <p>Aj preto som sa rozhodla ďalej vzdelávať v oblasti osobného trénerstva, intelekt trénerstva a životného koučingu.</p>
         <p>Verím v celostný prístup k človeku, v ktorom telo, myseľ a duša nie sú oddelenými oblasťami, ale vzájomne prepojenými súčasťami jedného celku, ktoré sa neustále ovplyvňujú a spoločne formujú kvalitu nášho života.</p>
         <p>A práve na tomto prepojení je postavené aj to, čo dnes odovzdávam druhým.</p>
+        <section class="path" aria-label="Moja cesta vzdelávania">
+          <p class="path-eyebrow">Moja cesta vzdelávania</p>
+          <h4>Telo <i>·</i> Myseľ <i>·</i> Duša</h4>
+          <ol>
+            <li>
+              <span class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M5 10h14M12 10v5l-3.5 6M12 15l3.5 6"/></svg></span>
+              <span class="pill">Telo · 2023</span>
+              <h5>Osobný tréner I.</h5>
+              <p>EfectFit Academy</p>
+              <a class="paper" href="img/cert-osobny-trener.jpg?v=1" target="_blank" rel="noopener"><img src="img/cert-osobny-trener.jpg?v=1" alt="Osvedčenie Osobný tréner I., EfectFit Academy" loading="lazy"></a>
+            </li>
+            <li>
+              <span class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>
+              <span class="pill">Myseľ · 2023</span>
+              <h5>MASTER Intellect-trainer</h5>
+              <p>World Association of Intellect-Trainers Super Jump</p>
+              <a class="paper wide" href="img/cert-master-intellect-trener.jpg?v=1" target="_blank" rel="noopener"><img src="img/cert-master-intellect-trener.jpg?v=1" alt="Certifikát MASTER Intellect-trainer, Super Jump" loading="lazy"></a>
+            </li>
+            <li>
+              <span class="step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg></span>
+              <span class="pill">Duša · 2026</span>
+              <h5>Life coaching – transformačné rozhovory</h5>
+              <p>Business Coaching College · 76 hodín vzdelávania akreditovaného ICF Level 1</p>
+              <a class="paper" href="img/cert-life-coaching.jpg?v=1" target="_blank" rel="noopener"><img src="img/cert-life-coaching.jpg?v=1" alt="Certifikát Life coaching course, Business Coaching College" loading="lazy"></a>
+            </li>
+          </ol>
+        </section>
       
     </div>
   </article>
