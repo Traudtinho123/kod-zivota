@@ -49,6 +49,10 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}n
 .pcard p{margin:0 0 22px;color:var(--mute);font-size:16px}
 .pcard .ph .seal{position:absolute;left:20px;top:20px;z-index:1;width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 10px 24px #000a)}
 .pcard:hover .ph .seal{transform:none}
+.pcard .ph.logo{background:radial-gradient(ellipse at 50% 50%,#1c2a22 0,#0d0c12 70%)}
+.pcard .ph.logo img{object-fit:contain;padding:14px 0 10px}
+.pcard .ph.logo::after{display:none}
+.pcard:hover .ph.logo img{transform:scale(1.03)}
 .pcard .motto{margin:-2px 0 14px;padding-left:14px;border-left:2px solid var(--gold);font:italic 500 clamp(19px,1.7vw,22px)/1.35 "EB Garamond",serif;color:var(--gold2);text-wrap:balance}
 .pcard .btn{margin-top:auto;align-self:flex-start}
 .pcard .btn::after{content:"";position:absolute;inset:0}
@@ -127,7 +131,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 <main>
 <section class="paths" aria-label="Moja ponuka">
   <article class="pcard rv" id="ponuka-01">
-    <div class="ph"><img src="img/ponuka-01.jpg?v=1" alt="" loading="lazy"><span class="big" aria-hidden="true">01</span></div>
+    <div class="ph logo"><img src="img/kod-zivota-logo.webp?v=1" alt="Logo KÓD ŽIVOTA – Konaj vedome, Objav seba, Dovoľ si vedome tvoriť svoj život" loading="lazy"><span class="big" aria-hidden="true">01</span></div>
     <div class="pbody">
       <span class="tag"><b>01</b> · ONLINE KOMUNITA</span>
       <h2>KÓD ŽIVOTA – Komunita vedomého života</h2>
