@@ -401,7 +401,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
       <div class="intro">
         <h2>Ako môžeme spolupracovať</h2>
         <p>Vyber si, čo ti teraz sedí. Úvodný rozhovor je zadarmo – zistíme, či si rozumieme.</p>
-        <p class="note">Ukážkové ceny – upravíme ich podľa skutočnej ponuky.</p>
+        <p class="note">Všetky stretnutia prebiehajú online cez Zoom. <a href="ponuka-koucing.html">Viac o koučingu a mentoringu →</a></p>
       </div>
     </div>
   </div>
@@ -470,12 +470,13 @@ const t=$('#title');t.innerHTML=t.textContent.split(' ').map((w,i)=>`<span style
 /* offers */
 const offers=[
  {id:'intro',t:'Úvodný rozhovor',d:20,p:0,l:['Spoznáme sa','Pomenujeme tvoj cieľ','Bez záväzkov']},
- {id:'one',t:'Koučing 1:1',d:60,p:80,l:['Individuálne sedenie','Konkrétny plán krokov','Zhrnutie e-mailom'],hot:1},
- {id:'pack',t:'Balík 4 sedení',d:60,p:290,l:['4 × 60 minút','Podpora medzi sedeniami','Výhodnejšia cena']},
- {id:'jump',t:'Kurz Super Jump',d:0,p:null,soon:1,l:['Nový kurz od Martiny','Podrobnosti zverejníme čoskoro','Napíš mi, ak chceš vedieť viac medzi prvými']},
+ {id:'one',t:'Koučing a mentoring 1:1',d:60,p:45,l:['Individuálne stretnutie online','Tvoja aktuálna téma','Nové perspektívy a konkrétne kroky'],hot:1},
+ {id:'pack3',t:'Cesta k zmene',d:60,p:125,s:'3 × 60 min',l:['Balík 3 stretnutí online','Bežná cena 135 €','Ušetríš 10 €']},
+ {id:'pack6',t:'Cesta k sebe',d:60,p:240,s:'6 × 60 min',l:['Balík 6 stretnutí online','Bežná cena 270 €','Ušetríš 30 €']},
+ {id:'jump',t:'Kurz SuperJump',d:0,p:99,s:'9 dní · online',href:'ponuka-superjump.html',l:['9 dní, 8 praktických cvičení','Online cez Zoom, cca 1 hodina denne','S certifikovanou MASTER intelekt-trénerkou']},
  {id:'club',t:'Komunita Kód života',d:0,p:null,l:['Podcasty a vedené praxe','Mesačné výzvy','Komunita']}];
 const priceTxt=o=>o.soon?'Čoskoro':o.p===null?'Herohero':o.p===0?'Zdarma':o.p+' €';
-$('#track').insertAdjacentHTML('beforeend',offers.map(o=>`<div class="offer${o.hot?' hot':''}${o.soon?' soon':''}">${o.soon?'<span class="new">Novinka</span>':''}<h3>${o.t}</h3><div class="price">${priceTxt(o)} <small>${o.soon?'nový kurz':o.d?'/ '+o.d+' min':'mesačné členstvo'}</small></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>${o.soon?'<a class="btn ghost" href="#rezervacia" data-svc="intro">Mám záujem</a>':o.id==='club'?'<a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do komunity</a>':`<a class="btn" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a>`}</div>`).join(''));
+$('#track').insertAdjacentHTML('beforeend',offers.map(o=>`<div class="offer${o.hot?' hot':''}${o.soon?' soon':''}">${o.soon?'<span class="new">Novinka</span>':''}<h3>${o.t}</h3><div class="price">${priceTxt(o)} <small>${o.s||(o.soon?'nový kurz':o.d?'/ '+o.d+' min':'mesačné členstvo')}</small></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>${o.soon?'<a class="btn ghost" href="#rezervacia" data-svc="intro">Mám záujem</a>':o.href?`<a class="btn" href="${o.href}">Zisti viac</a>`:o.id==='club'?'<a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do komunity</a>':`<a class="btn" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a>`}</div>`).join(''));
 
 const eps=[['Prečo je tvoje telo stále v pohotovosti','Nervový systém','24 min'],['Ráno, ktoré nastaví celý deň','Rutiny','18 min'],['Pokojný večer bez pretáčania myšlienok','Vedená prax','15 min']];
 $('#eps').innerHTML=eps.map(e=>`<div class="ep"><a class="play" href="https://herohero.co/klubvedomehozivotaonline" aria-label="Počúvať: ${e[0]}">▶</a><div><b>${e[0]}</b><span>${e[1]}</span></div><time>${e[2]}</time></div>`).join('');
@@ -602,7 +603,7 @@ sizeDust();sizeSide();onScroll();
 
 /* booking */
 const svc=$('#svc');
-svc.innerHTML=offers.filter(o=>o.id!=='club'&&!o.soon).map(o=>`<option value="${o.id}">${o.t} – ${o.d} min – ${priceTxt(o)}</option>`).join('');
+svc.innerHTML=offers.filter(o=>o.id!=='club'&&!o.soon&&!o.href).map(o=>`<option value="${o.id}">${o.t} – ${o.s||o.d+' min'} – ${priceTxt(o)}</option>`).join('');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a)svc.value=a.dataset.svc});
 const today=new Date();today.setHours(0,0,0,0);
 let view=new Date(today.getFullYear(),today.getMonth(),1),selDay=null,selTime=null;
