@@ -4,8 +4,8 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Životný koučing / Mentoring 1:1 – Kód života</title>
-<meta name="description" content="Životný koučing / Mentoring 1:1. Moja ponuka – Kód života.">
+<title>Individuálny koučing a mentoring 1:1 | Kód života</title>
+<meta name="description" content="Individuálny koučing a mentoring 1:1 s Martinou Traudt. Online cez Zoom, prvé zoznámenie zadarmo, individuálne stretnutie 45 €, balíky 3 a 6 stretnutí.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -33,13 +33,109 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}n
 .eyebrow{font:700 13px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 .intro h1{font:600 clamp(42px,6vw,72px)/1 "EB Garamond",serif;margin:.3em 0 .25em;background:linear-gradient(180deg,#F2DFA8,#B88D38);-webkit-background-clip:text;background-clip:text;color:transparent}
 .intro p{max-width:46ch;margin:0 auto;color:var(--mute);font-size:19px}
-/* offer subpage (placeholder) */
-.sub{max-width:900px;margin:0 auto;padding:0 max(4vw,16px) 40px}
-.hero-img{display:block;width:100%;aspect-ratio:21/9;object-fit:cover;border-radius:28px;border:1px solid #c9a24d33;background:#16141d}
-.soon{margin:32px auto 0;max-width:60ch;padding:28px;border-radius:24px;border:1px dashed #c9a24d55;text-align:center;color:var(--mute)}
-.soon b{display:block;margin-bottom:6px;font:600 26px "EB Garamond",serif;color:var(--gold2)}
-.back{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px}
-@media(max-width:700px){.intro{padding:92px 16px 18px}.intro p{font-size:16px}.hero-img{aspect-ratio:16/10;border-radius:20px}}
+/* community subpage */
+.kz{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.backtop{display:flex;justify-content:center;margin:-6px 0 26px}
+.backtop a{font:700 14px Manrope,sans-serif;color:var(--gold2);text-decoration:none;opacity:.85}.backtop a:hover{opacity:1}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,4vw,56px);align-items:center;margin:clamp(28px,5vw,64px) 0}
+.split.rev>.photo{order:-1}
+.kz .split{grid-template-columns:1fr;max-width:760px;margin-left:auto;margin-right:auto;text-align:center}
+.photo{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid #c9a24d44;background:#16141d}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;left:14px;bottom:12px;font:700 11px Manrope,sans-serif;letter-spacing:.18em;color:#f3ebdd88}
+.txt .num{display:block;margin-bottom:10px;font:700 12px/1 Manrope,sans-serif;letter-spacing:.22em;color:var(--gold)}
+.txt p{margin:0;font:500 clamp(22px,2.3vw,28px)/1.4 "EB Garamond",serif;color:var(--ivory);text-wrap:pretty}
+.txt p+p{margin-top:16px;font:400 17px/1.7 Manrope,sans-serif;color:#f3ebddc0}
+.pill{margin:clamp(28px,5vw,64px) auto;max-width:760px;padding:clamp(26px,4vw,44px);border-radius:28px;text-align:center;background:linear-gradient(170deg,#1a1722e6,#0d0c12e6);border:1px solid #c9a24d44}
+.pill p{margin:0;font:500 clamp(22px,2.4vw,30px)/1.35 "EB Garamond",serif;color:var(--gold2);text-wrap:balance}
+.bh{text-align:center;margin:clamp(48px,7vw,88px) 0 26px}
+.bh h2{font:600 clamp(32px,4vw,48px)/1.1 "EB Garamond",serif;margin:.35em 0 0;color:var(--ivory)}
+.benefits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.benefits li{display:flex;flex-direction:column;gap:14px;padding:22px 20px;border-radius:22px;background:linear-gradient(170deg,#1a1722e6,#0d0c12e6);border:1px solid #c9a24d33;font-size:15.5px;line-height:1.55;color:#f3ebddd9;transition:border-color .3s,transform .45s cubic-bezier(.2,.75,.15,1)}
+.benefits li:hover{border-color:#c9a24d88;transform:translateY(-4px)}
+.benefits svg{width:44px;height:44px;padding:10px;border-radius:50%;background:#c9a24d1a;box-shadow:inset 0 0 0 1px #c9a24d55;fill:none;stroke:var(--gold2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.why{max-width:720px;margin:clamp(48px,7vw,88px) auto 0;text-align:center}
+.why .lead2{font:600 clamp(26px,3vw,36px)/1.2 "EB Garamond",serif;color:var(--gold2);margin:0 0 14px}
+.why p{margin:0 0 14px;color:#f3ebddc8}
+.why .together{margin-top:26px;font:500 clamp(21px,2.2vw,26px)/1.4 "EB Garamond",serif;color:var(--ivory)}
+.why .together b{display:block;font:600 clamp(28px,3vw,38px) "EB Garamond",serif;color:var(--gold2)}
+.kz .quote.big{margin-top:clamp(40px,6vw,72px)}
+.kz .quote.big blockquote{max-width:30ch;background:linear-gradient(180deg,#F2DFA8,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kz .quote.big::before{content:"“";display:block;font:600 120px/.6 "EB Garamond",serif;color:#c9a24d55;margin-bottom:10px}
+.join{position:relative;max-width:760px;margin:0 auto;padding:clamp(34px,5vw,56px) clamp(20px,4vw,48px);border-radius:32px;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3a2c1acc,#0d0c12f2 70%);border:1px solid var(--gold);box-shadow:0 0 0 1px #c9a24d55,0 0 80px -20px #c9a24d88}
+.join h2{font:600 clamp(30px,3.6vw,44px)/1.1 "EB Garamond",serif;margin:0 0 18px;color:var(--ivory)}
+.price{display:inline-flex;align-items:baseline;gap:10px;margin:0 0 26px;font:700 13px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.price b{font:600 clamp(54px,7vw,76px)/1 "EB Garamond",serif;letter-spacing:0;text-transform:none;background:linear-gradient(180deg,#FFF4D6,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.join .btn{min-height:58px;padding:0 34px;font-size:15px;letter-spacing:.12em}
+.join small{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+.back{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+@media(max-width:1000px){.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.intro{padding:92px 16px 18px}.split{grid-template-columns:1fr}.split.rev>.photo{order:0}.photo{aspect-ratio:4/3;border-radius:22px}.benefits{grid-template-columns:1fr;gap:12px}.benefits li{flex-direction:row;align-items:center;padding:16px}.benefits svg{flex:none}.benefits li:hover{transform:none}}
+/* SuperJump page */
+.sjlogo{display:block;width:clamp(110px,14vw,150px);height:auto;margin:0 auto 14px;filter:drop-shadow(0 18px 40px #000c)}
+.intro .slog{font:italic 500 clamp(22px,2.4vw,30px)/1.3 "EB Garamond",serif;color:var(--gold2);max-width:none}
+.trio{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:20px;font:700 13px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.trio span+span::before{content:"✦";margin-right:26px;color:#c9a24d77}
+.what{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,48px);align-items:start;margin:clamp(40px,6vw,80px) 0}
+.what h2,.sec h2{font:600 clamp(30px,3.6vw,44px)/1.1 "EB Garamond",serif;margin:.35em 0 .5em;color:var(--ivory)}
+.what p,.sec p{margin:0 0 14px;color:#f3ebddc8}
+.cert{padding:26px;border-radius:26px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#3a2c1acc,#0d0c12f2 70%);border:1px solid #c9a24d66}
+.cert img{width:96px;height:96px;margin-bottom:10px}
+.cert b{display:block;font:600 24px/1.2 "EB Garamond",serif;color:var(--gold2);margin-bottom:8px}
+.cert p{font-size:15px;margin:0 0 6px;color:#f3ebddc0}
+.cert .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.cert .tags span{padding:6px 12px;border-radius:999px;font:700 11.5px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);box-shadow:inset 0 0 0 1px #c9a24d66}
+.cert a{color:var(--gold2);font-weight:700;font-size:14px}
+.sec{max-width:780px;margin:clamp(48px,7vw,88px) auto 0;text-align:center}
+.end{margin-top:22px;font:500 clamp(22px,2.4vw,28px)/1.4 "EB Garamond",serif;color:var(--gold2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0 18px}
+.stat{padding:26px 16px;border-radius:24px;text-align:center;background:linear-gradient(170deg,#1a1722e6,#0d0c12e6);border:1px solid #c9a24d55}
+.stat b{display:block;font:600 clamp(60px,7vw,88px)/1 "EB Garamond",serif;background:linear-gradient(180deg,#FFF4D6,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;margin-top:8px;font:700 12.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.facts{list-style:none;margin:0 auto;padding:0;max-width:640px;display:grid;gap:10px;text-align:left}
+.facts li{display:flex;gap:12px;align-items:baseline;padding:12px 16px;border-radius:14px;background:#ffffff08;color:#f3ebddd9}
+.facts li::before{content:"✦";color:var(--gold);flex:none}
+.facts b{color:var(--ivory)}
+.join .lead3{margin:0 0 14px;font:500 clamp(20px,2vw,24px) "EB Garamond",serif;color:var(--ivory)}
+.join button.btn{border:0;cursor:pointer}
+/* sign-up dialog */
+dialog.sjf{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid #c9a24d88;border-radius:28px;background:linear-gradient(170deg,#17131f,#0b0a10);color:var(--ink);box-shadow:0 40px 120px #000,0 0 80px -30px #c9a24d88}
+dialog.sjf::backdrop{background:#05050acc;backdrop-filter:blur(6px)}
+dialog.sjf[open]{animation:dlg .45s cubic-bezier(.2,.75,.15,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.sjf .in{padding:clamp(22px,4vw,38px)}
+.sjf .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff12;color:var(--ink);font-size:18px;cursor:pointer}
+.sjf h2{font:600 clamp(30px,3.4vw,40px)/1.1 "EB Garamond",serif;margin:0 0 6px;color:var(--gold2);padding-right:40px}
+.sjf .sub2{margin:0 0 6px;color:var(--mute)}
+.sjf .badge{display:inline-block;margin-bottom:18px;padding:5px 12px;border-radius:999px;font:700 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);box-shadow:inset 0 0 0 1px #c9a24d77}
+.sjf form{display:grid;gap:14px}
+.sjf label,.sjf legend{display:grid;gap:6px;font:700 14px Manrope,sans-serif;color:var(--ivory)}
+.sjf label small,.sjf .hintp{font-weight:400;font-size:12.5px;color:var(--mute)}
+.sjf input[type=text],.sjf input[type=email],.sjf input[type=tel],.sjf textarea,.sjf select{width:100%;min-height:48px;padding:12px 14px;border-radius:14px;border:1.5px solid #f3ebdd26;background:#ffffff08;color:var(--ink);font:16px Manrope,sans-serif}
+.sjf textarea{min-height:84px;resize:vertical}
+.sjf select option{background:#16141d}
+.sjf input:focus,.sjf textarea:focus,.sjf select:focus{outline:none;border-color:var(--gold)}
+.sjf [aria-invalid=true]{border-color:#e07a5f!important}
+.sjf fieldset{border:0;margin:0;padding:0}
+.sjf .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sjf .opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #c9a24d55;font-weight:500;cursor:pointer}
+.sjf .opts input{accent-color:var(--gold);width:18px;height:18px}
+.sjf .opts label:has(input:checked){background:#c9a24d22;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.sjf .gdpr{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px}
+.sjf .gdpr input{width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex:none}
+.sjf .gdpr a{color:var(--gold2)}
+.sjf details{font-size:13px;color:var(--mute);margin-top:-6px}
+.sjf details summary{cursor:pointer;color:var(--gold2)}
+.sjf .note{margin:0;padding:12px 14px;border-radius:14px;background:#c9a24d14;font-size:14px;color:#f3ebddd0}
+.sjf .err{min-height:1.2em;margin:0;color:#f0a58f;font-size:14px}
+.sjf button[type=submit]{min-height:56px;border:0;cursor:pointer;letter-spacing:.1em;font-size:14.5px}
+.sjf button[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.sjf .done{text-align:center;padding:10px 0}
+.sjf .done svg{width:64px;height:64px;fill:none;stroke:var(--gold2);stroke-width:1.6;margin-bottom:10px}
+.sjf .done p{font:500 clamp(19px,2vw,22px)/1.5 "EB Garamond",serif;color:var(--ivory);margin:0 0 12px}
+.sjf .done .sig{font-style:italic;color:var(--gold2)}
+@media(max-width:760px){.what{grid-template-columns:1fr}.stats{grid-template-columns:1fr;gap:12px}.stat{padding:18px}.trio{flex-direction:column;align-items:center}.trio span+span::before{display:none}}
 /* big quotes */
 .quote{margin:0;text-align:center}
 .quote.big{padding:clamp(56px,8vw,100px) 0;margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
@@ -70,6 +166,44 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
   nav.open .links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px max(5vw,16px) 18px;background:#0b0a10;box-shadow:0 30px 60px #000c;border-bottom:1px solid #c9a24d44}
   nav.open .links a{padding:14px 4px;font:600 22px "EB Garamond",serif;border-bottom:1px solid #f3ebdd14;opacity:1}
 }
+/* Koučing page */
+.kc-intro .kc-h1{max-width:20ch;margin-left:auto;margin-right:auto;font-size:clamp(34px,5vw,60px);line-height:1.08;text-wrap:balance}
+.light{position:relative;max-width:820px;margin:clamp(40px,6vw,72px) auto;padding:clamp(34px,5vw,56px) clamp(20px,4vw,48px);text-align:center;border-radius:32px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3a2c1a99,#0d0c12e6 70%);border:1px solid #c9a24d55}
+.light .ray{position:absolute;left:50%;top:-40%;width:70%;height:120%;translate:-50% 0;background:radial-gradient(ellipse at 50% 0%,#fff4d63d,transparent 60%);pointer-events:none;animation:ray 7s ease-in-out infinite alternate}
+@keyframes ray{from{opacity:.55;transform:scaleX(.85)}to{opacity:1;transform:scaleX(1.1)}}
+.light blockquote{position:relative;margin:0 auto;max-width:30ch;font:italic 500 clamp(24px,3vw,36px)/1.3 "EB Garamond",serif;background:linear-gradient(180deg,#FFF4D6,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.what .hl{margin-top:20px;padding:16px 18px;border-left:2px solid var(--gold);border-radius:0 14px 14px 0;background:#c9a24d12;color:var(--ivory)}
+.kc-what{align-items:center}
+.kc-photo{margin:0;text-align:center}
+.kc-photo .arch{aspect-ratio:4/5;max-width:380px;margin:0 auto;border-radius:200px 200px 28px 28px;overflow:hidden;border:1px solid #c9a24d88;box-shadow:0 0 0 8px #c9a24d14,0 30px 80px -30px #000}
+.kc-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.kc-photo figcaption{margin-top:18px;display:grid;gap:4px}
+.kc-photo figcaption b{font:600 24px/1.1 "EB Garamond",serif;color:var(--gold2)}
+.kc-photo figcaption span{font:700 12px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ivory)}
+.kc-photo figcaption small{font-size:13.5px;color:var(--mute)}
+.bh-sub{max-width:52ch;margin:12px auto 0;color:#f3ebddc8}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:28px 22px 24px;border-radius:26px;text-align:center;background:linear-gradient(170deg,#1a1722e6,#0d0c12e6);border:1px solid #c9a24d44;transition:border-color .3s,transform .45s cubic-bezier(.2,.75,.15,1)}
+.plan:hover{border-color:#c9a24d99;transform:translateY(-4px)}
+.plan.top{background:radial-gradient(ellipse at 50% 0%,#3a2c1acc,#0d0c12f2 70%);border-color:var(--gold);box-shadow:0 0 60px -24px #c9a24d99}
+.plan h3{margin:0 0 10px;font:600 26px/1.15 "EB Garamond",serif;color:var(--ivory)}
+.plan .count{align-self:center;margin:-4px 0 14px;padding:7px 14px;border-radius:999px;font:700 12px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#231912;background:linear-gradient(180deg,#E3C47A,#B88D38)}
+.plan .pp{display:flex;align-items:baseline;justify-content:center;gap:10px}
+.plan .pp b{font:600 clamp(44px,4.4vw,56px)/1 "EB Garamond",serif;background:linear-gradient(180deg,#FFF4D6,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plan .pp b.free{font-size:clamp(36px,3.2vw,46px);padding-bottom:.08em}
+.plan .pp s{font:500 22px "EB Garamond",serif;color:var(--mute)}
+.plan .meta{margin:10px 0 14px;font:700 12.5px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
+.plan .meta strong{font-size:15px;color:var(--ivory)}
+.plan .pd{margin:0 0 14px;font-size:15px;line-height:1.6;color:#f3ebddc8;flex:1}
+.plan .save{margin:0 0 16px;font:700 13px Manrope,sans-serif;color:var(--gold2)}
+.plan .btn{width:100%;min-height:52px;padding:0 16px;font-size:14.5px;border:0;cursor:pointer;margin-top:auto}
+.plan .btn.ghost{box-shadow:inset 0 0 0 1.5px #c9a24d99}
+.plan-note{max-width:720px;margin:26px auto 0;text-align:center;font-size:14.5px;color:var(--mute)}
+.plan-note p{margin:0 0 6px}
+.disc{max-width:640px;margin:30px auto 0;text-align:center;font-size:13px;color:#b9ad9caa}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.kc-what{grid-template-columns:1fr}.kc-photo{order:-1}.kc-photo .arch{max-width:300px}.plans{grid-template-columns:1fr;gap:14px}.plan:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.light .ray{animation:none}}
 </style>
 </head>
 <body>
@@ -104,17 +238,140 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><i></i></button>
 </nav>
 
-<header class="intro">
-  <span class="eyebrow">03 · INDIVIDUÁLNA SPOLUPRÁCA</span>
-  <h1>Životný koučing / Mentoring 1:1</h1>
-  <p>Podnadpis ponuky – doplníme.</p>
+<header class="intro kc-intro">
+  <span class="eyebrow">Individuálny koučing a mentoring 1:1</span>
+  <h1 class="kc-h1">Niekedy potrebujeme priestor, v ktorom môžeme skutočne počuť samých seba.</h1>
+  <div class="trio"><span>Tvoj čas</span><span>Tvoj priestor</span><span>Tvoja cesta</span></div>
 </header>
 
-<main class="sub">
-  <img class="hero-img rv" src="img/ponuka-02.jpg?v=1" alt="">
-  <div class="soon rv"><b>Obsah pripravujeme</b>Podrobný popis, cena a ďalšie informácie doplníme čoskoro.</div>
-  <div class="back rv"><a class="btn ghost" href="moja-ponuka.html">← Späť na Moju ponuku</a><a class="btn" href="index.html#rezervacia">Rezervovať úvodný rozhovor</a></div>
+<main class="kz">
+  <div class="backtop"><a href="moja-ponuka.html">← Späť na Moju ponuku</a></div>
+
+  <section class="split rv">
+    <div class="txt">
+      <p>Nikto nie je väčším odborníkom na tvoj život než ty sám. Odpovede, ktoré hľadáš, často už dávno nosíš v sebe.</p>
+    </div>
+  </section>
+
+  <figure class="light rv">
+    <span class="ray" aria-hidden="true"></span>
+    <blockquote>„Koučing a mentoring sú ako svetlo, ktoré ti neukazuje, ktorou cestou máš ísť, ale pomáha ti jasnejšie vidieť možnosti, ktoré máš pred sebou.“</blockquote>
+  </figure>
+
+  <section class="sec rv">
+    <p>Individuálne stretnutia sú bezpečným a dôverným priestorom, v ktorom môžeš byť sám sebou, otvorene hovoriť o tom, čo prežívaš, a objavovať nové perspektívy.</p>
+    <p class="end">Bez hodnotenia. Bez porovnávania. S rešpektom k tvojmu príbehu.</p>
+  </section>
+
+  <section class="what kc-what" aria-labelledby="co-prinesie">
+    <div class="rv">
+      <span class="eyebrow">Spolupráca so mnou</span>
+      <h2 id="co-prinesie">Čo ti môže priniesť spolupráca so mnou?</h2>
+      <p>Pri individuálnych stretnutiach prepájam koučovacie kompetencie podľa ICF, poznatky z oblasti osobnostného rozvoja, tréning mentality a vlastné životné skúsenosti.</p>
+      <p>Aj ja som si prešla rôznymi životnými obdobiami, ktoré ma priviedli k hlbšiemu skúmaniu ľudskej psychiky, mysle, emócií a potenciálu človeka.</p>
+      <p>Prostredníctvom koučingu ťa sprevádzam k vlastným odpovediam a uvedomeniam. Prostredníctvom mentoringu ti môžem odovzdávať aj svoje poznatky, skúsenosti a praktické nástroje.</p>
+      <p class="hl">Nemusíš vopred vedieť, ktorý prístup potrebuješ. Počas úvodného rozhovoru sa spoločne dohodneme, aká forma sprevádzania bude pre teba najvhodnejšia.</p>
+    </div>
+    <figure class="kc-photo rv">
+      <div class="arch"><img src="img/martina-portret.jpg?v=1" alt="Martina Traudt, koučka a mentorka osobnostného rozvoja" loading="lazy"></div>
+      <figcaption><b>Martina Traudt</b><span>Koučka a mentorka osobnostného rozvoja</span><small>Business Coaching College – koučovací výcvik, ICF Level&nbsp;1</small></figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="investicia" id="cennik">
+    <div class="bh rv"><span class="eyebrow">Možnosti spolupráce</span><h2 id="investicia">Investícia do seba</h2>
+      <p class="bh-sub">Každý človek má svoje vlastné tempo. Vyber si rozsah spolupráce, ktorý zodpovedá tomu, kde sa práve nachádzaš.</p></div>
+    <div class="plans">
+      <article class="plan rv">
+        <h3>Prvé zoznámenie</h3>
+        <div class="pp"><b class="free">Zadarmo</b></div>
+        <p class="meta">20 minút · Online</p>
+        <p class="pd">Priestor na vzájomné zoznámenie, rozhovor o tvojich očakávaniach a výber vhodného prístupu. Spoločne zistíme, či je naša spolupráca pre teba správnou cestou.</p>
+        <p class="save">Bezplatne a nezáväzne.</p>
+        <button class="btn ghost" type="button" data-plan="Prvé zoznámenie – zadarmo (20 min)">Dohodnúť si stretnutie</button>
+      </article>
+      <article class="plan rv">
+        <h3>Individuálne stretnutie</h3>
+        <div class="pp"><b>45 €</b></div>
+        <p class="meta">60 minút · Online</p>
+        <p class="pd">Stretnutie venované výhradne tebe a tvojej aktuálnej téme. Priestor na nové perspektívy, uvedomenia, sebapoznanie a konkrétne kroky.</p>
+        <button class="btn ghost" type="button" data-plan="Individuálne stretnutie – 45 € (60 min)">Rezervovať stretnutie</button>
+      </article>
+      <article class="plan pack rv">
+        <span class="count">Balík 3 stretnutí</span>
+        <h3>Cesta k zmene</h3>
+        <div class="pp"><b>125 €</b><s>135 €</s></div>
+        <p class="meta"><strong>3 × 60 minút</strong> · Online</p>
+        <p class="pd">Pre tých, ktorí chcú svojej téme venovať viac priestoru, pracovať na sebe kontinuálne a prenášať nové uvedomenia do každodenného života.</p>
+        <p class="save">Bežná cena: 135 €<br>Ušetríš 10 €</p>
+        <button class="btn" type="button" data-plan="Cesta k zmene – balík 3 stretnutí – 125 €">Vybrať si cestu k zmene</button>
+      </article>
+      <article class="plan pack top rv">
+        <span class="count">Balík 6 stretnutí</span>
+        <h3>Cesta k sebe</h3>
+        <div class="pp"><b>240 €</b><s>270 €</s></div>
+        <p class="meta"><strong>6 × 60 minút</strong> · Online</p>
+        <p class="pd">Dlhodobejšia individuálna spolupráca zameraná na hlbšie sebapoznanie, osobnostný rast a postupnú vedomú zmenu. Obsah stretnutí prispôsobíme tvojim potrebám a tempu.</p>
+        <p class="save">Bežná cena: 270 €<br>Ušetríš 30 €</p>
+        <button class="btn" type="button" data-plan="Cesta k sebe – balík 6 stretnutí – 240 €">Začať svoju cestu k sebe</button>
+      </article>
+    </div>
+    <div class="plan-note rv">
+      <p>Všetky stretnutia prebiehajú online cez Zoom. Termíny si dohodneme individuálne. Cena je rovnaká pre koučing aj mentoring.</p>
+      <p>Uvedené ceny sú uvádzacími cenami spolupráce.</p>
+    </div>
+  </section>
+
+  <section class="join rv" style="margin-top:clamp(56px,7vw,96px)">
+    <p class="lead3">Nejde o to stať sa niekým iným. Ide o to objaviť, kým skutočne si.</p>
+    <h2>Nemusíš mať všetky odpovede, aby si mohol začať.</h2>
+    <button class="btn" type="button" data-plan="Prvé zoznámenie – zadarmo (20 min)">Dohodnúť si bezplatné stretnutie</button>
+    <small>Bez záväzkov. V tvojom tempe. S rešpektom k tvojmu príbehu.</small>
+  </section>
+
+  <p class="disc">Koučing a mentoring nenahrádzajú psychoterapiu, psychologické poradenstvo ani zdravotnú starostlivosť.</p>
+  <div class="back rv"><a class="btn ghost" href="moja-ponuka.html">← Späť na Moju ponuku</a></div>
 </main>
+
+<dialog class="sjf" id="sjf" aria-labelledby="sjf-h">
+  <button class="x" type="button" id="closeForm" aria-label="Zavrieť">✕</button>
+  <div class="in">
+    <div id="sjfBody">
+      <span class="badge">Nezáväzná žiadosť</span>
+      <h2 id="sjf-h">Tvoj prvý krok</h2>
+      <form id="sjForm" action="https://formspree.io/f/FORMSPREE_ID" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nová žiadosť – Koučing a mentoring 1:1">
+        <div class="hp" aria-hidden="true"><label>Nechaj prázdne<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+        <label>Meno a priezvisko *<input type="text" name="meno" autocomplete="name" required maxlength="120"></label>
+        <label>E-mail *<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+        <label>Vybraná možnosť spolupráce *<select name="moznost" id="moznost" required>
+          <option value="">Vyber možnosť</option>
+          <option>Prvé zoznámenie – zadarmo (20 min)</option>
+          <option>Individuálne stretnutie – 45 € (60 min)</option>
+          <option>Cesta k zmene – balík 3 stretnutí – 125 €</option>
+          <option>Cesta k sebe – balík 6 stretnutí – 240 €</option>
+        </select></label>
+        <p class="hintp">Pri nasledujúcich otázkach nie je potrebné uvádzať citlivé zdravotné ani iné súkromné informácie.</p>
+        <label>Čo ťa privádza k individuálnej spolupráci? <small>(nepovinné)</small><textarea name="co_privadza" maxlength="1500"></textarea></label>
+        <label>Čo by si si zo spolupráce chcel odniesť? <small>(nepovinné)</small><textarea name="co_odniest" maxlength="1500"></textarea></label>
+        <label>Preferované dni a časy <small>(nepovinné)</small><input type="text" name="dni_casy" maxlength="300" placeholder="napr. utorok a štvrtok večer"></label>
+        <label class="gdpr"><input type="checkbox" name="suhlas" value="áno" required><span>Oboznámil/a som sa so <a href="#gdpr" id="gdprLink">zásadami ochrany osobných údajov</a> a súhlasím, aby ma Martina kontaktovala. *</span></label>
+        <details id="gdpr"><summary>Ako spracúvam tvoje údaje</summary>
+          <p>Údaje zo žiadosti použijem výlučne na to, aby som ťa kontaktovala ohľadom individuálnej spolupráce a dohodla s tebou termín. Žiadosť sa odosiela cez službu Formspree a doručí sa mi e-mailom. Údaje nezdieľam s nikým ďalším a na požiadanie ich vymažem.</p>
+        </details>
+        <p class="note">Odoslaním nevzniká platobný záväzok ani potvrdená rezervácia. Ozvem sa ti a termín si dohodneme spoločne.</p>
+        <p class="err" id="sjErr" role="alert"></p>
+        <button class="btn" type="submit" id="sjSend">Odoslať nezáväznú žiadosť</button>
+      </form>
+    </div>
+    <div class="done" id="sjDone" hidden tabindex="-1">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg>
+      <p>Ďakujem za tvoju dôveru. Ozvem sa ti, aby sme si spoločne dohodli ďalší postup.</p>
+      <p class="sig">Martina</p>
+      <button class="btn ghost" type="button" id="doneClose">Zavrieť</button>
+    </div>
+  </div>
+</dialog>
 <footer>
   <a class="brand" href="index.html#top"><img class="blogo" src="img/kod-zivota-logo.webp?v=2" alt="" width="44" height="44"><b>Kód života</b></a>
   <a href="https://herohero.co/klubvedomehozivotaonline">Komunita na Herohero</a>
@@ -156,6 +413,36 @@ if(reduce){drawSpace(0);addEventListener('scroll',()=>drawSpace(0),{passive:true
 b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})}
+
+/* Coaching request: native dialog, sent to Formspree via fetch; success only after a 2xx answer */
+{
+const dlg=document.getElementById('sjf'),form=document.getElementById('sjForm'),err=document.getElementById('sjErr'),send=document.getElementById('sjSend'),done=document.getElementById('sjDone'),body=document.getElementById('sjfBody'),sel=document.getElementById('moznost');
+const open=plan=>{if(plan)sel.value=plan;if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>form.querySelector('[name=meno]').focus(),50)};
+const close=()=>{dlg.close?dlg.close():dlg.removeAttribute('open')};
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.plan)));
+document.getElementById('closeForm').addEventListener('click',close);
+document.getElementById('doneClose').addEventListener('click',close);
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+document.getElementById('gdprLink').addEventListener('click',e=>{e.preventDefault();const g=document.getElementById('gdpr');g.open=true;g.scrollIntoView({block:'nearest'})});
+const msg={meno:'Vyplň prosím meno a priezvisko.',email:'Zadaj prosím platný e-mail.',moznost:'Vyber prosím možnosť spolupráce.',suhlas:'Potvrď prosím oboznámenie sa so zásadami ochrany osobných údajov.'};
+form.addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true'&&e.target.checkValidity())e.target.removeAttribute('aria-invalid')});
+form.addEventListener('submit',async e=>{
+  e.preventDefault();err.textContent='';
+  const req=[...form.querySelectorAll('[required]')];let bad=null;
+  req.forEach(el=>{if(el.type!=='checkbox')el.value=el.value.trim();const ok=el.checkValidity();el.toggleAttribute('aria-invalid',!ok);if(!ok)el.setAttribute('aria-invalid','true');if(!ok&&!bad)bad=el});
+  if(bad){err.textContent=msg[bad.name]||'Skontroluj prosím povinné polia.';bad.focus();return}
+  if(form.querySelector('[name=_gotcha]').value){return}
+  if(form.action.includes('FORMSPREE_ID')){err.textContent='Formulár ešte nie je aktivovaný. Skús to prosím neskôr.';return}
+  send.disabled=true;send.textContent='Odosielam…';
+  try{
+    const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(!r.ok)throw new Error(r.status);
+    form.reset();body.hidden=true;done.hidden=false;done.focus();
+  }catch(x){err.textContent='Žiadosť sa nepodarilo odoslať. Skontroluj pripojenie a skús to znova.'}
+  finally{send.disabled=false;send.textContent='Odoslať nezáväznú žiadosť'}
+});
+dlg.addEventListener('close',()=>{if(!done.hidden){done.hidden=true;body.hidden=false}});
+}
 </script>
 </body>
 </html>
