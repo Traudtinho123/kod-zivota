@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
+<script>if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash)addEventListener("load",()=>scrollTo(0,0))</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kód života – Martina Traudt</title>
@@ -37,7 +38,7 @@ nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap
 nav.solid{background:#231912ee;backdrop-filter:blur(10px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand svg{width:44px;height:44px;flex:none}.brand .blogo{width:44px;height:44px;flex:none;border-radius:50%}.brand b{font:600 22px "EB Garamond",serif;white-space:nowrap}
-nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}nav .links a:hover,nav .links a[aria-current]{opacity:1;color:var(--gold2)}
 nav .btn{min-height:44px;padding:0 18px}
 @media(max-width:900px){nav .links{display:none}}
 /* hero */
