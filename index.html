@@ -342,7 +342,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
     </div>
     <p id="hint" aria-live="polite">Klikni na Dýchaj a vyber si cvičenie</p>
     <button class="btn" id="go" type="button">Štart</button>
-    <div class="sound"><span id="freq">S jemnou frekvenciou – najlepšie so slúchadlami</span>
+    <div class="sound"><span id="freq">So zvukom – najlepšie so slúchadlami</span>
       <div class="sctl"><button type="button" class="mute" id="mute" aria-pressed="false" aria-label="Stlmiť zvuk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button><input type="range" id="vol" min="0" max="1" step=".05" value=".8" aria-label="Hlasitosť"></div></div>
   </div>
 </header>
@@ -489,9 +489,9 @@ addEventListener('resize',()=>{sizeSide();sizeDust();onScroll()});
 
 /* breathing */
 const modes={
- calm:{n:'Upokojenie',s:'4-4-6',ph:[['Nádych',4,'in','Nosom, pomaly do brucha'],['Zadrž',4,'hold','Uvoľni ramená'],['Výdych',6,'out','Ústami, pomaly ako cez slamku']]},
- box:{n:'Sústredenie',s:'4-4-4-4',ph:[['Nádych',4,'in','Nosom, plynulo'],['Zadrž',4,'hold','Pokoj, bez tlaku'],['Výdych',4,'out','Pomaly a celý'],['Pauza',4,'rest','Nechaj telo v pokoji']]},
- sleep:{n:'Spánok',s:'4-7-8',ph:[['Nádych',4,'in','Nosom, potichu'],['Zadrž',7,'hold','Jemne, bez napätia'],['Výdych',8,'out','Ústami, s jemným šumom']]}};
+ calm:{n:'Upokojenie',s:'4-4-6',ph:[['Nádych',4,'in','Nadýchni sa nosom do brucha'],['Zadrž',4,'hold','Zadrž dych, uvoľni ramená'],['Výdych',6,'out','Vydýchni ústami ako cez slamku']]},
+ box:{n:'Sústredenie',s:'4-4-4-4',ph:[['Nádych',4,'in','Nadýchni sa nosom'],['Zadrž',4,'hold','Zadrž dych'],['Výdych',4,'out','Vydýchni všetok vzduch'],['Pauza',4,'rest','Zostaň bez nádychu']]},
+ sleep:{n:'Spánok',s:'4-7-8',ph:[['Nádych',4,'in','Nadýchni sa nosom'],['Zadrž',7,'hold','Zadrž dych'],['Výdych',8,'out','Vydýchni ústami so zvukom „ššš“']]}};
 let mode=null,opened=false,run=false,pi=0,t0=0,raf=0,breathK=.64;
 const ring=$('#ring'),C=2*Math.PI*192,orb=$('#orb'),lot=$('#lot');
 ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
