@@ -145,6 +145,8 @@ blockquote{margin:0 0 20px;font:500 clamp(28px,3.4vw,40px)/1.15 "EB Garamond",se
 .kk-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .kk-btns .btn{gap:10px}.kk-btns .wa svg{width:22px;height:22px}.kk-btns [hidden]{display:none!important}
 @media(max-width:560px){.kk-btns{flex-direction:column}.kk-btns .btn{width:100%}}
+.jumpbox{padding:16px 18px;border-radius:16px;background:#c9a24d14;box-shadow:inset 0 0 0 1px #c9a24d55}.jumpbox p{margin:0 0 14px}.jumpbox[hidden]{display:none!important}
+#form.isjump>:not(label:first-of-type):not(#jumpbox){display:none!important}.book.isjump>.card:first-child{opacity:.3;pointer-events:none;filter:grayscale(1)}
 footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero h1 span{animation:none;opacity:1;filter:none;transform:none}.curtain{height:auto}.curtain .stage{position:static;height:auto;padding:90px 5vw}.half{display:none}.side{height:auto!important}.side .stage{position:static;height:auto;padding:64px 0}.track{transform:none!important;overflow-x:auto}}
 .invite{display:grid;gap:4px;justify-items:center;margin-bottom:6px}
@@ -428,7 +430,8 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
       </div>
       <div class="card">
         <form id="form" novalidate>
-          <label>Typ sedenia<select id="svc"></select></label>
+          <label>Typ sedenia / ponuka<select id="svc"></select></label>
+          <div class="jumpbox" id="jumpbox" hidden><p><b>Kurz SuperJump</b> – 9 dní online, 99 €. Termín tréningu sa dohodne podľa vytvorenia skupiny, preto sa naň prihlasuješ cez krátku nezáväznú prihlášku.</p><a class="btn" href="ponuka-superjump.html#prihlasit">Otvoriť nezáväznú prihlášku</a></div>
           <label>Meno<input id="name" autocomplete="name"></label>
           <label>E-mail<input id="mail" type="email" autocomplete="email"></label>
           <label>S čím ti môžem pomôcť? <span style="font-weight:400;color:var(--mute)">nepovinné</span><textarea id="msg"></textarea></label>
@@ -625,8 +628,10 @@ sizeDust();sizeSide();onScroll();
 
 /* booking */
 const svc=$('#svc');
-svc.innerHTML=offers.filter(o=>o.id!=='club'&&!o.soon&&!o.href).map(o=>`<option value="${o.id}">${o.t} – ${o.s||o.d+' min'} – ${priceTxt(o)}</option>`).join('');
-document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a)svc.value=a.dataset.svc});
+svc.innerHTML=offers.filter(o=>o.id!=='club'&&!o.soon&&!o.href).map(o=>`<option value="${o.id}">${o.t} – ${o.s||o.d+' min'} – ${priceTxt(o)}</option>`).join('')+'<option value="jump">Nezáväzná prihláška na SuperJump – 99 €</option>';
+const syncJump=()=>{const j=svc.value==='jump';$('#jumpbox').hidden=!j;$('#form').classList.toggle('isjump',j);$('#rezervacia .book').classList.toggle('isjump',j)};
+svc.addEventListener('change',syncJump);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a){svc.value=a.dataset.svc;syncJump()}});
 const today=new Date();today.setHours(0,0,0,0);
 let view=new Date(today.getFullYear(),today.getMonth(),1),selDay=null,selTime=null;
 const times=['09:00','10:30','14:00','17:00','19:00'];
