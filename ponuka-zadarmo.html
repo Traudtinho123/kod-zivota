@@ -26,7 +26,7 @@ nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap
 nav.solid{background:#08080dd9;backdrop-filter:blur(10px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand svg{width:44px;height:44px;flex:none}.brand .blogo{width:44px;height:44px;flex:none;border-radius:50%}.brand b{font:600 22px "EB Garamond",serif;white-space:nowrap}
-nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}nav .links a:hover,nav .links a[aria-current]{opacity:1;color:var(--gold2)}
+nav .links{display:flex;gap:22px}nav .links a{white-space:nowrap}nav .links a{text-decoration:none;opacity:.85}nav .links a:hover,nav .links a[aria-current]{opacity:1;color:var(--gold2)}
 @media(max-width:900px){nav .links{display:none}}
 /* intro */
 .intro{padding:112px max(5vw,16px) 28px;text-align:center}
@@ -163,7 +163,7 @@ button.btn{border:0;cursor:pointer}
 
 <nav id="nav">
   <a class="brand" href="index.html#top"><img class="blogo" src="img/kod-zivota-logo.webp?v=2" alt="" width="44" height="44"><b>Kód života</b></a>
-  <div class="links" id="navlinks"><a href="index.html">Domov</a><a href="index.html#kod">Kód</a><a href="moja-ponuka.html" aria-current="page">Moja ponuka</a><a href="index.html#podcast">Podcast</a><a href="o-mne.html">O mne</a><a class="mlink" href="index.html#rezervacia">Rezervácia</a></div>
+  <div class="links" id="navlinks"><a href="index.html">Domov</a><a href="index.html#kod">Kód</a><a href="moja-ponuka.html" aria-current="page">Moja ponuka</a><a href="index.html#podcast">Podcast</a><a href="o-mne.html">O mne</a><a href="index.html#kontakt">Kontakt</a><a class="mlink" href="index.html#rezervacia">Rezervácia</a></div>
   <a class="btn ghost" href="index.html#rezervacia">Rezervovať</a>
 <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><i></i></button>
 </nav>
@@ -212,6 +212,7 @@ button.btn{border:0;cursor:pointer}
 <footer>
   <a class="brand" href="index.html#top"><img class="blogo" src="img/kod-zivota-logo.webp?v=2" alt="" width="44" height="44"><b>Kód života</b></a>
   <a href="https://herohero.co/klubvedomehozivotaonline">Komunita na Herohero</a>
+  <a href="mailto:traud.martina@gmail.com">traud.martina@gmail.com</a>
   <span style="opacity:.7">© 2026 Martina Traudt</span>
 </footer>
 <script>
