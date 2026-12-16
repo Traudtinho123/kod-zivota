@@ -39,6 +39,8 @@ nav .links{display:flex;gap:22px}nav .links a{text-decoration:none;opacity:.85}n
 .backtop a{font:700 14px Manrope,sans-serif;color:var(--gold2);text-decoration:none;opacity:.85}.backtop a:hover{opacity:1}
 .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(22px,4vw,56px);align-items:center;margin:clamp(28px,5vw,64px) 0}
 .split.rev>.photo{order:-1}
+.kz .split{grid-template-columns:1fr;max-width:760px;margin-left:auto;margin-right:auto;text-align:center}
+.kzlogo{display:block;width:clamp(170px,20vw,230px);height:auto;margin:0 auto 18px;filter:drop-shadow(0 24px 50px #000c)}
 .photo{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid #c9a24d44;background:#16141d}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
 .photo figcaption{position:absolute;left:14px;bottom:12px;font:700 11px Manrope,sans-serif;letter-spacing:.18em;color:#f3ebdd88}
@@ -135,6 +137,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 </nav>
 
 <header class="intro">
+  <img class="kzlogo" src="img/kod-zivota-logo.webp?v=1" alt="Logo KÓD ŽIVOTA – Konaj vedome, Objav seba, Dovoľ si vedome tvoriť svoj život" width="220" height="220">
   <span class="eyebrow">Nájdi cestu k sebe</span>
   <h1>KÓD ŽIVOTA – Prepíš svoj príbeh</h1>
 </header>
@@ -146,15 +149,13 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
     <div class="txt"><span class="num">01</span>
       <p>Miesto, kde začínaš nachádzať samého seba, objavovať svoju vnútornú silu a vedome si vytvárať život, po akom skutočne túžiš.</p>
     </div>
-    <figure class="photo" style="margin:0"><img src="img/komunita-01.jpg?v=1" alt="" loading="lazy"><figcaption>FOTO 1</figcaption></figure>
   </section>
 
-  <section class="split rev rv">
+  <section class="split rv">
     <div class="txt"><span class="num">02</span>
       <p>Miesto, kde sa učíš meniť svoj život krok za krokom. Pomaly, ale isto.</p>
       <p>Pretože skutočná a trvalá zmena nevzniká zo dňa na deň, ale prostredníctvom malých každodenných krokov.</p>
     </div>
-    <figure class="photo" style="margin:0"><img src="img/komunita-02.jpg?v=1" alt="" loading="lazy"><figcaption>FOTO 2</figcaption></figure>
   </section>
 
   <section class="split rv">
@@ -162,7 +163,6 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
       <p>Priestor, kde sa venujeme tým najdôležitejším životným témam.</p>
       <p>Kde sa nemusíš báť ukázať, kým si, hovoriť o tom, čo ťa bolí, ani zdieľať svoje sny a túžby.</p>
     </div>
-    <figure class="photo" style="margin:0"><img src="img/komunita-03.jpg?v=1" alt="" loading="lazy"><figcaption>FOTO 3</figcaption></figure>
   </section>
 
   <div class="pill rv"><p>Komunita, ktorá ťa nesúdi, ale podporuje, inšpiruje a zároveň vyzýva prekračovať vlastné hranice.</p></div>
