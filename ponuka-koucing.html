@@ -188,6 +188,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 .plan.top{background:radial-gradient(ellipse at 50% 0%,#3a2c1acc,#0d0c12f2 70%);border-color:var(--gold);box-shadow:0 0 60px -24px #c9a24d99}
 .plan h3{margin:0 0 10px;font:600 26px/1.15 "EB Garamond",serif;color:var(--ivory)}
 .plan .count{align-self:center;margin:-4px 0 14px;padding:7px 14px;border-radius:999px;font:700 12px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#231912;background:linear-gradient(180deg,#E3C47A,#B88D38)}
+.plan .kind{margin:0 0 6px;font:700 11.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .plan .pp{display:flex;align-items:baseline;justify-content:center;gap:10px}
 .plan .pp b{font:600 clamp(44px,4.4vw,56px)/1 "EB Garamond",serif;background:linear-gradient(180deg,#FFF4D6,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
 .plan .pp b.free{font-size:clamp(36px,3.2vw,46px);padding-bottom:.08em}
@@ -291,6 +292,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
         <button class="btn ghost" type="button" data-plan="Prvé zoznámenie – zadarmo (20 min)">Dohodnúť si stretnutie</button>
       </article>
       <article class="plan rv">
+        <p class="kind">Koučing a mentoring</p>
         <h3>Individuálne stretnutie</h3>
         <div class="pp"><b>45 €</b></div>
         <p class="meta">60 minút · Online</p>
@@ -299,21 +301,23 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
       </article>
       <article class="plan pack rv">
         <span class="count">Balík 3 stretnutí</span>
+        <p class="kind">Koučing a mentoring</p>
         <h3>Cesta k zmene</h3>
         <div class="pp"><b>125 €</b><s>135 €</s></div>
         <p class="meta"><strong>3 × 60 minút</strong> · Online</p>
         <p class="pd">Pre tých, ktorí chcú svojej téme venovať viac priestoru, pracovať na sebe kontinuálne a prenášať nové uvedomenia do každodenného života.</p>
         <p class="save">Bežná cena: 135 €<br>Ušetríš 10 €</p>
-        <button class="btn" type="button" data-plan="Cesta k zmene – balík 3 stretnutí – 125 €">Vybrať si cestu k zmene</button>
+        <button class="btn" type="button" data-plan="Cesta k zmene – balík 3 stretnutí koučingu a mentoringu – 125 €">Vybrať si cestu k zmene</button>
       </article>
       <article class="plan pack top rv">
         <span class="count">Balík 6 stretnutí</span>
+        <p class="kind">Koučing a mentoring</p>
         <h3>Cesta k sebe</h3>
         <div class="pp"><b>240 €</b><s>270 €</s></div>
         <p class="meta"><strong>6 × 60 minút</strong> · Online</p>
         <p class="pd">Dlhodobejšia individuálna spolupráca zameraná na hlbšie sebapoznanie, osobnostný rast a postupnú vedomú zmenu. Obsah stretnutí prispôsobíme tvojim potrebám a tempu.</p>
         <p class="save">Bežná cena: 270 €<br>Ušetríš 30 €</p>
-        <button class="btn" type="button" data-plan="Cesta k sebe – balík 6 stretnutí – 240 €">Začať svoju cestu k sebe</button>
+        <button class="btn" type="button" data-plan="Cesta k sebe – balík 6 stretnutí koučingu a mentoringu – 240 €">Začať svoju cestu k sebe</button>
       </article>
     </div>
     <div class="plan-note rv">
@@ -348,8 +352,8 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
           <option value="">Vyber možnosť</option>
           <option>Prvé zoznámenie – zadarmo (20 min)</option>
           <option>Individuálne stretnutie – 45 € (60 min)</option>
-          <option>Cesta k zmene – balík 3 stretnutí – 125 €</option>
-          <option>Cesta k sebe – balík 6 stretnutí – 240 €</option>
+          <option>Cesta k zmene – balík 3 stretnutí koučingu a mentoringu – 125 €</option>
+          <option>Cesta k sebe – balík 6 stretnutí koučingu a mentoringu – 240 €</option>
         </select></label>
         <p class="hintp">Pri nasledujúcich otázkach nie je potrebné uvádzať citlivé zdravotné ani iné súkromné informácie.</p>
         <label>Čo ťa privádza k individuálnej spolupráci? <small>(nepovinné)</small><textarea name="co_privadza" maxlength="1500"></textarea></label>
