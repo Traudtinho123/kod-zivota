@@ -394,6 +394,7 @@ sel.add(new Option('Som flexibilný/á','Som flexibilný/á'));
 const open=()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>form.querySelector('[name=meno]').focus(),50)};
 const close=()=>{dlg.close?dlg.close():dlg.removeAttribute('open')};
 document.getElementById('openForm').addEventListener('click',open);
+if(location.hash==='#prihlasit')setTimeout(open,300);
 document.getElementById('closeForm').addEventListener('click',close);
 document.getElementById('doneClose').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
