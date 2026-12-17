@@ -357,8 +357,8 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
     <div class="tryw">
       <button class="tryme" id="tryme" type="button" aria-expanded="false" aria-controls="trymenu"><span class="in"><span class="hb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.2 1.4-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg></span><span class="tt"><b>Vyskúšaj teraz zadarmo</b><small>Návrat k sebe – objav silu svojho dychu</small></span></span></button>
       <div class="trymenu" id="trymenu" hidden>
-        <button type="button" data-m="calm"><b>4-4-6</b><span><strong>Upokojenie</strong><small>Keď potrebuješ spomaliť</small></span></button>
-        <button type="button" data-m="sleep"><b>4-7-8</b><span><strong>Spánok</strong><small>Na pokojný večer</small></span></button>
+        <button type="button" data-m="calm"><b>4-4-6-1</b><span><strong>Upokojenie</strong><small>Keď potrebuješ spomaliť</small></span></button>
+        <button type="button" data-m="sleep"><b>4-7-8-1</b><span><strong>Spánok</strong><small>Na pokojný večer</small></span></button>
         <button type="button" data-m="box"><b>4-4-4-4</b><span><strong>Sústredenie</strong><small>Keď chceš jasnú hlavu</small></span></button>
       </div>
     </div>
@@ -548,9 +548,9 @@ addEventListener('resize',()=>{sizeSide();sizeDust();onScroll()});
 
 /* breathing */
 const modes={
- calm:{n:'Upokojenie',s:'4-4-6',ph:[['Nádych',4,'in','Nadýchni sa nosom do brucha'],['Zadrž',4,'hold','Zadrž dych, uvoľni ramená'],['Výdych',6,'out','Vydýchni ústami ako cez slamku']]},
+ calm:{n:'Upokojenie',s:'4-4-6-1',ph:[['Nádych',4,'in','Nadýchni sa nosom do brucha'],['Zadrž',4,'hold','Zadrž dych, uvoľni ramená'],['Výdych',6,'out','Vydýchni ústami ako cez slamku'],['Pauza',1,'rest','Nechaj pľúca prázdne, uvoľni brucho']]},
  box:{n:'Sústredenie',s:'4-4-4-4',ph:[['Nádych',4,'in','Nadýchni sa nosom'],['Zadrž',4,'hold','Zadrž dych'],['Výdych',4,'out','Vydýchni všetok vzduch'],['Pauza',4,'rest','Zostaň bez nádychu']]},
- sleep:{n:'Spánok',s:'4-7-8',ph:[['Nádych',4,'in','Nadýchni sa nosom'],['Zadrž',7,'hold','Zadrž dych'],['Výdych',8,'out','Vydýchni ústami so zvukom „ššš“']]}};
+ sleep:{n:'Spánok',s:'4-7-8-1',ph:[['Nádych',4,'in','Nadýchni sa nosom'],['Zadrž',7,'hold','Zadrž dych'],['Výdych',8,'out','Vydýchni ústami so zvukom „ššš“'],['Pauza',1,'rest','Nechaj pľúca prázdne, uvoľni brucho']]}};
 let mode=null,opened=false,run=false,pi=0,t0=0,raf=0,breathK=.64;
 const ring=$('#ring'),C=2*Math.PI*192,orb=$('#orb'),lot=$('#lot');
 ring.style.strokeDasharray=C;ring.style.strokeDashoffset=C;
