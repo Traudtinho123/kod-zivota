@@ -162,6 +162,22 @@ blockquote{margin:0 0 20px;font:500 clamp(28px,3.4vw,40px)/1.15 "EB Garamond",se
 @keyframes tick{to{transform:translateX(-50%)}}
 .live h3{margin:0 0 10px;font:600 clamp(28px,3.2vw,40px)/1.1 "EB Garamond",serif;color:var(--ivory)}
 .live p{max-width:62ch;margin:0 0 18px;color:#f3ebddcc}.live p b{color:var(--gold2)}
+.live-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.live .live-lead{font:500 clamp(19px,1.8vw,22px)/1.45 "EB Garamond",serif;color:var(--gold2)}
+.live-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.live-steps li{padding:12px 14px;border-radius:16px;background:#ffffff0a;box-shadow:inset 0 0 0 1px #c9a24d33;color:#f3ebddcc;font-size:15px;line-height:1.5}
+.live-steps li span{display:block;font:700 11px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.live-steps li b{color:var(--ivory)}
+.live .live-tease{font-style:italic;color:var(--gold2);margin-bottom:18px}
+.live-video{position:relative;display:block;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px -20px #000,0 0 0 1px #c9a24d66}
+.live-video img{display:block;width:100%;height:auto;transition:transform .8s cubic-bezier(.2,.75,.15,1)}
+.live-video:hover img{transform:scale(1.04)}
+.live-video::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 85%,#0005,#0000 40%)}
+.lv-play{position:absolute;right:16px;bottom:16px;z-index:1;width:clamp(54px,6vw,72px);height:clamp(54px,6vw,72px);border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#E9D29A,#C9A24D);box-shadow:0 10px 30px #0008}
+.lv-play::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #E9D29A;animation:ping 2.2s cubic-bezier(.2,.7,.2,1) infinite}
+.lv-play svg{width:45%;height:45%;fill:#1a1208;margin-left:4px}
+@media(max-width:820px){.live-grid{grid-template-columns:1fr}.live-video{order:-1}}
+@media(prefers-reduced-motion:reduce){.lv-play::before{animation:none}}
 @media(max-width:560px){.live-top{flex-direction:column;align-items:flex-start;gap:12px}.ticker{width:100%}}
 @media(prefers-reduced-motion:reduce){.pulse,.pulse i,.tk{animation:none}}
 footer{background:var(--wood);color:var(--ivory);padding:48px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
@@ -471,10 +487,24 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
   <div class="wrap">
     <h2>Aktuálne výzvy</h2>
     <article class="live">
-      <div class="live-top"><span class="pulse"><i></i>Práve prebieha</span><div class="ticker" aria-hidden="true"><div class="tk"><span>Výzva „Vypni autopilota“</span><span>Lekcia: tvoj nervový systém</span><span>Prvý krok: tvoje STOP slovo</span><span>Zbadaj autopilota</span><span>Spomaľ a vráť sa k sebe</span><span>Výzva „Vypni autopilota“</span><span>Lekcia: tvoj nervový systém</span><span>Prvý krok: tvoje STOP slovo</span><span>Zbadaj autopilota</span><span>Spomaľ a vráť sa k sebe</span></div></div></div>
-      <h3>Výzva „Vypni autopilota“</h3>
-      <p>Začíname lekciou o nervovom systéme. Prvým krokom je tvoje <b>STOP slovo</b>: keď zbadáš, že ideš na autopilota a tvoj systém beží naplno vo výkone, povieš si ho, zastavíš sa a vedome spomalíš.</p>
-      <a class="btn" href="https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmilbckzajaphbyforbzw" target="_blank" rel="noopener">▶ Začať aktuálnu výzvu</a>
+      <div class="live-top"><span class="pulse"><i></i>Práve prebieha</span><div class="ticker" aria-hidden="true"><div class="tk"><span>Výzva „Vypni autopilota“</span><span>Lekcia 1: Tvoj nervový systém</span><span>Výzva STOP SLOW</span><span>Bez tlaku. Bez výkonu.</span><span>Spomaľ a nájdi cestu k sebe</span><span>Výzva „Vypni autopilota“</span><span>Lekcia 1: Tvoj nervový systém</span><span>Výzva STOP SLOW</span><span>Bez tlaku. Bez výkonu.</span><span>Spomaľ a nájdi cestu k sebe</span></div></div></div>
+      <div class="live-grid">
+        <div>
+          <h3>Výzva „Vypni autopilota“</h3>
+          <p class="live-lead">Poznáš ten pocit, keď dni letia, ty bežíš z jednej povinnosti do druhej a večer nevieš, kde sa stratil celý deň?</p>
+          <p>Žijeme v neustálom tlaku na výkon. Náš nervový systém beží nonstop v režime prežitia – a my si to už ani nevšimneme. V tejto výzve spolu <b>stlačíme pauzu</b>.</p>
+          <ul class="live-steps">
+            <li><span>Lekcia 1</span><b>Tvoj nervový systém</b> – prečo je základom všetkého, čo vo svojom živote tvoríš.</li>
+            <li><span>Výzva</span><b>STOP SLOW</b> – nenápadný, no prekvapivo silný návyk, ktorý ti vráti pokoj priamo do bežného dňa.</li>
+          </ul>
+          <p class="live-tease">Čo sa zmení, keď spomalíš? Zisti to na vlastnej koži.</p>
+          <a class="btn" href="https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmilbckzajaphbyforbzw" target="_blank" rel="noopener">▶ Začať aktuálnu výzvu</a>
+        </div>
+        <a class="live-video" href="https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmilbckzajaphbyforbzw" target="_blank" rel="noopener" aria-label="Pustiť úvodné video výzvy">
+          <img src="img/vyzva-uvodne-video.jpg?v=1" alt="Úvodné video: Začíname od základov – tvoj nervový systém" width="1040" height="585" loading="lazy">
+          <span class="lv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </a>
+      </div>
     </article>
     <div class="feature">
       <div class="thumb"><img src="img/kod-zivota-logo.webp?v=2" alt="" width="200" height="200"></div>
@@ -527,7 +557,7 @@ const offers=[
 const priceTxt=o=>o.soon?'Čoskoro':o.p===null?'Herohero':o.p===0?'Zdarma':o.p+' €';
 $('#track').insertAdjacentHTML('beforeend',offers.map(o=>`<div class="offer${o.hot?' hot':''}${o.soon?' soon':''}">${o.soon?'<span class="new">Novinka</span>':''}<h3>${o.t}</h3><div class="price">${priceTxt(o)} <small>${o.s||(o.soon?'nový kurz':o.d?'/ '+o.d+' min':'mesačné členstvo')}</small></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>${o.soon?'<a class="btn ghost" href="#rezervacia" data-svc="intro">Mám záujem</a>':o.href?`<a class="btn" href="${o.href}">Zisti viac</a>`:o.id==='club'?'<a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do komunity</a>':`<a class="btn" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a>`}</div>`).join(''));
 
-const eps=[['Prepíš staré nefunkčné programy','Odhaľ, čo v skutočnosti stojí za tvojimi myšlienkami, reakciami a rozhodnutiami.','https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmcwiweujgtsjtrxvnkgq'],['Vzorec dňa na budovanie šťastného života','Denný vzorec, chronický stres a jeho dôsledky, kniha Bohatý otec, chudobný otec.','https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmcnvvkddfyzsjgjxovg']];
+const eps=[['Prepíš staré nefunkčné programy','Koľko z tvojho dňa je naozaj tvoja voľba? Odhaľ, kto v skutočnosti riadi tvoj život – a ako prevziať kormidlo späť.','https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmcwiweujgtsjtrxvnkgq'],['Vzorec dňa na budovanie šťastného života','Jednoduchý denný vzorec, ktorý buduje odolnosť voči stresu – aby šťastie nebolo náhoda, ale tvoj každodenný návyk.','https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmcnvvkddfyzsjgjxovg']];
 $('#eps').innerHTML=eps.map(e=>`<div class="ep"><a class="play" href="${e[2]}" aria-label="Otvoriť tému: ${e[0]}">▶</a><div><b>${e[0]}</b><span>${e[1]}</span></div><a class="open" href="${e[2]}">Otvoriť →</a></div>`).join('');
 
 /* scroll scenes */
