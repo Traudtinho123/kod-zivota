@@ -560,7 +560,8 @@ const setOrb=k=>{breathK=k;orb.setAttribute('transform',`translate(200 200) scal
 
 /* sound: warm, harmonic chord pad with soft reverb, made in the browser */
 let ac=null,master=null,verb=null,vol=.8,muted=false,bed=null;
-const audio=()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}}
+const audio=()=>{/* iPhone: play even when the ring/silent switch is on */if(navigator.audioSession)try{navigator.audioSession.type='playback'}catch(e){}
+  if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}}
   if(ac.state==='suspended')ac.resume();
   master=ac.createGain();master.gain.value=muted?0:vol;master.connect(ac.destination);
   if(!verb){const len=ac.sampleRate*3.5,ir=ac.createBuffer(2,len,ac.sampleRate);
