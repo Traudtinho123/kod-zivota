@@ -355,6 +355,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
   .mc-cert{aspect-ratio:auto;max-width:200px}
 }
 .paylink{display:flex;align-items:center;justify-content:center;gap:.45em;margin-top:10px;font:600 13.5px Manrope,sans-serif;color:#E3C47A;text-decoration:underline;text-underline-offset:3px}
+.offer .btns2{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:auto}.offer .btns2 .btn{width:100%;margin:0!important;white-space:nowrap;padding:0 10px}.offer .btns2 small.pm{display:block;text-align:center;font-size:12px;opacity:.7;margin:-2px 0 2px}
 button.paylink{background:none;border:0;cursor:pointer;margin:12px auto 0;width:auto}
 .paylink[hidden],.paynow[hidden]{display:none!important}
 .paynow{margin:6px 0 14px}
@@ -600,7 +601,7 @@ button.paylink{background:none;border:0;cursor:pointer;margin:12px auto 0;width:
     <h2>Napíš mi</h2>
     <p>Máš otázku alebo nevieš, ktorá forma spolupráce je pre teba tá pravá? Ozvi sa mi e-mailom alebo mi napíš správu na WhatsApp.</p>
     <div class="kk-btns">
-      <a class="btn" href="mailto:traud.martina@gmail.com">✉ traud.martina@gmail.com</a>
+      <a class="btn" href="mailto:traudt.martina@gmail.com">✉ traudt.martina@gmail.com</a>
       <a class="btn ghost wa" id="waBtn" href="https://wa.me/41792856221"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>Napísať správu na WhatsApp</a>
     </div>
   </div>
@@ -609,11 +610,11 @@ button.paylink{background:none;border:0;cursor:pointer;margin:12px auto 0;width:
 <footer>
   <a class="brand" href="#top"><img class="blogo" src="img/kod-zivota-logo.webp?v=2" alt="" width="44" height="44"><b>Kód života</b></a>
   <a href="https://herohero.co/klubvedomehozivotaonline">Komunita na Herohero</a>
-  <a href="mailto:traud.martina@gmail.com">traud.martina@gmail.com</a>
+  <a href="mailto:traudt.martina@gmail.com">traudt.martina@gmail.com</a>
   <span style="opacity:.7">© 2026 Martina Traudt</span>
 </footer>
 
-<script src="platby.js?v=4"></script>
+<script src="platby.js?v=6"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -631,7 +632,7 @@ const offers=[
  {id:'jump',t:'Kurz SuperJump',d:0,p:99,s:'9 dní · online',href:'ponuka-superjump.html',l:['9 dní, 8 praktických cvičení','Online cez Zoom, cca 1 hodina denne','S certifikovanou MASTER intelekt-trénerkou']},
  {id:'club',t:'Komunita Kód života',d:0,p:7,s:'mesačne · HeroHero',l:['Pravidelné lekcie a praktické techniky','Vedené meditácie a vizualizácie','Mesačné výzvy','Komunita']}];
 const priceTxt=o=>o.soon?'Čoskoro':o.p===null?'Herohero':o.p===0?'Zdarma':o.p+' €';
-$('#track').insertAdjacentHTML('beforeend',offers.map(o=>`<div class="offer${o.hot?' hot':''}${o.soon?' soon':''}">${o.soon?'<span class="new">Novinka</span>':''}<h3>${o.t}</h3><div class="price">${priceTxt(o)} <small>${o.s||(o.soon?'nový kurz':o.d?'/ '+o.d+' min':'mesačné členstvo')}</small></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>${o.soon?'<a class="btn ghost" href="#rezervacia" data-svc="intro">Mám záujem</a>':o.href?`<a class="btn" href="${o.href}">Zisti viac</a>`:o.id==='club'?'<a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do komunity</a>':o.p>0?`<a class="btn" data-pay="${o.id}" href="#rezervacia" data-svc="${o.id}">Kúpiť za ${o.p} €</a><a class="paylink" href="#rezervacia" data-svc="${o.id}">alebo si najprv vyber termín</a>`:`<a class="btn" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a>`}${o.href&&o.p>0?`<a class="paylink" data-pay="${o.id}" hidden>💳 Kúpiť hneď za ${o.p} € · karta / PayPal</a>`:''}</div>`).join(''));
+$('#track').insertAdjacentHTML('beforeend',offers.map(o=>`<div class="offer${o.hot?' hot':''}${o.soon?' soon':''}">${o.soon?'<span class="new">Novinka</span>':''}<h3>${o.t}</h3><div class="price">${priceTxt(o)} <small>${o.s||(o.soon?'nový kurz':o.d?'/ '+o.d+' min':'mesačné členstvo')}</small></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>${o.soon?'<a class="btn ghost" href="#rezervacia" data-svc="intro">Mám záujem</a>':o.href?(o.p>0?`<div class="btns2"><a class="btn" data-pay="${o.id}" href="${o.href}#prihlaska">Rezervovať teraz – ${o.p} €</a><small class="pm">💳 Platba kartou alebo PayPal</small><a class="btn ghost" href="${o.href}">Zisti viac</a></div>`:`<a class="btn" href="${o.href}">Zisti viac</a>`):o.id==='club'?'<a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do komunity</a>':o.p>0?`<div class="btns2"><a class="btn" data-pay="${o.id}" href="#rezervacia" data-svc="${o.id}">Rezervovať teraz – ${o.p} €</a><small class="pm">💳 Platba kartou alebo PayPal</small><a class="btn ghost" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a></div>`:`<a class="btn" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a>`}</div>`).join(''));
 
 const eps=[['Prepíš staré nefunkčné programy','Koľko z tvojho dňa je naozaj tvoja voľba? Odhaľ, kto v skutočnosti riadi tvoj život – a ako prevziať kormidlo späť.','https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmcwiweujgtsjtrxvnkgq'],['Vzorec dňa na budovanie šťastného života','Jednoduchý denný vzorec, ktorý buduje odolnosť voči stresu – aby šťastie nebolo náhoda, ale tvoj každodenný návyk.','https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmcnvvkddfyzsjgjxovg']];
 $('#eps').innerHTML=eps.map(e=>`<div class="ep"><a class="play" href="${e[2]}" aria-label="Otvoriť tému: ${e[0]}">▶</a><div><b>${e[0]}</b><span>${e[1]}</span></div><a class="open" href="${e[2]}">Otvoriť →</a></div>`).join('');

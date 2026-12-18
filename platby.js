@@ -9,7 +9,7 @@
       Kým je odkaz prázdny '', doplnkové tlačidlá platby sa nezobrazia.
    ========================================================================== */
 window.KZ = {
-  email: 'traud.martina@gmail.com',
+  email: 'traudt.martina@gmail.com',
   pay: {
     one:   'https://buy.stripe.com/14AaEW1O77g34FubJQgIo03', // Koučing a mentoring – individuálne stretnutie 45 €
     pack3: 'https://buy.stripe.com/8x28wOeATeIv1tig06gIo04', // Cesta k zmene – balík 3 stretnutí 125 €
