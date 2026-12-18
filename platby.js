@@ -27,7 +27,10 @@ KZ.send = async function (data) {
     body: JSON.stringify(Object.assign({ _template: 'table', _captcha: 'false' }, data))
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+  if (!r.ok || String(j.success) !== 'true') {
+    console.warn('FormSubmit:', r.status, j.message); // napr. „This form needs Activation…“ = treba kliknúť na Activate Form v e-maile
+    throw new Error(j.message || r.status);
+  }
   return j;
 };
 
