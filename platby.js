@@ -20,17 +20,8 @@ window.KZ = {
 
 /* Odoslanie formulára e-mailom. Vráti Promise, ktorý sa splní len ak
    služba potvrdí doručenie (inak vyhodí chybu). */
-KZ.send = async function (data) {
-  try { return await KZ.post(data); }
-  catch (x) {
-    /* Záložné riešenie: ak služba neodpovie, otvorí sa návštevníkovi e-mail
-       s vyplnenými údajmi – stačí ho odoslať. */
-    const body = Object.keys(data).filter(k => k[0] !== '_' && data[k]).map(k => k + ': ' + data[k]).join('\n');
-    location.href = 'mailto:' + KZ.email + '?subject=' + encodeURIComponent(data._subject || 'Správa z webu') + '&body=' + encodeURIComponent(body);
-    throw new Error('mailto');
-  }
-};
-KZ.failMsg = 'Formulár sa nepodarilo odoslať priamo, preto sa ti otvoril e-mail s vyplnenými údajmi – stačí ho odoslať. Ak sa neotvoril, napíš mi na ' + KZ.email + '.';
+KZ.send = data => KZ.post(data);
+KZ.failMsg = 'Formulár sa momentálne nepodarilo odoslať. Skús to prosím o chvíľu znova alebo mi napíš na ' + KZ.email + '.';
 KZ.post = async function (data) {
   const r = await fetch('https://formsubmit.co/ajax/' + KZ.email, {
     method: 'POST',
