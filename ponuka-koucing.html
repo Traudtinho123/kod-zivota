@@ -207,6 +207,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 @media(max-width:760px){.kc-what{grid-template-columns:1fr}.kc-photo{order:-1}.kc-photo .arch{max-width:300px}.plans{grid-template-columns:1fr;gap:14px}.plan:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.light .ray{animation:none}}
 .paylink{display:flex;align-items:center;justify-content:center;gap:.45em;margin-top:10px;font:600 13.5px Manrope,sans-serif;color:var(--gold2,#E3C47A);text-decoration:underline;text-underline-offset:3px}
+.btns2{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:auto}.btns2 .btn{width:100%;margin:0!important;white-space:nowrap;padding:0 10px}.btns2 small.pm{display:block;text-align:center;font-size:12px;opacity:.7;margin:-2px 0 2px}
 button.paylink{background:none;border:0;cursor:pointer;margin:12px auto 0;width:auto}
 .paylink[hidden],.paynow[hidden]{display:none!important}
 .paynow{margin:6px 0 14px}
@@ -303,8 +304,8 @@ button.paylink{background:none;border:0;cursor:pointer;margin:12px auto 0;width:
         <div class="pp"><b>45 €</b></div>
         <p class="meta">60 minút · Online</p>
         <p class="pd">Stretnutie venované výhradne tebe a tvojej aktuálnej téme. Priestor na nové perspektívy, uvedomenia, sebapoznanie a konkrétne kroky.</p>
-        <a class="btn" data-pay="one" href="#cennik">Kúpiť za 45 €</a>
-        <button class="paylink" type="button" data-plan="Individuálne stretnutie – 45 € (60 min)">alebo nezáväzná žiadosť bez platby</button>
+        <div class="btns2"><a class="btn" data-pay="one" href="#cennik">Rezervovať teraz – 45 €</a><small class="pm">💳 Platba kartou alebo PayPal</small>
+        <button class="btn ghost" type="button" data-plan="Individuálne stretnutie – 45 € (60 min)">Nezáväzná žiadosť</button></div>
       </article>
       <article class="plan pack rv">
         <span class="count">Balík 3 stretnutí</span>
@@ -314,8 +315,8 @@ button.paylink{background:none;border:0;cursor:pointer;margin:12px auto 0;width:
         <p class="meta"><strong>3 × 60 minút</strong> · Online</p>
         <p class="pd">Pre tých, ktorí chcú svojej téme venovať viac priestoru, pracovať na sebe kontinuálne a prenášať nové uvedomenia do každodenného života.</p>
         <p class="save">Bežná cena: 135 €<br>Ušetríš 10 €</p>
-        <a class="btn" data-pay="pack3" href="#cennik">Kúpiť za 125 €</a>
-        <button class="paylink" type="button" data-plan="Cesta k zmene – balík 3 stretnutí koučingu a mentoringu – 125 €">alebo nezáväzná žiadosť bez platby</button>
+        <div class="btns2"><a class="btn" data-pay="pack3" href="#cennik">Rezervovať teraz – 125 €</a><small class="pm">💳 Platba kartou alebo PayPal</small>
+        <button class="btn ghost" type="button" data-plan="Cesta k zmene – balík 3 stretnutí koučingu a mentoringu – 125 €">Nezáväzná žiadosť</button></div>
       </article>
       <article class="plan pack top rv">
         <span class="count">Balík 6 stretnutí</span>
@@ -325,8 +326,8 @@ button.paylink{background:none;border:0;cursor:pointer;margin:12px auto 0;width:
         <p class="meta"><strong>6 × 60 minút</strong> · Online</p>
         <p class="pd">Dlhodobejšia individuálna spolupráca zameraná na hlbšie sebapoznanie, osobnostný rast a postupnú vedomú zmenu. Obsah stretnutí prispôsobíme tvojim potrebám a tempu.</p>
         <p class="save">Bežná cena: 270 €<br>Ušetríš 30 €</p>
-        <a class="btn" data-pay="pack6" href="#cennik">Kúpiť za 240 €</a>
-        <button class="paylink" type="button" data-plan="Cesta k sebe – balík 6 stretnutí koučingu a mentoringu – 240 €">alebo nezáväzná žiadosť bez platby</button>
+        <div class="btns2"><a class="btn" data-pay="pack6" href="#cennik">Rezervovať teraz – 240 €</a><small class="pm">💳 Platba kartou alebo PayPal</small>
+        <button class="btn ghost" type="button" data-plan="Cesta k sebe – balík 6 stretnutí koučingu a mentoringu – 240 €">Nezáväzná žiadosť</button></div>
       </article>
     </div>
     <div class="plan-note rv">
@@ -393,7 +394,7 @@ button.paylink{background:none;border:0;cursor:pointer;margin:12px auto 0;width:
   <a href="mailto:traud.martina@gmail.com">traud.martina@gmail.com</a>
   <span style="opacity:.7">© 2026 Martina Traudt</span>
 </footer>
-<script src="platby.js?v=4"></script>
+<script src="platby.js?v=5"></script>
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
