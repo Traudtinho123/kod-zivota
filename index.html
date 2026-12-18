@@ -354,6 +354,10 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
   .mc-cols li{background:#0b0a10;padding:8px 0;position:relative}
   .mc-cert{aspect-ratio:auto;max-width:200px}
 }
+.paylink{display:flex;align-items:center;justify-content:center;gap:.45em;margin-top:10px;font:600 13.5px Manrope,sans-serif;color:#E3C47A;text-decoration:underline;text-underline-offset:3px}
+.paylink[hidden],.paynow[hidden]{display:none!important}
+.paynow{margin:6px 0 14px}
+.paynote{font-size:12.5px;opacity:.75;margin:-6px 0 14px}
 </style>
 </head>
 <body>
@@ -543,8 +547,9 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
           <button class="btn" type="submit">Potvrdiť rezerváciu</button>
         </form>
         <div class="ok" id="ok" role="status">
-          <h3>Ďakujem, tvoj termín je rezervovaný.</h3>
+          <h3>Ďakujem, tvoja rezervácia je odoslaná.</h3>
           <p id="okText"></p>
+          <a class="btn paynow" id="payNow" hidden target="_blank" rel="noopener">Zaplatiť online</a>
           <button class="btn ghost" id="again" type="button">Rezervovať ďalší termín</button>
         </div>
       </div>
@@ -607,6 +612,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
   <span style="opacity:.7">© 2026 Martina Traudt</span>
 </footer>
 
+<script src="platby.js?v=1"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -624,7 +630,7 @@ const offers=[
  {id:'jump',t:'Kurz SuperJump',d:0,p:99,s:'9 dní · online',href:'ponuka-superjump.html',l:['9 dní, 8 praktických cvičení','Online cez Zoom, cca 1 hodina denne','S certifikovanou MASTER intelekt-trénerkou']},
  {id:'club',t:'Komunita Kód života',d:0,p:7,s:'mesačne · HeroHero',l:['Pravidelné lekcie a praktické techniky','Vedené meditácie a vizualizácie','Mesačné výzvy','Komunita']}];
 const priceTxt=o=>o.soon?'Čoskoro':o.p===null?'Herohero':o.p===0?'Zdarma':o.p+' €';
-$('#track').insertAdjacentHTML('beforeend',offers.map(o=>`<div class="offer${o.hot?' hot':''}${o.soon?' soon':''}">${o.soon?'<span class="new">Novinka</span>':''}<h3>${o.t}</h3><div class="price">${priceTxt(o)} <small>${o.s||(o.soon?'nový kurz':o.d?'/ '+o.d+' min':'mesačné členstvo')}</small></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>${o.soon?'<a class="btn ghost" href="#rezervacia" data-svc="intro">Mám záujem</a>':o.href?`<a class="btn" href="${o.href}">Zisti viac</a>`:o.id==='club'?'<a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do komunity</a>':`<a class="btn" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a>`}</div>`).join(''));
+$('#track').insertAdjacentHTML('beforeend',offers.map(o=>`<div class="offer${o.hot?' hot':''}${o.soon?' soon':''}">${o.soon?'<span class="new">Novinka</span>':''}<h3>${o.t}</h3><div class="price">${priceTxt(o)} <small>${o.s||(o.soon?'nový kurz':o.d?'/ '+o.d+' min':'mesačné členstvo')}</small></div><ul>${o.l.map(x=>`<li>${x}</li>`).join('')}</ul>${o.soon?'<a class="btn ghost" href="#rezervacia" data-svc="intro">Mám záujem</a>':o.href?`<a class="btn" href="${o.href}">Zisti viac</a>`:o.id==='club'?'<a class="btn" href="https://herohero.co/klubvedomehozivotaonline">Vstúpiť do komunity</a>':`<a class="btn" href="#rezervacia" data-svc="${o.id}">Vybrať termín</a>`}${o.p>0&&!o.soon&&o.id!=='club'?`<a class="paylink" data-pay="${o.id}" hidden target="_blank" rel="noopener">💳 Zaplatiť online · karta / PayPal</a>`:''}</div>`).join(''));
 
 const eps=[['Prepíš staré nefunkčné programy','Koľko z tvojho dňa je naozaj tvoja voľba? Odhaľ, kto v skutočnosti riadi tvoj život – a ako prevziať kormidlo späť.','https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmcwiweujgtsjtrxvnkgq'],['Vzorec dňa na budovanie šťastného života','Jednoduchý denný vzorec, ktorý buduje odolnosť voči stresu – aby šťastie nebolo náhoda, ale tvoj každodenný návyk.','https://herohero.co/klubvedomehozivotaonline/post/vqosqmdvbmvnmcnvvkddfyzsjgjxovg']];
 $('#eps').innerHTML=eps.map(e=>`<div class="ep"><a class="play" href="${e[2]}" aria-label="Otvoriť tému: ${e[0]}">▶</a><div><b>${e[0]}</b><span>${e[1]}</span></div><a class="open" href="${e[2]}">Otvoriť →</a></div>`).join('');
@@ -751,6 +757,7 @@ const dust=now=>{if(!heroVis){requestAnimationFrame(dust);return}cx.clearRect(0,
 sizeDust();sizeSide();onScroll();
 
 /* booking */
+KZ.showPay();
 const svc=$('#svc');
 svc.innerHTML=offers.filter(o=>o.id!=='club'&&!o.soon&&!o.href).map(o=>`<option value="${o.id}">${o.t} – ${o.s||o.d+' min'} – ${priceTxt(o)}</option>`).join('')+'<option value="jump">Nezáväzná prihláška na SuperJump – 99 €</option>';
 const syncJump=()=>{const j=svc.value==='jump';$('#jumpbox').hidden=!j;$('#form').classList.toggle('isjump',j);$('#rezervacia .book').classList.toggle('isjump',j)};
@@ -775,13 +782,18 @@ $('#days').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b||
 $('#slots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;selTime=b.dataset.t;drawSlots();drawSum()});
 $('#prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()});
 $('#next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
-$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#name').value.trim(),m=$('#mail').value.trim(),err=$('#err');
+$('#form').addEventListener('submit',async e=>{e.preventDefault();const n=$('#name').value.trim(),m=$('#mail').value.trim(),err=$('#err'),btn=$('#form [type=submit]');
   if(!selDay||!selTime){err.textContent='Vyber deň a čas v kalendári.';return}
   if(!n){err.textContent='Doplň svoje meno.';$('#name').focus();return}
   if(!/^\S+@\S+\.\S+$/.test(m)){err.textContent='Zadaj platný e-mail, napríklad meno@email.sk.';$('#mail').focus();return}
-  err.textContent='';const o=offers.find(x=>x.id===svc.value);
-  $('#okText').textContent=`${n}, tvoj termín: ${o.t}, ${fmt(selDay)} o ${selTime} (${o.d} min, ${priceTxt(o)}). Potvrdenie a odkaz na videohovor ti príde na ${m}.`;
-  $('#form').style.display='none';$('#ok').classList.add('show')});
+  err.textContent='';const o=offers.find(x=>x.id===svc.value),when=`${fmt(selDay)} o ${selTime}`;
+  btn.disabled=true;btn.textContent='Odosielam…';
+  try{await KZ.send({_subject:`Nová rezervácia – ${o.t} – ${when}`,_replyto:m,Ponuka:`${o.t} (${o.s||o.d+' min'}, ${priceTxt(o)})`,Termín:when,Meno:n,'E-mail':m,Správa:$('#msg').value.trim()||'—'})}
+  catch(x){err.textContent='Rezerváciu sa nepodarilo odoslať. Skontroluj pripojenie a skús to znova, alebo mi napíš na '+KZ.email+'.';return}
+  finally{btn.disabled=false;btn.textContent='Potvrdiť rezerváciu'}
+  $('#okText').textContent=`${n}, tvoja žiadosť o termín: ${o.t}, ${when} (${o.d} min, ${priceTxt(o)}). Termín ti čo najskôr potvrdím e-mailom na ${m} spolu s odkazom na videohovor.`;
+  const pu=KZ.payUrl(o.id),pn=$('#payNow');pn.hidden=!pu;if(pu){pn.href=pu;pn.textContent=`Zaplatiť ${o.p} € online · karta / PayPal`}
+  $('#form').style.display='none';$('#ok').classList.add('show');$('#ok').dispatchEvent(new Event('booked'))});
 $('#again').addEventListener('click',()=>{$('#form').reset();selDay=selTime=null;drawCal();drawSlots();drawSum();$('#ok').classList.remove('show');$('#form').style.display=''});
 drawCal();drawSlots();
 
@@ -850,7 +862,7 @@ const burst=(ox,oy)=>{if(reduce)return;const d=Math.min(2,devicePixelRatio||1);b
     for(const p of ps){p.vy+=.22;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l-=.011;if(p.l<=0)continue;alive++;
       bx.save();bx.translate(p.x,p.y);bx.rotate(p.r);bx.globalAlpha=p.l;bx.fillStyle=p.w>9?'#F2DFA8':'#C9A24D';bx.beginPath();bx.ellipse(0,0,p.w,p.w*.42,0,0,6.283);bx.fill();bx.restore()}
     if(alive)requestAnimationFrame(step);else bx.clearRect(0,0,innerWidth,innerHeight)};step()};
-$('#form').addEventListener('submit',e=>setTimeout(()=>{if($('#ok').classList.contains('show')){const r=$('#ok').getBoundingClientRect();burst(r.left+r.width/2,r.top+40)}}));
+$('#ok').addEventListener('booked',()=>{const r=$('#ok').getBoundingClientRect();burst(r.left+r.width/2,r.top+40)});
 
 /* ===== Space: stars with depth, twinkle and slow parallax; planets drift slower than the page ===== */
 const sp=document.createElement('canvas');sp.id='space';sp.setAttribute('aria-hidden','true');document.body.prepend(sp);

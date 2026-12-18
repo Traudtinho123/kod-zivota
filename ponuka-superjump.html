@@ -167,6 +167,10 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
   nav.open .links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px max(5vw,16px) 18px;background:#0b0a10;box-shadow:0 30px 60px #000c;border-bottom:1px solid #c9a24d44}
   nav.open .links a{padding:14px 4px;font:600 22px "EB Garamond",serif;border-bottom:1px solid #f3ebdd14;opacity:1}
 }
+.paylink{display:flex;align-items:center;justify-content:center;gap:.45em;margin-top:10px;font:600 13.5px Manrope,sans-serif;color:var(--gold2,#E3C47A);text-decoration:underline;text-underline-offset:3px}
+.paylink[hidden],.paynow[hidden]{display:none!important}
+.paynow{margin:6px 0 14px}
+.paynote{font-size:12.5px;opacity:.75;margin:-6px 0 14px}
 </style>
 </head>
 <body>
@@ -293,6 +297,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
     <div class="price"><b>99 €</b></div><br>
     <button class="btn" type="button" id="openForm" aria-haspopup="dialog">CHCEM ABSOLVOVAŤ SUPERJUMP</button>
     <small>Nezáväzná prihláška. Bez okamžitej platby. Termín si dohodneme spoločne.</small>
+    <a class="paylink" data-pay="jump" hidden target="_blank" rel="noopener">💳 Už vieš, že ideš do toho? Zaplatiť 99 € online · karta / PayPal</a>
   </section>
 
   <div class="back rv"><a class="btn ghost" href="moja-ponuka.html">← Späť na Moju ponuku</a></div>
@@ -305,7 +310,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
       <span class="badge">Nezáväzná prihláška</span>
       <h2 id="sjf-h">Urob svoj SuperJump</h2>
       <p class="sub2">Tvoj prvý krok k zmene začína práve tu.</p>
-      <form id="sjForm" action="https://formspree.io/f/FORMSPREE_ID" method="POST" novalidate>
+      <form id="sjForm" novalidate>
         <input type="hidden" name="_subject" value="Nová nezáväzná prihláška – SuperJump">
         <div class="hp" aria-hidden="true"><label>Nechaj prázdne<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <label>Meno a priezvisko *<input type="text" name="meno" autocomplete="name" required maxlength="120"></label>
@@ -325,7 +330,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
         </fieldset>
         <label class="gdpr"><input type="checkbox" name="suhlas" value="áno" required><span>Oboznámil/a som sa s <a href="#gdpr" id="gdprLink">podmienkami spracovania osobných údajov</a>. *</span></label>
         <details id="gdpr"><summary>Ako spracúvam tvoje údaje</summary>
-          <p>Údaje z prihlášky použijem výlučne na to, aby som ťa kontaktovala ohľadom tréningu SuperJump a dohodla s tebou termín. Prihláška sa odosiela cez službu Formspree a doručí sa mi e-mailom. Údaje nezdieľam s nikým ďalším a na požiadanie ich vymažem.</p>
+          <p>Údaje z prihlášky použijem výlučne na to, aby som ťa kontaktovala ohľadom tréningu SuperJump a dohodla s tebou termín. Prihláška sa odosiela cez službu FormSubmit a doručí sa mi e-mailom. Údaje nezdieľam s nikým ďalším a na požiadanie ich vymažem.</p>
         </details>
         <p class="note">Prihláška je nezáväzná a bezplatná. Hneď ako sa vytvorí skupina minimálne troch účastníkov, osobne ťa kontaktujem a spoločne si dohodneme termín tréningu.</p>
         <p class="err" id="sjErr" role="alert"></p>
@@ -336,6 +341,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg>
       <p>Ďakujem za tvoj záujem o SuperJump! Teším sa, že si sa rozhodol urobiť prvý krok k zmene. Hneď ako budeme mať vytvorenú skupinu, osobne sa ti ozvem s ďalšími informáciami.</p>
       <p>Teším sa na našu spoločnú cestu.</p>
+      <a class="btn paynow" data-pay="jump" hidden target="_blank" rel="noopener">Zaplatiť 99 € online · karta / PayPal</a>
       <p class="sig">Martina</p>
       <button class="btn ghost" type="button" id="doneClose">Zavrieť</button>
     </div>
@@ -347,6 +353,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
   <a href="mailto:traud.martina@gmail.com">traud.martina@gmail.com</a>
   <span style="opacity:.7">© 2026 Martina Traudt</span>
 </footer>
+<script src="platby.js?v=1"></script>
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -384,7 +391,8 @@ b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribut
 n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})}
 
-/* SuperJump sign-up: native dialog, sent to Formspree via fetch; success only after a 2xx answer */
+KZ.showPay();
+/* SuperJump sign-up: native dialog, sent by e-mail via FormSubmit (platby.js); success only after a 2xx answer */
 {
 const dlg=document.getElementById('sjf'),form=document.getElementById('sjForm'),err=document.getElementById('sjErr'),send=document.getElementById('sjSend'),done=document.getElementById('sjDone'),body=document.getElementById('sjfBody');
 const M=['Január','Február','Marec','Apríl','Máj','Jún','Júl','August','September','Október','November','December'];
@@ -407,11 +415,10 @@ form.addEventListener('submit',async e=>{
   req.forEach(el=>{if(el.type!=='checkbox')el.value=el.value.trim();const ok=el.checkValidity();el.toggleAttribute('aria-invalid',!ok);if(!ok)el.setAttribute('aria-invalid','true');if(!ok&&!bad)bad=el});
   if(bad){err.textContent=msg[bad.name]||'Skontroluj prosím povinné polia.';bad.focus();return}
   if(form.querySelector('[name=_gotcha]').value){return}
-  if(form.action.includes('FORMSPREE_ID')){err.textContent='Formulár ešte nie je aktivovaný. Skús to prosím neskôr.';return}
   send.disabled=true;send.textContent='Odosielam…';
   try{
-    const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-    if(!r.ok)throw new Error(r.status);
+    const fd=Object.fromEntries(new FormData(form));delete fd._gotcha;fd._replyto=fd.email;
+    await KZ.send(fd);
     form.reset();body.hidden=true;done.hidden=false;done.focus();
   }catch(x){err.textContent='Prihlášku sa nepodarilo odoslať. Skontroluj pripojenie a skús to znova.'}
   finally{send.disabled=false;send.textContent='ODOSLAŤ NEZÁVÄZNÚ PRIHLÁŠKU'}

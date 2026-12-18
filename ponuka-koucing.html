@@ -206,6 +206,10 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 @media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.kc-what{grid-template-columns:1fr}.kc-photo{order:-1}.kc-photo .arch{max-width:300px}.plans{grid-template-columns:1fr;gap:14px}.plan:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.light .ray{animation:none}}
+.paylink{display:flex;align-items:center;justify-content:center;gap:.45em;margin-top:10px;font:600 13.5px Manrope,sans-serif;color:var(--gold2,#E3C47A);text-decoration:underline;text-underline-offset:3px}
+.paylink[hidden],.paynow[hidden]{display:none!important}
+.paynow{margin:6px 0 14px}
+.paynote{font-size:12.5px;opacity:.75;margin:-6px 0 14px}
 </style>
 </head>
 <body>
@@ -299,6 +303,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
         <p class="meta">60 minút · Online</p>
         <p class="pd">Stretnutie venované výhradne tebe a tvojej aktuálnej téme. Priestor na nové perspektívy, uvedomenia, sebapoznanie a konkrétne kroky.</p>
         <button class="btn ghost" type="button" data-plan="Individuálne stretnutie – 45 € (60 min)">Rezervovať stretnutie</button>
+        <a class="paylink" data-pay="one" hidden target="_blank" rel="noopener">💳 Zaplatiť hneď online · karta / PayPal</a>
       </article>
       <article class="plan pack rv">
         <span class="count">Balík 3 stretnutí</span>
@@ -309,6 +314,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
         <p class="pd">Pre tých, ktorí chcú svojej téme venovať viac priestoru, pracovať na sebe kontinuálne a prenášať nové uvedomenia do každodenného života.</p>
         <p class="save">Bežná cena: 135 €<br>Ušetríš 10 €</p>
         <button class="btn" type="button" data-plan="Cesta k zmene – balík 3 stretnutí koučingu a mentoringu – 125 €">Vybrať si cestu k zmene</button>
+        <a class="paylink" data-pay="pack3" hidden target="_blank" rel="noopener">💳 Zaplatiť hneď online · karta / PayPal</a>
       </article>
       <article class="plan pack top rv">
         <span class="count">Balík 6 stretnutí</span>
@@ -319,6 +325,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
         <p class="pd">Dlhodobejšia individuálna spolupráca zameraná na hlbšie sebapoznanie, osobnostný rast a postupnú vedomú zmenu. Obsah stretnutí prispôsobíme tvojim potrebám a tempu.</p>
         <p class="save">Bežná cena: 270 €<br>Ušetríš 30 €</p>
         <button class="btn" type="button" data-plan="Cesta k sebe – balík 6 stretnutí koučingu a mentoringu – 240 €">Začať svoju cestu k sebe</button>
+        <a class="paylink" data-pay="pack6" hidden target="_blank" rel="noopener">💳 Zaplatiť hneď online · karta / PayPal</a>
       </article>
     </div>
     <div class="plan-note rv">
@@ -344,7 +351,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
     <div id="sjfBody">
       <span class="badge">Nezáväzná žiadosť</span>
       <h2 id="sjf-h">Tvoj prvý krok</h2>
-      <form id="sjForm" action="https://formspree.io/f/FORMSPREE_ID" method="POST" novalidate>
+      <form id="sjForm" novalidate>
         <input type="hidden" name="_subject" value="Nová žiadosť – Koučing a mentoring 1:1">
         <div class="hp" aria-hidden="true"><label>Nechaj prázdne<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <label>Meno a priezvisko *<input type="text" name="meno" autocomplete="name" required maxlength="120"></label>
@@ -362,7 +369,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
         <label>Preferované dni a časy <small>(nepovinné)</small><input type="text" name="dni_casy" maxlength="300" placeholder="napr. utorok a štvrtok večer"></label>
         <label class="gdpr"><input type="checkbox" name="suhlas" value="áno" required><span>Oboznámil/a som sa so <a href="#gdpr" id="gdprLink">zásadami ochrany osobných údajov</a> a súhlasím, aby ma Martina kontaktovala. *</span></label>
         <details id="gdpr"><summary>Ako spracúvam tvoje údaje</summary>
-          <p>Údaje zo žiadosti použijem výlučne na to, aby som ťa kontaktovala ohľadom individuálnej spolupráce a dohodla s tebou termín. Žiadosť sa odosiela cez službu Formspree a doručí sa mi e-mailom. Údaje nezdieľam s nikým ďalším a na požiadanie ich vymažem.</p>
+          <p>Údaje zo žiadosti použijem výlučne na to, aby som ťa kontaktovala ohľadom individuálnej spolupráce a dohodla s tebou termín. Žiadosť sa odosiela cez službu FormSubmit a doručí sa mi e-mailom. Údaje nezdieľam s nikým ďalším a na požiadanie ich vymažem.</p>
         </details>
         <p class="note">Odoslaním nevzniká platobný záväzok ani potvrdená rezervácia. Ozvem sa ti a termín si dohodneme spoločne.</p>
         <p class="err" id="sjErr" role="alert"></p>
@@ -372,6 +379,8 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
     <div class="done" id="sjDone" hidden tabindex="-1">
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8 8 16-17"/></svg>
       <p>Ďakujem za tvoju dôveru. Ozvem sa ti, aby sme si spoločne dohodli ďalší postup.</p>
+      <a class="btn paynow" id="payNow" hidden target="_blank" rel="noopener">Zaplatiť online · karta / PayPal</a>
+      <p class="paynote" id="payNote" hidden>Platbu môžeš urobiť aj neskôr – termín si dohodneme tak či tak.</p>
       <p class="sig">Martina</p>
       <button class="btn ghost" type="button" id="doneClose">Zavrieť</button>
     </div>
@@ -383,6 +392,7 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
   <a href="mailto:traud.martina@gmail.com">traud.martina@gmail.com</a>
   <span style="opacity:.7">© 2026 Martina Traudt</span>
 </footer>
+<script src="platby.js?v=1"></script>
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -420,7 +430,8 @@ b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribut
 n.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})}
 
-/* Coaching request: native dialog, sent to Formspree via fetch; success only after a 2xx answer */
+KZ.showPay();
+/* Coaching request: native dialog, sent by e-mail via FormSubmit (platby.js); success only after a 2xx answer */
 {
 const dlg=document.getElementById('sjf'),form=document.getElementById('sjForm'),err=document.getElementById('sjErr'),send=document.getElementById('sjSend'),done=document.getElementById('sjDone'),body=document.getElementById('sjfBody'),sel=document.getElementById('moznost');
 const open=plan=>{if(plan)sel.value=plan;if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>form.querySelector('[name=meno]').focus(),50)};
@@ -438,11 +449,12 @@ form.addEventListener('submit',async e=>{
   req.forEach(el=>{if(el.type!=='checkbox')el.value=el.value.trim();const ok=el.checkValidity();el.toggleAttribute('aria-invalid',!ok);if(!ok)el.setAttribute('aria-invalid','true');if(!ok&&!bad)bad=el});
   if(bad){err.textContent=msg[bad.name]||'Skontroluj prosím povinné polia.';bad.focus();return}
   if(form.querySelector('[name=_gotcha]').value){return}
-  if(form.action.includes('FORMSPREE_ID')){err.textContent='Formulár ešte nie je aktivovaný. Skús to prosím neskôr.';return}
   send.disabled=true;send.textContent='Odosielam…';
   try{
-    const r=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-    if(!r.ok)throw new Error(r.status);
+    const fd=Object.fromEntries(new FormData(form));delete fd._gotcha;fd._replyto=fd.email;
+    await KZ.send(fd);
+    const pk={'Individuálne stretnutie – 45 € (60 min)':'one','Cesta k zmene – balík 3 stretnutí koučingu a mentoringu – 125 €':'pack3','Cesta k sebe – balík 6 stretnutí koučingu a mentoringu – 240 €':'pack6'}[fd.moznost],pu=KZ.payUrl(pk),pn=document.getElementById('payNow');
+    pn.hidden=document.getElementById('payNote').hidden=!pu;if(pu){pn.href=pu;pn.textContent='Zaplatiť '+fd.moznost.match(/\d+ €/)[0]+' online · karta / PayPal'}
     form.reset();body.hidden=true;done.hidden=false;done.focus();
   }catch(x){err.textContent='Žiadosť sa nepodarilo odoslať. Skontroluj pripojenie a skús to znova.'}
   finally{send.disabled=false;send.textContent='Odoslať nezáväznú žiadosť'}
