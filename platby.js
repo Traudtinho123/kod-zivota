@@ -13,7 +13,7 @@ window.KZ = {
   pay: {
     one:   'https://buy.stripe.com/14AaEW1O77g34FubJQgIo03', // Koučing a mentoring – individuálne stretnutie 45 €
     pack3: 'https://buy.stripe.com/8x28wOeATeIv1tig06gIo04', // Cesta k zmene – balík 3 stretnutí 125 €
-    pack6: '', // Cesta k sebe – balík 6 stretnutí 240 €
+    pack6: 'https://buy.stripe.com/00w9ASgJ143R8VK8xEgIo05', // Cesta k sebe – balík 6 stretnutí 240 €
     jump:  ''  // Kurz SuperJump 99 €
   }
 };
