@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Kód života – nastavenia platieb a e-mailov (jediné miesto na úpravu)
+   ==========================================================================
+   1) E-MAIL: všetky formuláre (rezervácia, koučing, SuperJump) sa posielajú
+      na túto adresu cez službu FormSubmit. Pri úplne prvom odoslaní príde na
+      adresu e-mail „Activate Form“ – treba raz kliknúť na tlačidlo v ňom.
+   2) PLATBY: sem vlož odkazy Stripe Payment Links (karta Visa/Mastercard,
+      Apple Pay, Google Pay, PayPal). Kým je odkaz prázdny '', tlačidlo
+      „Zaplatiť online“ sa na stránke vôbec nezobrazí.
+   ========================================================================== */
+window.KZ = {
+  email: 'traud.martina@gmail.com',
+  pay: {
+    one:   '', // Koučing a mentoring – individuálne stretnutie 45 €
+    pack3: '', // Cesta k zmene – balík 3 stretnutí 125 €
+    pack6: '', // Cesta k sebe – balík 6 stretnutí 240 €
+    jump:  ''  // Kurz SuperJump 99 €
+  }
+};
+
+/* Odoslanie formulára e-mailom. Vráti Promise, ktorý sa splní len ak
+   služba potvrdí doručenie (inak vyhodí chybu). */
+KZ.send = async function (data) {
+  const r = await fetch('https://formsubmit.co/ajax/' + KZ.email, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify(Object.assign({ _template: 'table', _captcha: 'false' }, data))
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+  return j;
+};
+
+/* Odkaz na platbu pre danú ponuku, alebo '' ak ešte nie je nastavený. */
+KZ.payUrl = key => (KZ.pay && KZ.pay[key]) || '';
+
+/* Zobrazí všetky prvky s data-pay="kľúč", ktoré majú nastavený odkaz. */
+KZ.showPay = (root = document) => root.querySelectorAll('[data-pay]').forEach(a => {
+  const u = KZ.payUrl(a.dataset.pay);
+  if (u) { a.href = u; a.hidden = false; } else a.hidden = true;
+});
