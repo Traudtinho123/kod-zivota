@@ -1,0 +1,38 @@
+/* Kód života – blok „Rezervovať teraz“ (Stripe) + „Kontaktuj ma“ */
+.cta2{display:flex;flex-direction:column;gap:12px;width:100%;margin-top:auto;font-family:Manrope,system-ui,sans-serif}
+.cta2.center{max-width:400px;margin:8px auto 0}
+.cta-buy{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:6px 6px 6px 22px;border-radius:999px;
+  background:linear-gradient(135deg,#F1DA9C 0%,#D9B25E 45%,#B88A35 100%);color:#1d150d;text-decoration:none;
+  box-shadow:0 14px 34px -14px #d4a64ccc,inset 0 1px 0 #fff8,inset 0 -2px 0 #0002;transition:transform .25s,box-shadow .25s}
+.cta-buy::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,#fff9 48%,transparent 66%);transform:translateX(-120%);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cta-buy:hover{transform:translateY(-2px);box-shadow:0 20px 40px -14px #d4a64ccc,inset 0 1px 0 #fff8,inset 0 -2px 0 #0002}
+.cta-buy:hover::after{transform:translateX(120%)}
+.cta-buy .l{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;letter-spacing:.02em;white-space:nowrap}
+.cta-buy svg{width:18px;height:18px;flex:none}
+.cta-buy .p{display:flex;align-items:center;gap:6px;height:48px;padding:0 18px;border-radius:999px;background:#1d150d;color:#F1DA9C;font-weight:800;font-size:15.5px;white-space:nowrap}
+.cta-buy .p svg{width:14px;height:14px;transition:transform .25s}.cta-buy:hover .p svg{transform:translateX(3px)}
+.cta-trust{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:11px;letter-spacing:.06em;color:#cfc3ad;opacity:.85}
+.cta-trust .lk{display:inline-flex;align-items:center;gap:5px;margin-right:2px}.cta-trust .lk svg{width:12px;height:12px}
+.cta-trust b{font-weight:700;padding:3px 7px;border-radius:6px;border:1px solid #ffffff26;background:#ffffff0d;color:#efe6d4;font-size:10.5px}
+.cta-contact{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:0 20px;border-radius:999px;cursor:pointer;
+  background:#ffffff08;border:1px solid #d4a64c80;color:#F1DA9C;font:700 15px Manrope,system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .25s,border-color .25s,transform .25s}
+.cta-contact svg{width:18px;height:18px;flex:none}
+.cta-contact:hover{background:#d4a64c1f;border-color:#F1DA9C;transform:translateY(-1px)}
+/* svetlá karta (hot) na hlavnej stránke */
+.offer.hot .cta-contact{background:#1d150d0a;border-color:#b88a3599;color:#5a4320}
+.offer.hot .cta-trust{color:#6b5a40}.offer.hot .cta-trust b{border-color:#0000001f;background:#00000008;color:#3a2c18}
+@media(max-width:380px){.cta-buy{padding-left:16px}.cta-buy .l{font-size:14px}.cta-buy .p{padding:0 14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.cta-buy,.cta-buy::after,.cta-contact{transition:none}}
+.cta2{container-type:inline-size}
+@container (max-width:340px){.cta-trust{flex-wrap:nowrap;gap:4px}.cta-trust b{padding:2px 5px;font-size:9.5px}.cta-trust .lk{font-size:10px}}
+@container (max-width:300px){
+  .cta-buy{padding:5px 5px 5px 16px;min-height:56px}.cta-buy .l{font-size:14px;gap:0}.cta-buy .l svg,.cta-buy .p svg{display:none}
+  .cta-buy .p{height:46px;padding:0 14px;font-size:14px}
+  .cta-trust{gap:4px}.cta-trust .lk span,.cta-trust .lk{font-size:0;margin:0}.cta-trust .lk svg{width:13px;height:13px}.cta-trust b{padding:3px 5px;font-size:10px}
+  .cta-contact{min-height:50px;font-size:14px}
+}
+@container (max-width:250px){
+  .cta-buy{justify-content:center;padding:0 16px}.cta-buy .p{display:none}.cta-buy .l{font-size:14.5px}
+  .cta-trust{flex-wrap:nowrap;gap:3px}.cta-trust b{padding:2px 4px;font-size:9px;letter-spacing:.02em}
+}
