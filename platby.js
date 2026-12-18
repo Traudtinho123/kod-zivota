@@ -5,8 +5,8 @@
       na túto adresu cez službu FormSubmit. Pri úplne prvom odoslaní príde na
       adresu e-mail „Activate Form“ – treba raz kliknúť na tlačidlo v ňom.
    2) PLATBY: sem vlož odkazy Stripe Payment Links (karta Visa/Mastercard,
-      Apple Pay, Google Pay, PayPal). Kým je odkaz prázdny '', tlačidlo
-      „Zaplatiť online“ sa na stránke vôbec nezobrazí.
+      Apple Pay, Google Pay, PayPal). Platba sa otvára v tom istom okne.
+      Kým je odkaz prázdny '', doplnkové tlačidlá platby sa nezobrazia.
    ========================================================================== */
 window.KZ = {
   email: 'traud.martina@gmail.com',
@@ -21,6 +21,17 @@ window.KZ = {
 /* Odoslanie formulára e-mailom. Vráti Promise, ktorý sa splní len ak
    služba potvrdí doručenie (inak vyhodí chybu). */
 KZ.send = async function (data) {
+  try { return await KZ.post(data); }
+  catch (x) {
+    /* Záložné riešenie: ak služba neodpovie, otvorí sa návštevníkovi e-mail
+       s vyplnenými údajmi – stačí ho odoslať. */
+    const body = Object.keys(data).filter(k => k[0] !== '_' && data[k]).map(k => k + ': ' + data[k]).join('\n');
+    location.href = 'mailto:' + KZ.email + '?subject=' + encodeURIComponent(data._subject || 'Správa z webu') + '&body=' + encodeURIComponent(body);
+    throw new Error('mailto');
+  }
+};
+KZ.failMsg = 'Formulár sa nepodarilo odoslať priamo, preto sa ti otvoril e-mail s vyplnenými údajmi – stačí ho odoslať. Ak sa neotvoril, napíš mi na ' + KZ.email + '.';
+KZ.post = async function (data) {
   const r = await fetch('https://formsubmit.co/ajax/' + KZ.email, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -40,5 +51,5 @@ KZ.payUrl = key => (KZ.pay && KZ.pay[key]) || '';
 /* Zobrazí všetky prvky s data-pay="kľúč", ktoré majú nastavený odkaz. */
 KZ.showPay = (root = document) => root.querySelectorAll('[data-pay]').forEach(a => {
   const u = KZ.payUrl(a.dataset.pay);
-  if (u) { a.href = u; a.hidden = false; } else a.hidden = true;
+  if (u) { a.href = u; a.hidden = false; a.removeAttribute('data-svc'); }
 });
