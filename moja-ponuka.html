@@ -59,8 +59,34 @@ nav>.btn{display:none}
 .pcard .motto{margin:-2px 0 14px;padding-left:14px;border-left:2px solid var(--gold);font:italic 500 clamp(19px,1.7vw,22px)/1.35 "EB Garamond",serif;color:var(--gold2);text-wrap:balance}
 .pcard .btn{margin-top:auto;align-self:flex-start}
 .pcard .btn::after{content:"";position:absolute;inset:0}
-.rv:nth-child(2){transition-delay:.12s}.rv:nth-child(4){transition-delay:.12s}
+.rv:nth-child(3){transition-delay:.12s}.rv:nth-child(4){transition-delay:.24s}
 @media(max-width:760px){.paths{grid-template-columns:1fr;gap:18px}.pbody{padding:18px 20px 22px}.pcard .big{font-size:64px}.intro{padding:92px 16px 18px}.intro p{font-size:16px}.pcard:hover{transform:none}}
+/* 01 Komunita: featured full-width card */
+.pcard.feat{grid-column:1/-1}
+@media(min-width:1000px){.paths{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1200px}.paths .pcard:not(.feat) h2{font-size:27px}}
+.pcard.feat .ph{aspect-ratio:21/8}.pcard.feat .ph img{object-position:50% 8%}
+.pcard.feat .ph.most .seal{width:9%;left:2.5%;top:6%}
+.pcard.feat .pbody{padding:26px clamp(20px,4vw,52px) clamp(26px,3.5vw,44px)}
+.pcard .hook{font:600 clamp(30px,3.6vw,46px)/1.1 "EB Garamond",serif;margin:.5em 0 .45em;max-width:30ch}
+.pcard .hook em{font-style:italic;color:var(--mute)}
+.pcard .hook strong{display:block;margin-top:.25em;font-weight:600;background:linear-gradient(180deg,#FFF4D6,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pcard p.lead{font-size:18px;color:var(--ink)}
+.pcard .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 24px}
+.pcard .cols>div{padding:20px 22px;border-radius:20px;background:#0b0a10b3;border:1px solid #c9a24d2e}
+.pcard h3{margin:0 0 12px;font:700 12.5px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.pcard .chg,.pcard .find{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:16px;line-height:1.5;color:var(--mute)}
+.pcard .chg{counter-reset:c}
+.pcard .chg li{position:relative;padding-left:44px;counter-increment:c}
+.pcard .chg li::before{content:counter(c);position:absolute;left:0;top:-3px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 18px/1 "EB Garamond",serif;color:#231912;background:linear-gradient(180deg,#E3C47A,#B88D38)}
+.pcard .chg b,.pcard .find b{color:var(--ivory)}
+.pcard .find li{position:relative;padding-left:26px}
+.pcard .find li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+.pcard p.outro-line{font:italic 500 clamp(19px,1.8vw,23px)/1.4 "EB Garamond",serif;color:var(--ink);margin-bottom:22px}
+.pcard .cite{margin:0 0 26px;padding:22px 0 0;border-top:1px solid var(--line);text-align:center}
+.pcard .cite blockquote{margin:0 auto;max-width:30ch;font:500 clamp(24px,2.8vw,34px)/1.25 "EB Garamond",serif;font-style:italic;background:linear-gradient(180deg,#F2DFA8,#C9A24D);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.pcard .cite figcaption{margin-top:12px;font:700 11.5px/1 Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.pcard.feat .btn{align-self:center;min-height:56px;padding:0 38px;font-size:17px}
+@media(max-width:760px){.pcard.feat .ph{aspect-ratio:16/10}.pcard.feat .ph.most .seal{width:15%;left:3%;top:4%}.pcard .cols{grid-template-columns:1fr;gap:12px}.pcard .cols>div{padding:16px}.pcard.feat .btn{align-self:stretch}}
 /* big quotes */
 .quote{margin:0;text-align:center}
 .quote.big{padding:clamp(56px,8vw,100px) 0;margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line)}
@@ -133,15 +159,37 @@ nav.open .burger i{background:transparent}nav.open .burger i::before{transform:t
 
 <main>
 <section class="paths" aria-label="Moja ponuka">
-  <article class="pcard rv" id="ponuka-01">
+  <article class="pcard rv feat" id="ponuka-01">
     <div class="ph most"><img src="img/komunita-most.jpg?v=1" alt="Most Telo · Myseľ · Duša – na týchto troch pilieroch stojí komunita Kód života" loading="lazy"><img class="seal" src="img/kod-zivota-logo.webp?v=2" alt="Logo KÓD ŽIVOTA" loading="lazy"><span class="big" aria-hidden="true">01</span></div>
     <div class="pbody">
       <span class="hh">Komunita na HeroHero</span>
-      <span class="tag"><b>01</b> · ONLINE KOMUNITA</span>
-      <h2>KÓD ŽIVOTA – Komunita vedomého života</h2>
-      <p class="motto">Nájdi seba. Prepíš svoj príbeh. Tvor svoj život.</p>
-      <p>Dlhodobý osobnostný rozvoj, praktické nástroje, výzvy a spoločný rast.</p>
-      <a class="btn" href="ponuka-komunita.html">Objav komunitu →</a>
+      <span class="tag"><b>01</b> · KÓD ŽIVOTA – KOMUNITA VEDOMÉHO ŽIVOTA</span>
+      <h2 class="hook">O rok môže tvoj život vyzerať <em>rovnako</em>. Alebo môžeš žiť oveľa šťastnejší a naplnenejší život. <strong>Je to na tebe.</strong></h2>
+      <p class="motto">Nečakaj, kým sa ti život zmení. Staň sa zmenou, ktorá ho mení.</p>
+      <p class="lead">Preto vznikla komunita <b>KÓD ŽIVOTA</b> – bezpečné miesto, kde na to nie si sama.</p>
+      <div class="cols">
+        <div>
+          <h3>Čo sa ti zmení</h3>
+          <ol class="chg">
+            <li><b>Nastavíš si myseľ.</b> A nielen myseľ – prepájame aj telo a dušu.</li>
+            <li><b>Premeníš to, čo sa ti stalo, na silu.</b></li>
+            <li><b>Spoznáš samu seba.</b> Naozaj, v reálnom živote.</li>
+            <li><b>Začneš si tvoriť svoj život.</b></li>
+          </ol>
+        </div>
+        <div>
+          <h3>Čo tu nájdeš</h3>
+          <ul class="find">
+            <li>Venujeme sa <b>najdôležitejším životným témam</b>, ktoré menia život</li>
+            <li>Krátke výzvy a cvičenia na každý deň, ktoré vedú k lepšiemu životu</li>
+            <li>Skúsenosti a rady od odborníkov</li>
+            <li>Ľudí, ktorí idú rovnakou cestou</li>
+          </ul>
+        </div>
+      </div>
+      <p class="outro-line">Žiadne zázraky za noc. Len krok po kroku, s ľuďmi, ktorí idú s tebou k šťastnému životu.</p>
+      <figure class="cite"><blockquote>„Kto sa pozerá von, sníva. Kto sa pozerá dovnútra, prebúdza sa.“</blockquote><figcaption>C. G. Jung</figcaption></figure>
+      <a class="btn" href="ponuka-komunita.html">Chcem začať →</a>
     </div>
   </article>
   <article class="pcard rv" id="ponuka-03">
